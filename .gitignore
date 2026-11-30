@@ -55,3 +55,6 @@ supabase/.temp
 
 # Variables traídas de Vercel con `vercel env pull` (nunca se versionan)
 *.env
+
+# Borradores y reportes locales del orquestador (correos, planes, datos de clientes): nunca se versionan
+/reportes/
