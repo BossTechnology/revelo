@@ -79,6 +79,30 @@
 - **opsRUN (OPR-6):** su lista de roles y el máximo de conexiones del pool, para el alta.
 - **Abierto en Bob-New:** #45 (bump de parche). Los PRs de ASVS #40–#54 están fusionados.
 
+## Seguimientos de BOb (tras el miércoles 2 dic)
+Antes vivían en el scratchpad de la sesión orquestadora; se borran si la Mac reinicia.
+- **Más data real en Febor** (hoy ~15–20 % de lo que BOb puede mostrar):
+  - Abandono de llamadas: Henry decide qué cuenta (`pbx.llamada.exitwithkey`, `exitempty`, `busy`) y un PR al feeder como BOb-engine #89. Lo más rápido y solo depende de nosotros.
+  - Agentes de Febor en BOb, para `actor_metrics` (hoy 81–100 refs desconocidas por día). Decide Henry.
+  - `ycloud-atencion-febor` callado: destraba resueltas, escaladas y atribución de WhatsApp. Depende de Febor y su proveedor.
+  - Sonda `uptime_probe` en Bzzz, para `channel_health`.
+  - Atribución de los envíos de WhatsApp: hoy sin atribuir por decisión de Henry (1 dic).
+- **Que Febor no quede frágil:**
+  - Rehacer el paquete de la ventana con el feeder `cf00193`: el actual trae `fee110e` y relanzarlo lo reinstala sin el vocabulario de Febor.
+  - Actualizar el Bzzz de Febor a `bd3d899` o después (`cert-vecina.sh` viejo, `df1d9769`). Después de bzzz #554, correr antes `sudo /opt/bzzz/scripts/secretos-vecinos.sh` o `actualizar.sh` sale con rc 1 y no toca ClickHouse.
+  - bob-web `855116e` (texto D55, Bob-New #80) construida sin firma en `~/entrega-febor-v3-web-855116e`: firmar y desplegar en la siguiente ventana.
+  - Portal BOb: pantalla para declarar `channels.source_key`, `lag_seconds` y `adapter_kind` (hoy solo por INSERT en la caja).
+- **Código y fusiones:**
+  - Bob-New #85: aplicar las decisiones de Henry del 1 dic (solo admin escribe; 409 al cambiar `source_key` con telemetría), luego CI, revisión APTO y su OK.
+  - Orden: BOb-engine #84 (D55) antes que #85 (4b), o `supabase db push` rechaza migraciones con fecha anterior.
+  - Fusionar `release/febor-v2` en `main` al terminar (`main` no tiene #81). Portar a `main` el arreglo de #81.
+  - D55: el relay debe leer `bob.sentiment_switch` (interruptor apagado por defecto en Febor) y tener prueba.
+  - La huella de instalación incluye `ESTADO.md`, `CHANGELOG` y `changes/`: un PR solo de docs cambia la huella firmada. Decidir.
+  - Feeder: decidir `restart: "no"` o timer en compose (con `unless-stopped` entra en bucle).
+  - Runbook `ACTUALIZACION-BOB-COMPLETO.md`: copiar `pasada-feeder.sh` a `/opt/bob`. Bob-New: el runbook v1 omite `BOB_VECINOS_TENANT` en `caja.env`.
+  - Bzzz: el alta debe reescribir y recargar el hba si falta la línea de `bob_migrador`; quitar la línea `FUERA=` obsoleta de `bob.conf:23`; `OPERACION_bob.md` desactualizado (`DOCKERFILE`, firmantes); `cert-vecina.sh` como bzzzops deja la llave en la CA si no puede escribir en `/opt/bob/secrets`.
+  - Hallazgos bajos de revisión: BOb-engine #83 (`bob_cell_provenance` cuenta RUM como meca; CI no ensaya 12→6, parche en `~/entrega-febor-v3/be-v2-ci-actualizacion.patch`), BOb-engine #85 (G9 no ve `WHEN OTHERS` con SQLSTATE 23503; claims mal formados dan 22P02), Bob-New #75 (guard de rutas de escritura), Bob-New #78 (redacción del registro), bzzz #527 (expiración del certificado sin prueba), `desinstalar-bob.sh` (G3 rechaza una caja parada antes de B8b).
+
 ## Arnés (Bzzz y Relevo)
 Alcance fijado por Henry: el arnés solo mira Bzzz y Relevo; cada otro proyecto tiene el suyo (BOb-engine se tocó solo para BOB-6, por pedido suyo). Lo de Bzzz vive en su propio `ESTADO.md`; esto es solo el índice de lo que espera a alguien.
 - **Cuenta de GitHub:** la facturación de BossTechnology quedó arreglada el 21-nov; Actions corre otra vez en los tres repos.
