@@ -13,6 +13,8 @@
   - Imagen `bob-feeder:cf0019362237` construida en la Mac, firmada por Henry, subida a Febor y desplegada con `deploy.sh --feeder` (`rc=0`). Recarga del 8 oct a hoy: 55/55 con `ok:true`. `proj_metric_counts`: 2.697 llamadas contestadas como `resolved`/`human` en `pbx-febor`, del 8 oct al 1 dic.
   - La pantalla mostraba todo «No configurado» aunque había datos. Dos causas, las dos resueltas a mano en la base de Febor por Henry (configuración, no datos): (1) los 3 canales no declaraban capacidades ni actores; se declaró solo `pbx-febor`: capacidad `resolution` y actores `user=true, human=true, asa=false, arep=false`; los dos de WhatsApp siguen sin declarar. (2) `bob.organizations.telemetry_started_at` estaba vacío, y sin él toda celda sale `not_configured` (`telemetry_not_started`); se puso a `2026-10-08 13:46:36+00`, la primera señal de Febor en `bzzz.business_events`. **Es irreversible:** no se puede cambiar ni borrar y congela el slug `febor`.
   - Comprobado en producción (`bob.febor.bzzzbx.com`, «Este mes» = 1 dic): Resueltos 117 por persona y 0 por IA; la base daba 118 un poco después (una llamada más).
+  - Abandonos del PBX (tarde del 1 dic): BOb-engine #90 (fusionado, `291ae9f`) cuenta como `abandoned_in_queue` (actor `user`) el `business.failed` del PBX con `pbx.llamada.resultado` abandonada o expirada, `pbx.llamada.exitwithkey` y `pbx.llamada.exitempty`; `busy`, `failed` y `desconocido` quedan en `other`. Mapeo firmado por Henry. Revisión independiente APTO en `c87bbea`, CI 7/7. Imagen `bob-feeder:291ae9f7b744` firmada por Henry y desplegada (`rc=0`); capacidad `queue` declarada en `pbx-febor`; recarga del 8 oct al 1 dic 55/55 `ok:true`: `abandoned_in_queue` 1.826 y `resolved` 2.713 en `pbx-febor`.
+  - `ycloud-febor` declarado a mano por Henry: actores `user=true, human=true, asa=false, arep=false`, sin capacidades (solo da vida del canal mientras los envíos sigan sin atribuir).
   - Recoger a mano en Febor y en model-01 (`postgres.env` del instalador y la copia de la llave del rodeo): `recogido` en las dos.
 - 2026-11-24 (sesión orquestadora de BOb v1, sin cambios en el código de Relevo): **D77 firmada por Henry y fusionada en Bzzz**; reemplaza a D76 en dónde corre BOb. La app y el feeder de BOb corren **al lado** de la caja (compose propio en `/opt/bob`, contenedores `bob-*`, deploy y vuelta atrás propios), sobre la base y el GoTrue de la caja (esquema `bob`; roles `bob_app`, `bob_feeder`, `bob_ai_ro`; nunca service role) y detrás de su puerta (`puerta-apps@file`). El feeder lee de BzzzBX por un servicio nuevo de la caja, `bzzz-vecinos` (vistas con versión por HTTP, mTLS por app, cada lectura auditada). §2.8 fija las convenciones de vecinas (P-H19): un prefijo por app, `<v>_migrador` dueño solo de lo suyo, esquemas y roles los crea el alta en Bzzz, lo de fuera del esquema va en `config/supabase/vecinas/<v>.sql`, chequeos V13–V15. Fusionados #421 (`69a6313d`), #425 (`f9727289`, confirmación de la firma) y #423 (`ef6c0d8f`, O-6: «(a) ahora, (b) después»: en v1 una cuenta de la caja pasa la primera capa de la puerta de todas las apps; papeles por app antes de la primera cuenta que no deba ver todo). opsRUN se alineó a §2.8 en su propio repo (`bzzz_writeback_opsrun`, `opsrun_migrador`). Publicados en Relevo, con OK de Henry al texto: el aviso a Federico en BOB-6 (P-F1 a P-F3 y F-41) y el comentario a opsRUN en OPR-6.
 - 2026-11-21/24 (sesión orquestadora de BOb v1, sin cambios en el código de Relevo): coordinó las sesiones de BOb-engine, Bob-New y Bzzz y revisó cada PR sensible con un subagente independiente antes de recomendar la fusión. Henry decidió cada fusión, firma y archivo.
@@ -69,8 +71,8 @@
 - Atender también BOB-7 (Handoff) y BOB-11 (Decisión), en turno de Henry.
 
 ## BOb en Febor (al 2026-12-01)
-- **Lo que muestra hoy:** solo llamadas contestadas del PBX, por canal y hora. Vacíos: por agente (`actor_metrics`: los agentes de Febor no están dados de alta en BOb), salud del canal (`channel_health`: Febor no manda sonda `uptime_probe`), tiempos de WhatsApp (sin atribuir, decisión de Henry), sentimiento, detecciones y entregas. `ycloud-atencion-febor` sigue callado.
-- **No relanzar la ventana de Febor:** `ventana-bob.sh` y su paquete traen el feeder `fee110e`; relanzarla reinstala el feeder sin el vocabulario de Febor. Antes de otra ventana, rehacer el paquete con `cf00193`.
+- **Lo que muestra hoy:** llamadas contestadas y abandonadas en cola del PBX, por canal y hora. Vacíos: por agente (`actor_metrics`: los agentes de Febor no están dados de alta en BOb), salud del canal (`channel_health`: Febor no manda sonda `uptime_probe`), tiempos de WhatsApp (sin atribuir, decisión de Henry), sentimiento, detecciones y entregas. `ycloud-atencion-febor` sigue callado.
+- **No relanzar la ventana de Febor:** `ventana-bob.sh` y su paquete traen el feeder `fee110e`; relanzarla reinstala el feeder sin el vocabulario de Febor ni los abandonos. Antes de otra ventana, rehacer el paquete con `291ae9f` (o posterior).
 - **Tras el miércoles:** actualizar el Bzzz de Febor a `bd3d899` o después (`cert-vecina.sh` viejo); decidir agentes, atribución de WhatsApp y sonda; Bob-New #85 (dos decisiones de Henry: quién escribe en la pantalla de canales y si se bloquea cambiar `source_key` con telemetría); Bob-New #84; fusionar `release/febor-v2` en `main`.
 
 ## BOb v1 al lado de la caja (D77, al 2026-11-24)
@@ -84,18 +86,20 @@
 ## Seguimientos de BOb (tras el miércoles 2 dic)
 Antes vivían en el scratchpad de la sesión orquestadora; se borran si la Mac reinicia.
 - **Más data real en Febor** (hoy ~15–20 % de lo que BOb puede mostrar):
-  - Abandono de llamadas: Henry decide qué cuenta (`pbx.llamada.exitwithkey`, `exitempty`, `busy`) y un PR al feeder como BOb-engine #89. Lo más rápido y solo depende de nosotros.
+  - Abandono de llamadas: hecho el 1 dic (BOb-engine #90). Queda por decidir si `desconocido` (319 al 1 dic), `busy` o `failed` cuentan, y qué hacer con los reenvíos del mismo id con otro resultado (alertas 23 y 24 de Bzzz): hoy cuentan dos veces y, si el primero fue abandono, `interaction_duration` se mide desde él.
   - Agentes de Febor en BOb, para `actor_metrics` (hoy 81–100 refs desconocidas por día). Decide Henry.
   - `ycloud-atencion-febor` callado: destraba resueltas, escaladas y atribución de WhatsApp. Depende de Febor y su proveedor.
   - Sonda `uptime_probe` en Bzzz, para `channel_health`.
   - Atribución de los envíos de WhatsApp: hoy sin atribuir por decisión de Henry (1 dic).
 - **Que Febor no quede frágil:**
-  - Rehacer el paquete de la ventana con el feeder `cf00193`: el actual trae `fee110e` y relanzarlo lo reinstala sin el vocabulario de Febor.
+  - Rehacer el paquete de la ventana con el feeder `291ae9f`: el actual trae `fee110e` y relanzarlo lo reinstala sin el vocabulario de Febor ni los abandonos.
   - Actualizar el Bzzz de Febor a `bd3d899` o después (`cert-vecina.sh` viejo, `df1d9769`). Después de bzzz #554, correr antes `sudo /opt/bzzz/scripts/secretos-vecinos.sh` o `actualizar.sh` sale con rc 1 y no toca ClickHouse.
   - bob-web `855116e` (texto D55, Bob-New #80) construida sin firma en `~/entrega-febor-v3-web-855116e`: firmar y desplegar en la siguiente ventana.
   - Portal BOb: pantalla para declarar `channels.source_key`, `lag_seconds`, `idle_bound_seconds`, `adapter_kind`, capacidades y actores del canal, y quién fija `telemetry_started_at` al dar de alta un cliente (D-18 pide que lo diga la plataforma). Hoy todo es SQL a mano en la caja, como se hizo en Febor el 1 dic.
-  - `pbx-febor`: `lag_seconds` e `idle_bound_seconds` vacíos; sin `idle_bound_seconds` no se mide abandono.
+  - `pbx-febor`: `lag_seconds` e `idle_bound_seconds` vacíos; sin `idle_bound_seconds` no se mide `abandoned` (el abandono en conversación; el de cola ya se mide).
+  - No declarar `queue` en otro canal hasta decidir qué pasa con los ceros: hoy solo el PBX tiene de dónde contar abandonos, y un canal con `queue` sin esa fuente mostraría «0 abandonos» como dato observado (hallazgo de la revisión de #90).
 - **Código y fusiones:**
+  - PR menor en BOb-engine tras #90: actualizar `docs/contracts/projection-contract.md` 3.7 (sigue diciendo que el feeder no cuenta `abandoned_in_queue`), el test «the table is the only way in» que no lo impone, y una prueba pura con un canal que declare `queue`.
   - Bob-New #85: aplicar las decisiones de Henry del 1 dic (solo admin escribe; 409 al cambiar `source_key` con telemetría), luego CI, revisión APTO y su OK.
   - Orden: BOb-engine #84 (D55) antes que #85 (4b), o `supabase db push` rechaza migraciones con fecha anterior.
   - Fusionar `release/febor-v2` en `main` al terminar (`main` no tiene #81). Portar a `main` el arreglo de #81.
