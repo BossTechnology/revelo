@@ -49,8 +49,12 @@
 - Externos (OPR-11, OPR-24, OPR-37, OPR-38, Paused, Reschedule/Cancel): no cierran esta semana sin BzzzBX/PINCH.
 
 **Siguiente paso**
-- 4 dic (~06:30 Bogotá): fusionados #121 (`9b3524e`), #119 (`751154b`), #122 (`8e45667`) y #123 (`70d5038`), cada uno con CI 8/8 y `--match-head-commit`. La app marca #118 como fusionado: confirmar quién lo fusionó y sobre qué head (el APTO nuevo era sobre `f7a8ef5`). Faltan #116 (`9807719`, OK de Henry, CI corriendo), #120 (`e8f814f`, Playwright grupo c en rojo: ver si es código o runner) y #124 (`dae3cde`, APTO nuevo, CI en cola, falta OK de Henry).
-- CI en agentes-dev: los 4 runners funcionan; la cola se destrabó con un force-cancel de un run viejo de #124. Un intento de #118 falló por `EACCES` en `/usr/local/bin/node` (digest-mismatch), sin verificar si quedó arreglado.
+- 4 dic (~06:30 Bogotá): fusionados #121 (`9b3524e`), #119 (`751154b`), #122 (`8e45667`) y #123 (`70d5038`), cada uno con CI 8/8 y `--match-head-commit`.
+- 4 dic (~09:32 Bogotá): **#118 fusionado por Henry** sobre `f7a8ef5` (el head con APTO), merge `b343f2e`.
+- 4 dic (~11:50 Bogotá): **#120 fusionado** (`--merge --match-head-commit e8f814f`, merge `1e191ec`), con el OK del lote, CLEAN y CI 8/8. El grupo c en rojo no era código: los 4 servicios de runner de agentes-dev se reiniciaron juntos a las 06:27 UTC (`ActiveEnterTimestamp`, `NRestarts=0`) y el job recibió «shutdown signal» a mitad de los tests; pasó en el reintento.
+- **#116 (`9807719`) ya no es fusionable: `CONFLICTING` con main** (choca en `src/app/_ventana/barra-acciones.tsx` y `paneles-accion.test.tsx`, que tocó #118). Resolver el conflicto cambia el head: hace falta APTO nuevo y OK nuevo de Henry. El OK sobre `9807719` ya no sirve.
+- **#124 (`dae3cde`): CLEAN, CI 8/8, APTO** (issuecomment-7402584540). Solo falta el OK de Henry por PR y head.
+- CI en agentes-dev: el `EACCES` sobre `/usr/local/bin/node` es un aviso inofensivo (symlink a nvm que `gha` no lee; setup-node usa el toolcache) y sale también en jobs verdes. No hay nada que arreglar. Sí queda la propuesta de cambiar `if: always()` del job `e2e` por `if: ${{ !cancelled() }}` (toca el workflow, requiere OK).
 - Propuesta de prioridad (no decidida por Henry): #123 y #124 se pueden aparcar si el PO no se enciende esta semana.
 - Después del lote: hoja de despliegue de pinch-01 con el nuevo main, comprobación visual (§D), decisiones del grupo B y deuda de opsRUN.
 ## Hecho
