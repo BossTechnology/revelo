@@ -5,6 +5,28 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
+## Handoff orquestador 2-3 dic (sin cambios en el código de Relevo)
+**Hecho**
+- Entrega opsRUN v1.1 del 3-dic pasada. Fusionados en bzzz: #577, #580, #581 (llenador gmail-<tenant>), #582 (tarjeta opsRUN en el portal), #583 (correos solo-HTML en claro, D85) y #584 (nota D45). En opsRUN: #113 (maxSockets 6) y #114 (front igual al demo). Cada uno con revisión independiente LIMPIO.
+- 3 dic (noche): opsRUN#115 @`89944ac` con revisión independiente **APTO**, publicada en el PR (comentario 7396987019). Avisos no bloqueantes: peor caso de lectura ~87 s (los cortes en cola se reintentan contra la misma cola), ping hasta 20 s en cola, prueba de 40 lecturas con plazo de 1 s sensible a CI cargada. CI: todo verde salvo Playwright grupo b (`e2e/conversacion.spec.ts` C1: 7 entradas en vez de 3; ajeno al transporte, main verde en `2434027`); relanzados los jobs fallidos.
+- Skill personal `/limpiar` creada (`~/.claude/skills/limpiar/SKILL.md`): handoff + sesión nueva que retoma + vaciar la vieja.
+- Henry decidió: tras la demo, **solo opsRUN** hasta dejarlo listo esta semana. Todos los agentes y orquestadores pasados a Sonnet 5.5 (Hetzner por defecto incluido). Cron de rondas quitado; tarea «Orquestador de arneses cada 4 h» pausada.
+
+**Pendiente**
+- Henry en pinch-01: desplegar bzzz #581 (hoja `reportes/hoja-581-pinch01.md`), #583 (`actualizar.sh` img-conectores, mirar el plan: recrea todos los conectores) y #582 (`BZZZ_HOST_OPSRUN` + regenerar); bundle opsRUN con #113 y #114. Comprobar `mensajes` > 0, tablero sin «BzzzBX unavailable», correos solo-HTML con asunto. Releer los 3 correos que entraron seudonimizados (otra línea base).
+- opsRUN#115 (head `89944ac`): APTO publicado; espera el reintento de Playwright grupo b. Si pasa, fusionar con OK de Henry (`--match-head-commit 89944ac`). Si C1 vuelve a fallar, investigar `conversacion.spec.ts` C1 antes de fusionar.
+- Grupo A de opsRUN propuesto, sin lanzar: G21 M1/M2 (#56, lo primero), CSP lookahead (#99), `write_po` M2/L1/L2 (#93), B3 de #88, purga y rebuild test de la caché (OPR-22), quitar el nombre de la caja del ensayo.
+- Decisiones de Henry (grupo B): `confirmarEnlace` (otro cliente/propiedad), bzzz#540 doble aprobación vs OPR-23 P-H3, preguntas abiertas de OPR-18/29/34/36.
+
+**Bloqueado / espera a Henry**
+- SSH a Hetzner (`agentes-dev`) bloqueado desde Claude: `~/.claude/settings.json` tiene `Bash(ssh*)` y `Bash(/usr/bin/ssh*)` en `deny`, que gana sobre el `allow`. Sin quitarlas no se puede lanzar el grupo A en los carriles. Lo cambia Henry.
+- D85-F (Hetzner): push de `d85-guarda-texto-gmail-h1e` (H1E) esperando «1. Yes». Es de bzzz pero protege los correos de opsRUN: mantener.
+- bzzz #586 (marca solo del cliente, `c458ba6` local) y #579/#566 (merge de main, locales): listos sin push. No son de opsRUN: Henry decide si siguen o se aparcan.
+- Externos (OPR-11, OPR-24, OPR-37, OPR-38, Paused, Reschedule/Cancel): no cierran esta semana sin BzzzBX/PINCH.
+
+**Siguiente paso**
+- Mirar `gh pr checks 115 --repo BossTechnology/opsRUN`: si está verde, pedir a Henry el OK para fusionar #115. Luego, cuando Henry quite el `deny` de ssh, lanzar el grupo A en los carriles de Hetzner (`ssh agentes-dev`, `~/Projects/opsRUN`, ventanas L9/L11/L2c/CI libres), G21 M1/M2 primero, cada uno con revisión corta. Detalle en `reportes/ronda-30-11-noche.md`.
+
 ## Hecho
 - 2026-12-01 (sesión orquestadora de BOb/D77, sin cambios en el código de Relevo): **BOb instalado en Febor y en model-01, con datos reales en Febor.** Henry corrió cada comando en las cajas.
   - Febor: ventana `ventana-bob.sh` (motor `7e274fe8`, 23 migraciones, F-58 OK; bob-web `855116e` sano y atestado; certificado de vecina; `feeder.env`; feeder con cron cada 15 min; `verify-deployment` con 0 fallos y 15 avisos; SigNoz confirmado). El certificado entró por la rama (b): el `cert-vecina.sh` de Febor es el viejo (`df1d9769`); la rama (a) dejó `clientes/bob.key` en la CA, se instaló a mano y Henry la borró con `shred`.
