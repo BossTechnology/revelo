@@ -36,8 +36,9 @@
 - Henry: comprobación visual en el navegador (§D de la hoja): front v5, tablero sin «BzzzBX unavailable» 3 min, correo solo-HTML con asunto, tarjeta opsRUN y cabecera solo con Pinch.
 - pinch-01, avisos viejos de `actualizar.sh`: O-6 sin atestación de opsRUN, 18 contenedores sin migrar a redes D59, GoTrue recibe `supabase.env` entero, la BD de identidad recibe secretos, `docker diff` > 100 rutas en presidio-analyzer y kafka. Sedimento sin borrar: `config/kafka-connect/mongodb/pinch-01.json(.save)`, `conectores/altas/gmail.borrador.json`.
 - `.claude/launch.json` en relevo sin versionar (los permisos del agente no dejan `git add` en `.claude/`): commit de Henry o ignorarlo. Bzzz sigue en `puerta-cola-de-conexiones` con `ESTADO.md` y HANDOFF*.md de otras sesiones; opsRUN con `HANDOFF.md` suelto.
-- Grupo A de opsRUN propuesto, sin lanzar: G21 M1/M2 (#56, lo primero), CSP lookahead (#99), `write_po` M2/L1/L2 (#93), B3 de #88, purga y rebuild test de la caché (OPR-22), quitar el nombre de la caja del ensayo.
-- opsRUN#116 y #117: esperar CI verde y OK de Henry para fusionar. Borrar la rama remota `fase-servidor-segunda-red` (ya en main).
+- Grupo A de opsRUN **lanzado el 4 dic (~04:36Z)** en Hetzner (encargos en `~/encargos/grupo-a/`, reparto y lote en la carpeta de notas de la sesión). PRs: #119 CSP (`187d538`, APTO), #120 nombre de la caja (`e8f814f`, APTO), #121 B3 (`fee3a5a`, APTO), #122 G21 (NO APTO en `03b44fd`, arreglo `bd2fee5` en revisión), #123 OPR-22 rebuild test (`8db56b9`, en revisión; P-2 ya estaba en main desde #84). `write_po` (L11) sin PR. Ninguno con CI completo en verde todavía; ninguno fusionado. Henry: OK por PR y por head; decidir si se reescribe la historia de git que conserva el nombre de la caja (8 commits).
+- 4 dic: **opsRUN#117 fusionado** con OK de Henry (`--merge --match-head-commit 9214071`, merge `6b64ccd`).
+- opsRUN#116 (OPR-28 Change) y #118 (modal de Requests): esperar CI verde y OK de Henry para fusionar. Borrar la rama remota `fase-servidor-segunda-red` (ya en main).
 - Modal de Requests de opsRUN (opción A, maqueta PINCH): sin PR. Lo lleva la sesión «Modal de Requests: 4 e2e, capturas y PR» (corriendo el 3 dic, 23:20); las otras cuatro sesiones del modal están paradas en el mismo worktree y conviene archivarlas cuando salga el PR. Worktree `modal-requests-maqueta-56cf84`, rama `opr-modal-requests-maqueta`; las e2e iban en 81 de 161, sin fallos. Falta `supabase test db`, capturas, PR, CI y despliegue. Henry: revisar la redacción de OPR-26 §5.1 y §11.2.
 - bzzz#589 (declarar `opsrun-produccion` como vecina, preventivo): abierto. La verificación del 3 dic ya da «VECINAS RED · LIMPIA» y V13–V15 de opsRUN cumplen. Henry decide si se fusiona como prevención o se cierra.
 - Decisiones de Henry (grupo B): `confirmarEnlace` (otro cliente/propiedad), bzzz#540 doble aprobación vs OPR-23 P-H3, preguntas abiertas de OPR-18/29/34/36.
@@ -48,7 +49,7 @@
 - Externos (OPR-11, OPR-24, OPR-37, OPR-38, Paused, Reschedule/Cancel): no cierran esta semana sin BzzzBX/PINCH.
 
 **Siguiente paso**
-- Lanzar el grupo A de opsRUN (ya sin bloqueo de ssh) en los carriles de Hetzner (`ssh agentes-dev`, `~/Projects/opsRUN`, ventanas L9/L11/L2c/CI libres), G21 M1/M2 primero, cada uno con revisión corta. Detalle en `reportes/ronda-30-11-noche.md`.
+- Grupo A (lo lleva la sesión «Grupo A de opsRUN en Hetzner», ya larga: retomarlo en una nueva si hace falta): esperar CI verde de #119/#120/#121 y pedir el OK de Henry por PR y head; cerrar la revisión del delta de #122 (REV2) y la de #123 (RC), publicar los APTO; esperar el PR de `write_po` (L11) y revisarlo. Ventanas: SEGURIDAD (#122), DEPLOY (#119), L11 (`write_po`), L9 (#121), L2c (#123), CI (#120), REV2 y RC (revisiones).
 
 ## Hecho
 - 2026-12-01 (sesión orquestadora de BOb/D77, sin cambios en el código de Relevo): **BOb instalado en Febor y en model-01, con datos reales en Febor.** Henry corrió cada comando en las cajas.
