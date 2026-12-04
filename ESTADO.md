@@ -5,6 +5,16 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
+## Handoff sesión relevo · carril opsRUN (3 dic)
+**Hecho**
+- opsRUN #111 (contraste) y #112 (`from_name`, D85, columna opcional de `mensajes`) fusionados; main `97c1bca` con CI 8/8. Bundle `reportes/bundles/opsrun-97c1bca.bundle` (sha256 `0fc14e24…6e36`) e instructivo `reportes/opsrun-deploy-pinch01-97c1bca.md`. Desplegado en pinch-01 y revisado en el Chrome de Henry (solo lectura): 10 requests reales, con remitente, asunto y texto en claro y sin errores de consola.
+- Cuenta de `federico@pinchjob.com` creada en el GoTrue de pinch-01 (`invitar-portal.sh --para todas`) y dada de alta como operador de opsRUN (`operations`). El CSV de `operadores` necesita permisos `640`: `600` falla porque el contenedor lee por grupo. El enlace de invitación quedó pegado en el chat: si Federico no lo usó, hay que regenerarlo.
+- Hallazgos pasados a la sesión Pinch: R1 muestra `m:…` crudo (es anterior a D85 y no se re-proyectó) y el correo saliente de R10 llega vacío (enviados sin destinatarios, asunto ni cuerpo).
+
+**Pendiente**
+- bzzz#586 (en el portal de Pinch, solo el logo de Pinch; `BZZZ_SIN_MARCA_BOSS=1`): Henry dijo «resuelve». **El conflicto sigue SIN resolver**: la sesión del logo (`local_356a11df`) también se pasó de contexto y paró antes de empezar. La entrega está en la nota compartida `pinch-01-portal-sin-marca-boss.md`. Primer paso de la sesión nueva: merge de origin/main en la rama de #586 para quitar el DIRTY de `76b6939`, sin rebase ni force push. El APTO que hay publicado vale solo para `76b6939`. Con el head nuevo y el CI en verde, lanzar una revisión independiente (subagente) sobre ese head exacto, publicar APTO/NO APTO y, si es APTO, pedir el OK de fusión. Después, `BZZZ_SIN_MARCA_BOSS=1` en `/opt/bzzz/compose/.env` de pinch-01 y regenerar el portal; los comandos los da la sesión del logo.
+- Deuda de opsRUN: L10c intermitente (`login.spec.ts:315`), el test de `from_name` contra el transporte real, una semilla del falso con `from_name`, la ADR de D85 y el Composer apagado.
+
 ## Handoff orquestador 2-3 dic (sin cambios en el código de Relevo)
 **Hecho**
 - Entrega opsRUN v1.1 del 3-dic pasada. Fusionados en bzzz: #577, #580, #581 (llenador gmail-<tenant>), #582 (tarjeta opsRUN en el portal), #583 (correos solo-HTML en claro, D85) y #584 (nota D45). En opsRUN: #113 (maxSockets 6) y #114 (front igual al demo). Cada uno con revisión independiente LIMPIO.
@@ -14,7 +24,7 @@
 
 **Pendiente**
 - Henry en pinch-01: desplegar bzzz #581 (hoja `reportes/hoja-581-pinch01.md`), #583 (`actualizar.sh` img-conectores, mirar el plan: recrea todos los conectores) y #582 (`BZZZ_HOST_OPSRUN` + regenerar); bundle opsRUN con #113 y #114. Comprobar `mensajes` > 0, tablero sin «BzzzBX unavailable», correos solo-HTML con asunto. Releer los 3 correos que entraron seudonimizados (otra línea base).
-- opsRUN#115 (head `89944ac`): APTO publicado; espera el reintento de Playwright grupo b. Si pasa, fusionar con OK de Henry (`--match-head-commit 89944ac`). Si C1 vuelve a fallar, investigar `conversacion.spec.ts` C1 antes de fusionar.
+- opsRUN#115 (head `89944ac`): CLEAN, los 8 checks en verde (Playwright grupo b pasó en el reintento, C1 no volvió) y APTO publicado. Sin fusionar: espera el OK de Henry en la sesión «opsRUN#115: CI y fusión; luego grupo A» (`local_1110d8c6-d6c3-4fdf-955b-d3ec965c450d`), que fusiona con `--match-head-commit 89944ac`.
 - Grupo A de opsRUN propuesto, sin lanzar: G21 M1/M2 (#56, lo primero), CSP lookahead (#99), `write_po` M2/L1/L2 (#93), B3 de #88, purga y rebuild test de la caché (OPR-22), quitar el nombre de la caja del ensayo.
 - Decisiones de Henry (grupo B): `confirmarEnlace` (otro cliente/propiedad), bzzz#540 doble aprobación vs OPR-23 P-H3, preguntas abiertas de OPR-18/29/34/36.
 
@@ -25,7 +35,7 @@
 - Externos (OPR-11, OPR-24, OPR-37, OPR-38, Paused, Reschedule/Cancel): no cierran esta semana sin BzzzBX/PINCH.
 
 **Siguiente paso**
-- Mirar `gh pr checks 115 --repo BossTechnology/opsRUN`: si está verde, pedir a Henry el OK para fusionar #115. Luego, cuando Henry quite el `deny` de ssh, lanzar el grupo A en los carriles de Hetzner (`ssh agentes-dev`, `~/Projects/opsRUN`, ventanas L9/L11/L2c/CI libres), G21 M1/M2 primero, cada uno con revisión corta. Detalle en `reportes/ronda-30-11-noche.md`.
+- Henry da el OK de fusión de #115 en la sesión «opsRUN#115: CI y fusión; luego grupo A» (ya tiene el contexto; no abrir otra). Luego, cuando Henry quite el `deny` de ssh, lanzar el grupo A en los carriles de Hetzner (`ssh agentes-dev`, `~/Projects/opsRUN`, ventanas L9/L11/L2c/CI libres), G21 M1/M2 primero, cada uno con revisión corta. Detalle en `reportes/ronda-30-11-noche.md`.
 
 ## Hecho
 - 2026-12-01 (sesión orquestadora de BOb/D77, sin cambios en el código de Relevo): **BOb instalado en Febor y en model-01, con datos reales en Febor.** Henry corrió cada comando en las cajas.
