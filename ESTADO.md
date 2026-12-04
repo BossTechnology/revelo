@@ -29,24 +29,26 @@
 - Skill personal `/limpiar` creada (`~/.claude/skills/limpiar/SKILL.md`): handoff + sesión nueva que retoma + vaciar la vieja.
 - Henry decidió: tras la demo, **solo opsRUN** hasta dejarlo listo esta semana. Todos los agentes y orquestadores pasados a Sonnet 5.5 (Hetzner por defecto incluido). Cron de rondas quitado; tarea «Orquestador de arneses cada 4 h» pausada.
 - 3 dic (noche): **pinch-01 al día** (Henry en la caja, guiado por el orquestador; hoja `reportes/despliegue-pinch01-3-dic.md`). opsRUN ya estaba en `b6f706c` (#113, #114, #115); la §C sobró. Bzzz enviado a `2a9166f` (811 ficheros): el plan solo cambió el portal (#586), porque #581/#583/#588 ya estaban; `--aplicar` rc=1 solo por O-6 (sin atestación en `/opt/opsrun/atestaciones`), no se revirtió. Portal regenerado: «sin la marca de Boss», cliente PINCH, apps Hivemonic y opsRUN, `engines-portal --comprobar` cumple. B.6: `mensajes` 497 (135 con asunto, `from_name` y cuerpo); `VECINOS_FILAS_MINUTO_OPSRUN=3000` vivo. Repos limpios: relevo y opsRUN en main, 400 ramas locales fusionadas borradas (opsRUN y Bzzz).
+- 3 dic (noche, revisión de opsRUN): `fase-servidor-segunda-red` ya estaba en main (`173a5e1`, contenido idéntico); se puede borrar la rama remota. `opr-28-change-cableado` → PR opsRUN#116 (cableado de OPR-28 Change, E2E C1 a C8) con revisión independiente APTO; opsRUN#117 deja el ESTADO de opsRUN al día. Los dos abiertos, CI todavía no verde (`UNSTABLE`) y sin fusionar.
+- 3 dic (noche): **SSH a Hetzner desbloqueado.** Henry quitó `Bash(ssh*)` y `Bash(/usr/bin/ssh*)` del `deny` de `~/.claude/settings.json` y dejó el bloqueo por caja: `ssh pinch-01*` y `ssh febor*` (con y sin `/usr/bin/`). JSON válido. Probado: `/usr/bin/ssh agentes-dev` responde (`ubuntu-64gb-hel1-2`, `~/Projects/opsRUN`). Respaldos `settings.json.bak` y `.bak2`.
 
 **Pendiente**
 - Henry: comprobación visual en el navegador (§D de la hoja): front v5, tablero sin «BzzzBX unavailable» 3 min, correo solo-HTML con asunto, tarjeta opsRUN y cabecera solo con Pinch.
 - pinch-01, avisos viejos de `actualizar.sh`: O-6 sin atestación de opsRUN, 18 contenedores sin migrar a redes D59, GoTrue recibe `supabase.env` entero, la BD de identidad recibe secretos, `docker diff` > 100 rutas en presidio-analyzer y kafka. Sedimento sin borrar: `config/kafka-connect/mongodb/pinch-01.json(.save)`, `conectores/altas/gmail.borrador.json`.
 - `.claude/launch.json` en relevo sin versionar (los permisos del agente no dejan `git add` en `.claude/`): commit de Henry o ignorarlo. Bzzz sigue en `puerta-cola-de-conexiones` con `ESTADO.md` y HANDOFF*.md de otras sesiones; opsRUN con `HANDOFF.md` suelto.
 - Grupo A de opsRUN propuesto, sin lanzar: G21 M1/M2 (#56, lo primero), CSP lookahead (#99), `write_po` M2/L1/L2 (#93), B3 de #88, purga y rebuild test de la caché (OPR-22), quitar el nombre de la caja del ensayo.
-- Modal de Requests de opsRUN (opción A, maqueta PINCH): sin PR. Lo llevan las sesiones «Modal de Requests: terminar opción A y abrir PR» y «Modal de Requests: e2e verdes, capturas y PR», en el worktree `modal-requests-maqueta-56cf84`, rama `opr-modal-requests-maqueta`; las e2e iban en 81 de 161, sin fallos. Falta `supabase test db`, capturas, PR, CI y despliegue. Henry: revisar la redacción de OPR-26 §5.1 y §11.2.
+- opsRUN#116 y #117: esperar CI verde y OK de Henry para fusionar. Borrar la rama remota `fase-servidor-segunda-red` (ya en main).
+- Modal de Requests de opsRUN (opción A, maqueta PINCH): sin PR. Lo lleva la sesión «Modal de Requests: 4 e2e, capturas y PR» (corriendo el 3 dic, 23:20); las otras cuatro sesiones del modal están paradas en el mismo worktree y conviene archivarlas cuando salga el PR. Worktree `modal-requests-maqueta-56cf84`, rama `opr-modal-requests-maqueta`; las e2e iban en 81 de 161, sin fallos. Falta `supabase test db`, capturas, PR, CI y despliegue. Henry: revisar la redacción de OPR-26 §5.1 y §11.2.
 - bzzz#589 (declarar `opsrun-produccion` como vecina, preventivo): abierto. La verificación del 3 dic ya da «VECINAS RED · LIMPIA» y V13–V15 de opsRUN cumplen. Henry decide si se fusiona como prevención o se cierra.
 - Decisiones de Henry (grupo B): `confirmarEnlace` (otro cliente/propiedad), bzzz#540 doble aprobación vs OPR-23 P-H3, preguntas abiertas de OPR-18/29/34/36.
 
 **Bloqueado / espera a Henry**
-- SSH a Hetzner (`agentes-dev`) bloqueado desde Claude: `~/.claude/settings.json` tiene `Bash(ssh*)` y `Bash(/usr/bin/ssh*)` en `deny`, que gana sobre el `allow`. Sin quitarlas no se puede lanzar el grupo A en los carriles. Lo cambia Henry.
 - D85-F (Hetzner): push de `d85-guarda-texto-gmail-h1e` (H1E) esperando «1. Yes». Es de bzzz pero protege los correos de opsRUN: mantener.
 - bzzz #579/#566 (merge de main, locales): listos sin push. No son de opsRUN: Henry decide si siguen o se aparcan. (#586 ya fusionado en `2a9166f` y desplegado.)
 - Externos (OPR-11, OPR-24, OPR-37, OPR-38, Paused, Reschedule/Cancel): no cierran esta semana sin BzzzBX/PINCH.
 
 **Siguiente paso**
-- Henry hace §D en el navegador. Luego, cuando quite el `deny` de ssh, lanzar el grupo A en los carriles de Hetzner (`ssh agentes-dev`, `~/Projects/opsRUN`, ventanas L9/L11/L2c/CI libres), G21 M1/M2 primero, cada uno con revisión corta. Detalle en `reportes/ronda-30-11-noche.md`.
+- Lanzar el grupo A de opsRUN (ya sin bloqueo de ssh) en los carriles de Hetzner (`ssh agentes-dev`, `~/Projects/opsRUN`, ventanas L9/L11/L2c/CI libres), G21 M1/M2 primero, cada uno con revisión corta. Detalle en `reportes/ronda-30-11-noche.md`.
 
 ## Hecho
 - 2026-12-01 (sesión orquestadora de BOb/D77, sin cambios en el código de Relevo): **BOb instalado en Febor y en model-01, con datos reales en Febor.** Henry corrió cada comando en las cajas.
