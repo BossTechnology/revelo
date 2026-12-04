@@ -28,20 +28,23 @@
 - 3 dic (noche, ~21:00 Bogotá): **opsRUN#115 fusionado** con OK de Henry (`--merge --match-head-commit 89944ac`, merge `b6f706c`). CI 8/8 en verde: Playwright grupo b pasó en el reintento (C1 no se repitió); el job que junta resultados («Playwright y pool contra Postgres») se canceló colgado en `runner-3` en su último paso y pasó al relanzarlo solo.
 - Skill personal `/limpiar` creada (`~/.claude/skills/limpiar/SKILL.md`): handoff + sesión nueva que retoma + vaciar la vieja.
 - Henry decidió: tras la demo, **solo opsRUN** hasta dejarlo listo esta semana. Todos los agentes y orquestadores pasados a Sonnet 5.5 (Hetzner por defecto incluido). Cron de rondas quitado; tarea «Orquestador de arneses cada 4 h» pausada.
+- 3 dic (noche): **pinch-01 al día** (Henry en la caja, guiado por el orquestador; hoja `reportes/despliegue-pinch01-3-dic.md`). opsRUN ya estaba en `b6f706c` (#113, #114, #115); la §C sobró. Bzzz enviado a `2a9166f` (811 ficheros): el plan solo cambió el portal (#586), porque #581/#583/#588 ya estaban; `--aplicar` rc=1 solo por O-6 (sin atestación en `/opt/opsrun/atestaciones`), no se revirtió. Portal regenerado: «sin la marca de Boss», cliente PINCH, apps Hivemonic y opsRUN, `engines-portal --comprobar` cumple. B.6: `mensajes` 497 (135 con asunto, `from_name` y cuerpo); `VECINOS_FILAS_MINUTO_OPSRUN=3000` vivo. Repos limpios: relevo y opsRUN en main, 400 ramas locales fusionadas borradas (opsRUN y Bzzz).
 
 **Pendiente**
-- Henry en pinch-01: una sola pasada con `reportes/despliegue-pinch01-3-dic.md` (§A solo lectura primero, para no repetir pasos). Bzzz a `2a9166f` (#582, #583, #584, #585, #586 y #588; #583 recrea todos los conectores, #588 quita «BzzzBX unavailable») y tarjeta opsRUN con `BZZZ_HOST_OPSRUN` + regenerar; opsRUN `97c1bca` → `b6f706c` (#113, #114, #115) con `reportes/bundles/opsrun-b6f706c.bundle` (sha256 `22e0cb9c…760e`). Comprobar `mensajes` > 0, tablero sin «BzzzBX unavailable», correo solo-HTML con asunto, front v5. Releer los 3 correos seudonimizados (otra línea base).
+- Henry: comprobación visual en el navegador (§D de la hoja): front v5, tablero sin «BzzzBX unavailable» 3 min, correo solo-HTML con asunto, tarjeta opsRUN y cabecera solo con Pinch.
+- pinch-01, avisos viejos de `actualizar.sh`: O-6 sin atestación de opsRUN, 18 contenedores sin migrar a redes D59, GoTrue recibe `supabase.env` entero, la BD de identidad recibe secretos, `docker diff` > 100 rutas en presidio-analyzer y kafka. Sedimento sin borrar: `config/kafka-connect/mongodb/pinch-01.json(.save)`, `conectores/altas/gmail.borrador.json`.
+- `.claude/launch.json` en relevo sin versionar (los permisos del agente no dejan `git add` en `.claude/`): commit de Henry o ignorarlo. Bzzz sigue en `puerta-cola-de-conexiones` con `ESTADO.md` y HANDOFF*.md de otras sesiones; opsRUN con `HANDOFF.md` suelto.
 - Grupo A de opsRUN propuesto, sin lanzar: G21 M1/M2 (#56, lo primero), CSP lookahead (#99), `write_po` M2/L1/L2 (#93), B3 de #88, purga y rebuild test de la caché (OPR-22), quitar el nombre de la caja del ensayo.
 - Decisiones de Henry (grupo B): `confirmarEnlace` (otro cliente/propiedad), bzzz#540 doble aprobación vs OPR-23 P-H3, preguntas abiertas de OPR-18/29/34/36.
 
 **Bloqueado / espera a Henry**
 - SSH a Hetzner (`agentes-dev`) bloqueado desde Claude: `~/.claude/settings.json` tiene `Bash(ssh*)` y `Bash(/usr/bin/ssh*)` en `deny`, que gana sobre el `allow`. Sin quitarlas no se puede lanzar el grupo A en los carriles. Lo cambia Henry.
 - D85-F (Hetzner): push de `d85-guarda-texto-gmail-h1e` (H1E) esperando «1. Yes». Es de bzzz pero protege los correos de opsRUN: mantener.
-- bzzz #586 (marca solo del cliente, `c458ba6` local) y #579/#566 (merge de main, locales): listos sin push. No son de opsRUN: Henry decide si siguen o se aparcan.
+- bzzz #579/#566 (merge de main, locales): listos sin push. No son de opsRUN: Henry decide si siguen o se aparcan. (#586 ya fusionado en `2a9166f` y desplegado.)
 - Externos (OPR-11, OPR-24, OPR-37, OPR-38, Paused, Reschedule/Cancel): no cierran esta semana sin BzzzBX/PINCH.
 
 **Siguiente paso**
-- Henry corre §A de `reportes/despliegue-pinch01-3-dic.md` y pega la salida; luego el resto de la hoja. Después, cuando Henry quite el `deny` de ssh, lanzar el grupo A en los carriles de Hetzner (`ssh agentes-dev`, `~/Projects/opsRUN`, ventanas L9/L11/L2c/CI libres), G21 M1/M2 primero, cada uno con revisión corta. Detalle en `reportes/ronda-30-11-noche.md`.
+- Henry hace §D en el navegador. Luego, cuando quite el `deny` de ssh, lanzar el grupo A en los carriles de Hetzner (`ssh agentes-dev`, `~/Projects/opsRUN`, ventanas L9/L11/L2c/CI libres), G21 M1/M2 primero, cada uno con revisión corta. Detalle en `reportes/ronda-30-11-noche.md`.
 
 ## Hecho
 - 2026-12-01 (sesión orquestadora de BOb/D77, sin cambios en el código de Relevo): **BOb instalado en Febor y en model-01, con datos reales en Febor.** Henry corrió cada comando en las cajas.
