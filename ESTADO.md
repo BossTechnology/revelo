@@ -30,7 +30,7 @@
 - Henry decidió: tras la demo, **solo opsRUN** hasta dejarlo listo esta semana. Todos los agentes y orquestadores pasados a Sonnet 5.5 (Hetzner por defecto incluido). Cron de rondas quitado; tarea «Orquestador de arneses cada 4 h» pausada.
 
 **Pendiente**
-- Henry en pinch-01: desplegar bzzz #581 (hoja `reportes/hoja-581-pinch01.md`), #583 (`actualizar.sh` img-conectores, mirar el plan: recrea todos los conectores) y #582 (`BZZZ_HOST_OPSRUN` + regenerar); bundle opsRUN con #113 y #114. Comprobar `mensajes` > 0, tablero sin «BzzzBX unavailable», correos solo-HTML con asunto. Releer los 3 correos que entraron seudonimizados (otra línea base).
+- Henry en pinch-01: una sola pasada con `reportes/despliegue-pinch01-3-dic.md` (§A solo lectura primero, para no repetir pasos). Bzzz a `2a9166f` (#582, #583, #584, #585, #586 y #588; #583 recrea todos los conectores, #588 quita «BzzzBX unavailable») y tarjeta opsRUN con `BZZZ_HOST_OPSRUN` + regenerar; opsRUN `97c1bca` → `b6f706c` (#113, #114, #115) con `reportes/bundles/opsrun-b6f706c.bundle` (sha256 `22e0cb9c…760e`). Comprobar `mensajes` > 0, tablero sin «BzzzBX unavailable», correo solo-HTML con asunto, front v5. Releer los 3 correos seudonimizados (otra línea base).
 - Grupo A de opsRUN propuesto, sin lanzar: G21 M1/M2 (#56, lo primero), CSP lookahead (#99), `write_po` M2/L1/L2 (#93), B3 de #88, purga y rebuild test de la caché (OPR-22), quitar el nombre de la caja del ensayo.
 - Decisiones de Henry (grupo B): `confirmarEnlace` (otro cliente/propiedad), bzzz#540 doble aprobación vs OPR-23 P-H3, preguntas abiertas de OPR-18/29/34/36.
 
@@ -41,7 +41,7 @@
 - Externos (OPR-11, OPR-24, OPR-37, OPR-38, Paused, Reschedule/Cancel): no cierran esta semana sin BzzzBX/PINCH.
 
 **Siguiente paso**
-- #115 ya está fusionado (`b6f706c`). Cuando Henry quite el `deny` de ssh, lanzar el grupo A en los carriles de Hetzner (`ssh agentes-dev`, `~/Projects/opsRUN`, ventanas L9/L11/L2c/CI libres), G21 M1/M2 primero, cada uno con revisión corta. Detalle en `reportes/ronda-30-11-noche.md`.
+- Henry corre §A de `reportes/despliegue-pinch01-3-dic.md` y pega la salida; luego el resto de la hoja. Después, cuando Henry quite el `deny` de ssh, lanzar el grupo A en los carriles de Hetzner (`ssh agentes-dev`, `~/Projects/opsRUN`, ventanas L9/L11/L2c/CI libres), G21 M1/M2 primero, cada uno con revisión corta. Detalle en `reportes/ronda-30-11-noche.md`.
 
 ## Hecho
 - 2026-12-01 (sesión orquestadora de BOb/D77, sin cambios en el código de Relevo): **BOb instalado en Febor y en model-01, con datos reales en Febor.** Henry corrió cada comando en las cajas.
