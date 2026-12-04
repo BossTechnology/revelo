@@ -53,7 +53,7 @@
 - 4 dic (~09:32 Bogotá): **#118 fusionado por Henry** sobre `f7a8ef5` (el head con APTO), merge `b343f2e`.
 - 4 dic (~11:50 Bogotá): **#120 fusionado** (`--merge --match-head-commit e8f814f`, merge `1e191ec`), con el OK del lote, CLEAN y CI 8/8. El grupo c en rojo no era código: los 4 servicios de runner de agentes-dev se reiniciaron juntos a las 06:27 UTC (`ActiveEnterTimestamp`, `NRestarts=0`) y el job recibió «shutdown signal» a mitad de los tests; pasó en el reintento.
 - **#116 (`9807719`) ya no es fusionable: `CONFLICTING` con main** (choca en `src/app/_ventana/barra-acciones.tsx` y `paneles-accion.test.tsx`, que tocó #118). Resolver el conflicto cambia el head: hace falta APTO nuevo y OK nuevo de Henry. El OK sobre `9807719` ya no sirve.
-- **#124 (`dae3cde`): CLEAN, CI 8/8, APTO** (issuecomment-7402584540). Solo falta el OK de Henry por PR y head.
+- **#124 fusionado** con OK de Henry sobre `dae3cde` (`--match-head-commit`, merge `8effae5`).
 - CI en agentes-dev: el `EACCES` sobre `/usr/local/bin/node` es un aviso inofensivo (symlink a nvm que `gha` no lee; setup-node usa el toolcache) y sale también en jobs verdes. No hay nada que arreglar. Sí queda la propuesta de cambiar `if: always()` del job `e2e` por `if: ${{ !cancelled() }}` (toca el workflow, requiere OK).
 - Propuesta de prioridad (no decidida por Henry): #123 y #124 se pueden aparcar si el PO no se enciende esta semana.
 - Después del lote: hoja de despliegue de pinch-01 con el nuevo main, comprobación visual (§D), decisiones del grupo B y deuda de opsRUN.
