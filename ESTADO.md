@@ -25,12 +25,12 @@
 **Hecho**
 - Entrega opsRUN v1.1 del 3-dic pasada. Fusionados en bzzz: #577, #580, #581 (llenador gmail-<tenant>), #582 (tarjeta opsRUN en el portal), #583 (correos solo-HTML en claro, D85) y #584 (nota D45). En opsRUN: #113 (maxSockets 6) y #114 (front igual al demo). Cada uno con revisión independiente LIMPIO.
 - 3 dic (noche): opsRUN#115 @`89944ac` con revisión independiente **APTO**, publicada en el PR (comentario 7396987019). Avisos no bloqueantes: peor caso de lectura ~87 s (los cortes en cola se reintentan contra la misma cola), ping hasta 20 s en cola, prueba de 40 lecturas con plazo de 1 s sensible a CI cargada. CI: todo verde salvo Playwright grupo b (`e2e/conversacion.spec.ts` C1: 7 entradas en vez de 3; ajeno al transporte, main verde en `2434027`); relanzados los jobs fallidos.
+- 3 dic (noche, ~21:00 Bogotá): **opsRUN#115 fusionado** con OK de Henry (`--merge --match-head-commit 89944ac`, merge `b6f706c`). CI 8/8 en verde: Playwright grupo b pasó en el reintento (C1 no se repitió); el job que junta resultados («Playwright y pool contra Postgres») se canceló colgado en `runner-3` en su último paso y pasó al relanzarlo solo.
 - Skill personal `/limpiar` creada (`~/.claude/skills/limpiar/SKILL.md`): handoff + sesión nueva que retoma + vaciar la vieja.
 - Henry decidió: tras la demo, **solo opsRUN** hasta dejarlo listo esta semana. Todos los agentes y orquestadores pasados a Sonnet 5.5 (Hetzner por defecto incluido). Cron de rondas quitado; tarea «Orquestador de arneses cada 4 h» pausada.
 
 **Pendiente**
 - Henry en pinch-01: desplegar bzzz #581 (hoja `reportes/hoja-581-pinch01.md`), #583 (`actualizar.sh` img-conectores, mirar el plan: recrea todos los conectores) y #582 (`BZZZ_HOST_OPSRUN` + regenerar); bundle opsRUN con #113 y #114. Comprobar `mensajes` > 0, tablero sin «BzzzBX unavailable», correos solo-HTML con asunto. Releer los 3 correos que entraron seudonimizados (otra línea base).
-- opsRUN#115 (head `89944ac`): CLEAN, los 8 checks en verde (Playwright grupo b pasó en el reintento, C1 no volvió) y APTO publicado. Sin fusionar: espera el OK de Henry en la sesión «opsRUN#115: CI y fusión; luego grupo A» (`local_1110d8c6-d6c3-4fdf-955b-d3ec965c450d`), que fusiona con `--match-head-commit 89944ac`.
 - Grupo A de opsRUN propuesto, sin lanzar: G21 M1/M2 (#56, lo primero), CSP lookahead (#99), `write_po` M2/L1/L2 (#93), B3 de #88, purga y rebuild test de la caché (OPR-22), quitar el nombre de la caja del ensayo.
 - Decisiones de Henry (grupo B): `confirmarEnlace` (otro cliente/propiedad), bzzz#540 doble aprobación vs OPR-23 P-H3, preguntas abiertas de OPR-18/29/34/36.
 
@@ -41,7 +41,7 @@
 - Externos (OPR-11, OPR-24, OPR-37, OPR-38, Paused, Reschedule/Cancel): no cierran esta semana sin BzzzBX/PINCH.
 
 **Siguiente paso**
-- Henry da el OK de fusión de #115 en la sesión «opsRUN#115: CI y fusión; luego grupo A» (ya tiene el contexto; no abrir otra). Luego, cuando Henry quite el `deny` de ssh, lanzar el grupo A en los carriles de Hetzner (`ssh agentes-dev`, `~/Projects/opsRUN`, ventanas L9/L11/L2c/CI libres), G21 M1/M2 primero, cada uno con revisión corta. Detalle en `reportes/ronda-30-11-noche.md`.
+- #115 ya está fusionado (`b6f706c`). Cuando Henry quite el `deny` de ssh, lanzar el grupo A en los carriles de Hetzner (`ssh agentes-dev`, `~/Projects/opsRUN`, ventanas L9/L11/L2c/CI libres), G21 M1/M2 primero, cada uno con revisión corta. Detalle en `reportes/ronda-30-11-noche.md`.
 
 ## Hecho
 - 2026-12-01 (sesión orquestadora de BOb/D77, sin cambios en el código de Relevo): **BOb instalado en Febor y en model-01, con datos reales en Febor.** Henry corrió cada comando en las cajas.
