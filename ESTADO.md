@@ -15,6 +15,12 @@
 - bzzz#586 (en el portal de Pinch, solo el logo de Pinch; `BZZZ_SIN_MARCA_BOSS=1`): Henry dijo «resuelve». **El conflicto sigue SIN resolver**: la sesión del logo (`local_356a11df`) también se pasó de contexto y paró antes de empezar. La entrega está en la nota compartida `pinch-01-portal-sin-marca-boss.md`. Primer paso de la sesión nueva: merge de origin/main en la rama de #586 para quitar el DIRTY de `76b6939`, sin rebase ni force push. El APTO que hay publicado vale solo para `76b6939`. Con el head nuevo y el CI en verde, lanzar una revisión independiente (subagente) sobre ese head exacto, publicar APTO/NO APTO y, si es APTO, pedir el OK de fusión. Después, `BZZZ_SIN_MARCA_BOSS=1` en `/opt/bzzz/compose/.env` de pinch-01 y regenerar el portal; los comandos los da la sesión del logo.
 - Deuda de opsRUN: L10c intermitente (`login.spec.ts:315`), el test de `from_name` contra el transporte real, una semilla del falso con `from_name`, la ADR de D85 y el Composer apagado.
 
+**Bloqueado**
+- Nada en opsRUN. R1 (`m:…`) y el saliente vacío de R10 los arregla Bzzz (sesión Pinch).
+
+**Siguiente paso**
+- En `/Users/henrygarzon/Projects/bzzz`: `gh pr view 586` y leer `pinch-01-portal-sin-marca-boss.md`. Merge de `origin/main` en la rama de #586, sin rebase ni force push; correr los bancos de pruebas del portal; push; esperar a que el CI quede verde. Después lanzar la revisión independiente sobre el head nuevo.
+
 ## Handoff orquestador 2-3 dic (sin cambios en el código de Relevo)
 **Hecho**
 - Entrega opsRUN v1.1 del 3-dic pasada. Fusionados en bzzz: #577, #580, #581 (llenador gmail-<tenant>), #582 (tarjeta opsRUN en el portal), #583 (correos solo-HTML en claro, D85) y #584 (nota D45). En opsRUN: #113 (maxSockets 6) y #114 (front igual al demo). Cada uno con revisión independiente LIMPIO.
