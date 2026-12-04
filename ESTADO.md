@@ -49,8 +49,10 @@
 - Externos (OPR-11, OPR-24, OPR-37, OPR-38, Paused, Reschedule/Cancel): no cierran esta semana sin BzzzBX/PINCH.
 
 **Siguiente paso**
-- Henry, en la sesión «Orquestar el lote del grupo A de opsRUN»: escribir «OK #116 @9807719»; revisar que el lote #119–#123 quedó fusionado; dar el OK de #118 y #124 cuando lleguen sus APTO. Si el PR del grupo A no se va a desplegar aún, el siguiente paso después es la hoja de despliegue de pinch-01 con el nuevo main.
-
+- 4 dic (~06:30 Bogotá): fusionados #121 (`9b3524e`), #119 (`751154b`), #122 (`8e45667`) y #123 (`70d5038`), cada uno con CI 8/8 y `--match-head-commit`. La app marca #118 como fusionado: confirmar quién lo fusionó y sobre qué head (el APTO nuevo era sobre `f7a8ef5`). Faltan #116 (`9807719`, OK de Henry, CI corriendo), #120 (`e8f814f`, Playwright grupo c en rojo: ver si es código o runner) y #124 (`dae3cde`, APTO nuevo, CI en cola, falta OK de Henry).
+- CI en agentes-dev: los 4 runners funcionan; la cola se destrabó con un force-cancel de un run viejo de #124. Un intento de #118 falló por `EACCES` en `/usr/local/bin/node` (digest-mismatch), sin verificar si quedó arreglado.
+- Propuesta de prioridad (no decidida por Henry): #123 y #124 se pueden aparcar si el PO no se enciende esta semana.
+- Después del lote: hoja de despliegue de pinch-01 con el nuevo main, comprobación visual (§D), decisiones del grupo B y deuda de opsRUN.
 ## Hecho
 - 2026-12-01 (sesión orquestadora de BOb/D77, sin cambios en el código de Relevo): **BOb instalado en Febor y en model-01, con datos reales en Febor.** Henry corrió cada comando en las cajas.
   - Febor: ventana `ventana-bob.sh` (motor `7e274fe8`, 23 migraciones, F-58 OK; bob-web `855116e` sano y atestado; certificado de vecina; `feeder.env`; feeder con cron cada 15 min; `verify-deployment` con 0 fallos y 15 avisos; SigNoz confirmado). El certificado entró por la rama (b): el `cert-vecina.sh` de Febor es el viejo (`df1d9769`); la rama (a) dejó `clientes/bob.key` en la CA, se instaló a mano y Henry la borró con `shred`.
