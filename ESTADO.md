@@ -12,14 +12,14 @@
 - Hallazgos pasados a la sesión Pinch: R1 muestra `m:…` crudo (es anterior a D85 y no se re-proyectó) y el correo saliente de R10 llega vacío (enviados sin destinatarios, asunto ni cuerpo).
 
 **Pendiente**
-- bzzz#586 (en el portal de Pinch, solo el logo de Pinch; `BZZZ_SIN_MARCA_BOSS=1`): Henry dijo «resuelve». **El conflicto sigue SIN resolver**: la sesión del logo (`local_356a11df`) también se pasó de contexto y paró antes de empezar. La entrega está en la nota compartida `pinch-01-portal-sin-marca-boss.md`. Primer paso de la sesión nueva: merge de origin/main en la rama de #586 para quitar el DIRTY de `76b6939`, sin rebase ni force push. El APTO que hay publicado vale solo para `76b6939`. Con el head nuevo y el CI en verde, lanzar una revisión independiente (subagente) sobre ese head exacto, publicar APTO/NO APTO y, si es APTO, pedir el OK de fusión. Después, `BZZZ_SIN_MARCA_BOSS=1` en `/opt/bzzz/compose/.env` de pinch-01 y regenerar el portal; los comandos los da la sesión del logo.
+- bzzz#586 (solo el logo de Pinch): **hecho**. Fusionado en `2a9166f` y desplegado en pinch-01 el 3 dic (ver el handoff del orquestador).
 - Deuda de opsRUN: L10c intermitente (`login.spec.ts:315`), el test de `from_name` contra el transporte real, una semilla del falso con `from_name`, la ADR de D85 y el Composer apagado.
 
 **Bloqueado**
 - Nada en opsRUN. R1 (`m:…`) y el saliente vacío de R10 los arregla Bzzz (sesión Pinch).
 
 **Siguiente paso**
-- En `/Users/henrygarzon/Projects/bzzz`: `gh pr view 586` y leer `pinch-01-portal-sin-marca-boss.md`. Merge de `origin/main` en la rama de #586, sin rebase ni force push; correr los bancos de pruebas del portal; push; esperar a que el CI quede verde. Después lanzar la revisión independiente sobre el head nuevo.
+- Ver el handoff del orquestador, justo debajo.
 
 ## Handoff orquestador 2-3 dic (sin cambios en el código de Relevo)
 **Hecho**
@@ -35,6 +35,8 @@
 - pinch-01, avisos viejos de `actualizar.sh`: O-6 sin atestación de opsRUN, 18 contenedores sin migrar a redes D59, GoTrue recibe `supabase.env` entero, la BD de identidad recibe secretos, `docker diff` > 100 rutas en presidio-analyzer y kafka. Sedimento sin borrar: `config/kafka-connect/mongodb/pinch-01.json(.save)`, `conectores/altas/gmail.borrador.json`.
 - `.claude/launch.json` en relevo sin versionar (los permisos del agente no dejan `git add` en `.claude/`): commit de Henry o ignorarlo. Bzzz sigue en `puerta-cola-de-conexiones` con `ESTADO.md` y HANDOFF*.md de otras sesiones; opsRUN con `HANDOFF.md` suelto.
 - Grupo A de opsRUN propuesto, sin lanzar: G21 M1/M2 (#56, lo primero), CSP lookahead (#99), `write_po` M2/L1/L2 (#93), B3 de #88, purga y rebuild test de la caché (OPR-22), quitar el nombre de la caja del ensayo.
+- Modal de Requests de opsRUN (opción A, maqueta PINCH): sin PR. Lo llevan las sesiones «Modal de Requests: terminar opción A y abrir PR» y «Modal de Requests: e2e verdes, capturas y PR», en el worktree `modal-requests-maqueta-56cf84`, rama `opr-modal-requests-maqueta`; las e2e iban en 81 de 161, sin fallos. Falta `supabase test db`, capturas, PR, CI y despliegue. Henry: revisar la redacción de OPR-26 §5.1 y §11.2.
+- bzzz#589 (declarar `opsrun-produccion` como vecina, preventivo): abierto. La verificación del 3 dic ya da «VECINAS RED · LIMPIA» y V13–V15 de opsRUN cumplen. Henry decide si se fusiona como prevención o se cierra.
 - Decisiones de Henry (grupo B): `confirmarEnlace` (otro cliente/propiedad), bzzz#540 doble aprobación vs OPR-23 P-H3, preguntas abiertas de OPR-18/29/34/36.
 
 **Bloqueado / espera a Henry**
