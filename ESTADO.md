@@ -5,6 +5,12 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
+## Handoff bzzz#586 y accesos de Pinch (7 dic, sin cambios en el código)
+- **Hecho:** bzzz#586 (portal solo con la marca de Pinch) fusionado el 3 dic en `2a9166f` con APTO sobre `f3a0bc0`; la sesión del logo comprobó que pinch-01 ya lo sirve (no se miró en navegador). El 7 dic Henry creó en pinch-01 las cuentas de Neal, Fernando y Juliana (`invitar-portal.sh --para todas`) y las dio de alta en opsRUN como `operations` (aplicado: 3 altas). Scripts usados: `reportes/operadores-pinch01-7-dic.sh` y `reportes/operadores-pinch01-juliana.sh` (no repetir `--aplicar`).
+- **Pendiente (Henry):** enviar los 3 correos; los enlaces de activación caducan 24 h después del 7 dic. Si alguno caducó, repetir solo la invitación. Confirmar que los 3 entran al portal y a opsRUN (no se comprobó). Fernando quedó sin apellido en opsRUN.
+- **Bloqueado:** nada. Ojo: los enlaces de activación quedaron en el chat de esa sesión.
+- **Siguiente paso:** ninguno para Claude en esta tarea; el trabajo abierto sigue en el handoff de abajo.
+
 ## Handoff lote opsRUN y caja de Pinch en inglés (7 dic, sin cambios en el código de Relevo)
 - **Hecho:** opsRUN #116–#124 y #126 fusionados; #127 fusionado por Henry. bzzz #591 y #592 (caja de Pinch en inglés) fusionados en main (#591 en `5ada8f4` → `69b3baf`, #592 en `1eed165` → `ca14ef1`). Las dos las fusionó la cuenta `hdgarzon` antes de la orden; #592 entró con un check aún pendiente. Se archivaron 20 sesiones viejas.
 - **Pendiente:** bzzz #593 (resto del inglés en Pinch) abierto con CI verde, esperando revisión y fusión de Henry. bzzz #594 (`puerta-apps` delante del router de opsRUN) abierto en `4d4fd83`, con CI corriendo.
