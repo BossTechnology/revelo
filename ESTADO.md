@@ -5,6 +5,12 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
+## Handoff lote opsRUN y caja de Pinch en inglés (7 dic, sin cambios en el código de Relevo)
+- **Hecho:** opsRUN #116–#124 y #126 fusionados; #127 fusionado por Henry. bzzz #591 y #592 (caja de Pinch en inglés) fusionados en main (#591 en `5ada8f4` → `69b3baf`, #592 en `1eed165` → `ca14ef1`). Las dos las fusionó la cuenta `hdgarzon` antes de la orden; #592 entró con un check aún pendiente. Se archivaron 20 sesiones viejas.
+- **Pendiente:** bzzz #593 (resto del inglés en Pinch) abierto con CI verde, esperando revisión y fusión de Henry. bzzz #594 (`puerta-apps` delante del router de opsRUN) abierto en `4d4fd83`, con CI corriendo.
+- **Bloqueado (decide Henry):** la sesión pinch-ingles agregó `BZZZ_IDIOMA=en` en `compose/.env` de pinch-01, sin tocar nada más. Henry decide si esa línea se queda. Tampoco se sabe quién fusionó #591 y #592.
+- **Siguiente paso:** escribir la hoja de despliegue de pinch-01 con el main nuevo de opsRUN (#116, #119, #120, #122, #123, #124 sin desplegar; modelo: `reportes/opsrun-deploy-pinch01-97c1bca.md`). Luego Henry despliega en la caja bzzz #591, #592 y #593 con `rsync` y `actualizar.sh --plan`/`--aplicar`. El tercer agente que pidió Henry nunca se aclaró. Los commits de ESTADO en esta rama siguen sin push.
+
 ## Handoff priorización de las tarjetas de Henry (7 dic, sin cambios en el código)
 **Hecho**
 - Revisadas las 69 tarjetas en turno de Henry (`mi_turno`): 45 JR (Pinch), 9 BZZ, 7 BOB, 4 OPR y 4 TBT. Se ordenaron en 5 tandas:
