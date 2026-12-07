@@ -24,8 +24,11 @@
 **Bloqueado**
 - JR-2: esperando las IP de administración de TI de Pinch (paquete de Paola, punto 10).
 
+- BZZ-19 (7 dic, con OK de Henry): respuesta publicada (normal, sin pasar turno). D62 está firmado desde el 25 nov (bzzz#457). Verificado en main: `bob_migrador` está en la matriz §3.2 y PR-4 reescrito (P5 y contrato); la reconstrucción se promete «desde lo que expone bzzz-vecinos»; columna `tenant` en `detections` (bzzz#501); el límite de `value`=0 escrito en `OPERACION_vecinos.md`; `verify-deployment.sh` comprueba `migrador.env` (`probar-verify-migrador.sh`); adaptador 3.7 fusionado (BOb-engine #71 y #75); el paso es configurable (`BOB_FEEDER_STEP_SECONDS`). Henry cierra la tarjeta desde la web.
+- Pendientes de BZZ-19, de Henry y todavía sin tarjeta: (1) `servicio.cotejo` no lo llaman ni el feeder ni `verify-deployment.sh`; (2) reanudar una reconstrucción es manual, nada guarda la última ventana; (3) la marca `bzzz.test`: sin código ni D-record (Federico sugiere D-record); (4) la prueba de reconstrucción por `bzzz-vecinos` no ha corrido; (5) el informe de Febor va en BOB-20.
+
 **Siguiente paso**
-- Abrir la tanda 2 con BZZ-19 («P5 is the critical path — what does it need to get signed?»): leerla con `ver_tarea`, proponerle a Henry una respuesta y seguir con BZZ-10, BZZ-13, BOB-11, BOB-15 y BOB-17. Las IAs proponen y Henry firma.
+- Seguir la tanda 2 con BZZ-10, y luego BZZ-13, BOB-11, BOB-15 y BOB-17, más BZZ-24 (CI rojo de bzzz main). Una tarjeta a la vez: `ver_tarea`, verificar en los repos, borrador para Henry y su OK antes de `responder`. Henry: cerrar BZZ-19 desde la web y decidir si los 4 pendientes de arriba van en tarjetas.
 
 ## Handoff tarjetas OPR al día (7 dic, sin cambios en el código)
 **Hecho**
