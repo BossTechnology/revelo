@@ -5,6 +5,23 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
+## Handoff tarjetas OPR al día (7 dic, sin cambios en el código)
+**Hecho**
+- Con OK de Henry (filas 1 a 5), comentarios con PRs y SHAs de merge en OPR-61, OPR-28, OPR-25, OPR-22 y OPR-32. No se movió ninguna columna ni turno: el MCP no puede cerrar handoffs, eso lo hace Henry desde la web.
+- Henry cerró OPR-61 y OPR-25 desde la web el 7 dic; las dos figuran como Terminado.
+- Lo que corre en pinch-01 es opsRUN `b343f2e` (según opsRUN #125), que trae #115, #117, #118 y #121. #116 se fusionó el 7 dic (`e17f489`, no el 4 dic). Hoy main está en `e17f489`.
+
+**Pendiente**
+- Desplegar main `e17f489` en pinch-01, con #116, #119, #120, #122, #123 y #124. Falta la hoja de despliegue y la comprobación visual (§D); el despliegue lo ejecuta Henry.
+- OPR-28 y OPR-22: Henry las cierra desde la web después de desplegar `e17f489`.
+- Opcional: comentar #122 (`8e45667`, G21 M1/M2) en OPR-21 u OPR-2. Crear una tarjeta para el despliegue de `e17f489`, solo si Henry la pide.
+
+**Bloqueado**
+- BOB-20: no hay evidencia de los 4 pasos en Febor posteriores al 2 dic. Henry tiene que decir cuáles corrió antes de comentar la tarjeta.
+
+**Siguiente paso**
+- Preparar la hoja de despliegue de opsRUN `e17f489` en pinch-01 (desde `b343f2e`; trae #116, #119, #120, #122, #123 y #124), siguiendo el modelo de `reportes/despliegue-pinch01-3-dic.md`, con la comprobación visual §D. El despliegue lo ejecuta Henry.
+
 ## Handoff sesión relevo · carril opsRUN (3 dic)
 **Hecho**
 - opsRUN #111 (contraste) y #112 (`from_name`, D85, columna opcional de `mensajes`) fusionados; main `97c1bca` con CI 8/8. Bundle `reportes/bundles/opsrun-97c1bca.bundle` (sha256 `0fc14e24…6e36`) e instructivo `reportes/opsrun-deploy-pinch01-97c1bca.md`. Desplegado en pinch-01 y revisado en el Chrome de Henry (solo lectura): 10 requests reales, con remitente, asunto y texto en claro y sin errores de consola.
