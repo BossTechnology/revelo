@@ -5,6 +5,28 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
+## Handoff priorización de las tarjetas de Henry (7 dic, sin cambios en el código)
+**Hecho**
+- Revisadas las 69 tarjetas en turno de Henry (`mi_turno`): 45 JR (Pinch), 9 BZZ, 7 BOB, 4 OPR y 4 TBT. Se ordenaron en 5 tandas:
+  1. Cierres: OPR-28, BOB-20, JR-2 y BOB-18.
+  2. Decisiones: BZZ-19 primero (P5, ruta crítica), BZZ-10, BZZ-13, BOB-11, BOB-15 y BOB-17. Va junto con BZZ-24, el CI rojo de bzzz main.
+  3. En curso: OPR-22; JR-7, 8, 9, 11, 16, 17, 27, 28, 29 y 31; BZZ-22 y BZZ-23; OPR-12 y OPR-33.
+  4. Hoja de ruta de Pinch por grupos: B MongoDB → F Acciones (JR-39 desbloquea `create_job` de OPR-28) → C Wix y QuickBooks → D Comunicaciones → E CRM.
+  5. Después o fuera del turno: G (JR-43 a 49), H (JR-50 a 52), BOB-7, BOB-21, BZZ-16, BZZ-20, BZZ-21 y TBT-4 a 7.
+- BOB-18: con el OK de Henry, respuesta publicada a las dos preguntas de Federico del 15 nov. Las 5 reglas de rutas de captura valen para WhatsApp y formularios, con un estado más: «depende del plan o contrato del proveedor». R2 y R3 van como una frase en la lista de Diana (BZZ-12), R2 antes que R3. Turno pasado a Federico. Henry queda con 68 tarjetas.
+- OPR-12 y OPR-33 no son externos: el «equipo de BzzzBX» es trabajo de Henry. Se pasaron a la tanda 3.
+
+**Pendiente**
+- Tanda 1: OPR-28 (desplegar `e17f489`, ver el handoff de abajo, y cerrarla desde la web) y BOB-20 (Henry dice si corrió los 4 pasos en Febor).
+- Tanda 2: una sesión de grill con las 6 decisiones, más BZZ-24.
+- En BOB-18 quedaron 3 datos marcados como «not yet verified»: que YCloud es la ruta de WhatsApp en uso, que el webhook de YCloud está activo y si el Asterisk de Febor guarda el CDR en una base de datos o en CSV.
+
+**Bloqueado**
+- JR-2: esperando las IP de administración de TI de Pinch (paquete de Paola, punto 10).
+
+**Siguiente paso**
+- Abrir la tanda 2 con BZZ-19 («P5 is the critical path — what does it need to get signed?»): leerla con `ver_tarea`, proponerle a Henry una respuesta y seguir con BZZ-10, BZZ-13, BOB-11, BOB-15 y BOB-17. Las IAs proponen y Henry firma.
+
 ## Handoff tarjetas OPR al día (7 dic, sin cambios en el código)
 **Hecho**
 - Con OK de Henry (filas 1 a 5), comentarios con PRs y SHAs de merge en OPR-61, OPR-28, OPR-25, OPR-22 y OPR-32. No se movió ninguna columna ni turno: el MCP no puede cerrar handoffs, eso lo hace Henry desde la web.
@@ -12,7 +34,8 @@
 - Lo que corre en pinch-01 es opsRUN `b343f2e` (según opsRUN #125), que trae #115, #117, #118 y #121. #116 se fusionó el 7 dic (`e17f489`, no el 4 dic). Hoy main está en `e17f489`.
 
 **Pendiente**
-- Desplegar main `e17f489` en pinch-01, con #116, #119, #120, #122, #123 y #124. Falta la hoja de despliegue y la comprobación visual (§D); el despliegue lo ejecuta Henry.
+- Desplegar opsRUN `e17f489` en pinch-01 con #116, #119, #120, #122, #123 y #124. La hoja está lista (7 dic): `reportes/despliegue-pinch01-7-dic.md`, con el bundle `reportes/bundles/opsrun-e17f489.bundle` (sha256 `f232e6e0…`). Trae una migración, `20270103130000_write_po_reenvio` (#124, solo `create or replace` de `write_po`), que `opsrun.sh deploy` aplica solo. No trae variables nuevas. Falta el OK de Henry sobre la hoja; el despliegue lo ejecuta él.
+- `main` de opsRUN ya está en `b75a68e` (#126), pero ese PR solo trae documentos, así que no hace falta desplegarlo.
 - OPR-28 y OPR-22: Henry las cierra desde la web después de desplegar `e17f489`.
 - Opcional: comentar #122 (`8e45667`, G21 M1/M2) en OPR-21 u OPR-2. Crear una tarjeta para el despliegue de `e17f489`, solo si Henry la pide.
 
@@ -20,7 +43,7 @@
 - BOB-20: no hay evidencia de los 4 pasos en Febor posteriores al 2 dic. Henry tiene que decir cuáles corrió antes de comentar la tarjeta.
 
 **Siguiente paso**
-- Preparar la hoja de despliegue de opsRUN `e17f489` en pinch-01 (desde `b343f2e`; trae #116, #119, #120, #122, #123 y #124), siguiendo el modelo de `reportes/despliegue-pinch01-3-dic.md`, con la comprobación visual §D. El despliegue lo ejecuta Henry.
+- Henry revisa `reportes/despliegue-pinch01-7-dic.md` y da el OK. Después corre §A a §D en pinch-01 y pega las salidas. Con §D bien, comentar en OPR-28 y OPR-22 y pedirle a Henry que las cierre desde la web.
 
 ## Handoff sesión relevo · carril opsRUN (3 dic)
 **Hecho**
