@@ -49,8 +49,11 @@
 
 - BZZ-10 (7 dic, con OK de Henry): respuesta publicada (normal, sin pasar turno). La decisión es D80, firmada el 27 nov (bzzz#486, nota #490); la tarjeta no lo sabía. Lo que queda: `evidence_kind` no está en el código, y no está verificado que el colector mande a la DLQ un evento nuevo sin categorías. La aprobación de Pinch sigue abierta en PIN-11 y PIN-12. Henry cierra la tarjeta desde la web.
 
+- BZZ-13 (7 dic, grill con Henry, sin publicar): (1) el estéreo que anunció Diana (30 nov, 2 dic) no está verificado en ningún lado; Henry corre en Febor, solo lectura, el comando de `docs/OPERACION_conectores.md:261` de bzzz (`docker exec bzzz-conector-pbx … /metricas | grep '^conector_audio_forma'`) y se publica la cifra de `canales` tal cual, o que el conector no la expone; (2) la alerta 18 sigue retenida con la regla de Federico; (3) la 19 se importa después de la lectura, en otra ventana; (4) una sola respuesta normal cuando haya cifra, sin pasar turno. La nota de Diana sobre D55 «sin firmar» va en BOB-6, no en BZZ-13.
+
 **Siguiente paso**
-- Seguir la tanda 2 con BZZ-13, BOB-11, BOB-15 y BOB-17, más BZZ-24 (CI rojo de bzzz main). Una tarjeta a la vez: `ver_tarea`, verificar en los repos, borrador para Henry y su OK antes de `responder`. Henry: cerrar BZZ-19 y BZZ-10 desde la web y decidir si los 4 pendientes de arriba van en tarjetas.
+- BZZ-13: esperar la lectura de Henry en Febor y redactar la respuesta con la cifra.
+- Seguir la tanda 2 con BOB-11, BOB-15 y BOB-17, más BZZ-24 (CI rojo de bzzz main). Una tarjeta a la vez: `ver_tarea`, verificar en los repos, borrador para Henry y su OK antes de `responder`. Henry: cerrar BZZ-19 y BZZ-10 desde la web y decidir si los 4 pendientes de arriba van en tarjetas.
 
 ## Handoff tarjetas OPR al día (7 dic, sin cambios en el código)
 **Hecho**
