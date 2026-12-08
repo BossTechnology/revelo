@@ -5,6 +5,20 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
+## Handoff carril BOb: módulos de IA para Carlos y ruta de engines (8 dic, sin cambios en el código de Relevo)
+- **Hecho:**
+  - Guía para Carlos: `BOb-guia-carlos-modulos-ia.md` (raíz de relevo, sin commitear). Explica la arquitectura, el entorno local, el estado de los 5 módulos de IA, el orden y las reglas. No lleva fechas. La sección 6 la actualizó la sesión de decisiones.
+  - Henry firmó las decisiones que bloqueaban a Carlos (D55, anomalías, BObee, temas, coherencia y proceso). Quedaron en BOb-engine PR #100 (ADR 0002-0007 más una enmienda); la revisión se corrigió en `73bd6b7`.
+  - Análisis de los documentos de visión (Real_Time_Central_Intelligence_Vision_ES_v1.1, AI_MOTIF, MOTIF_Product_v1-1-1) contra BOb: lo hizo la sesión «Ruta de implementación». El archivo `vision-mo…` está en la carpeta de notas compartidas.
+  - Pausada la tarea programada «Orquestador de arneses cada 4 h»: creaba una sesión nueva en cada pasada. Las 6 sesiones que dejó siguen sin archivar, por decisión de Henry.
+  - Pausado el aviso por correo de cada 10 minutos (cron de sesión), por pedido de Henry.
+- **Pendiente:**
+  - Henry firma el rol del timer y fusiona BOb-engine#100.
+  - Decidir si la guía de Carlos se commitea (y dónde) y si va en PDF. Luego enviársela, junto con las tarjetas de Relevo 12, 14 y 16 y el handoff v1.2.
+  - Henry lee el análisis de visión y firma las decisiones de la ruta de engines.
+- **Bloqueado:** nada técnico. Todo espera firma o decisión de Henry.
+- **Siguiente paso:** sesión nueva. Leer el reporte de la sesión «Ruta de implementación» y el archivo `vision-mo…`, y llevar a Henry por sus decisiones (con `/abogado-del-diablo` para las caras).
+
 ## Handoff despliegue opsRUN e17f489 en pinch-01 (7 dic) — DESPLEGADO Y REVISADO
 - **Hecho:** Henry desplegó `e17f489` en pinch-01 con `reportes/despliegue-pinch01-7-dic.md` (§A cuadró, migración `20270103130000_write_po_reenvio` aplicada, humo y guard de secretos en verde, contenedor `healthy`). El «Loading board…» era la pestaña de Claude in Chrome congelada, no el servidor: en una ventana normal de Henry el tablero carga. Además `b343f2e..e17f489` no toca `page.tsx`, `lib/tablero/*` ni `lib/sesion/servidor.ts` (G21 de #122 solo cambió un test). §D completa: D.3 (307 a `/sign-in`) y la cabecera CSP comprobadas con curl; D.1, D.2, D.4 en consola y D.5 las confirmó Henry. Con su OK se comentó en OPR-28 y OPR-22 que `e17f489` corre en pinch-01 (normal, sin pasar turno).
 - **OPR-11 (7 dic):** Henry le pide a Renzo por WhatsApp dos llaves de Anthropic: una para la IA de opsRUN (Haiku) y otra para Rossi (Opus), cada una en su workspace con tope de gasto, y pregunta si la cuenta tiene ZDR. Las llaves no van atadas a un modelo. La de opsRUN va en el `.env` de pinch-01 (BzzzBX), nunca en opsRUN: `una-sola-salida.test.ts` prohíbe el SDK de Anthropic. Falta además la capa de IA en Bzzz (`v1/opsrun/ai_analisis`, `ai_propuesta`).
@@ -21,9 +35,9 @@
 
 ## Handoff lote opsRUN y caja de Pinch en inglés (7 dic, sin cambios en el código de Relevo)
 - **Hecho:** opsRUN #116–#124 y #126 fusionados; #127 fusionado por Henry. bzzz #591 y #592 (caja de Pinch en inglés) fusionados en main (#591 en `5ada8f4` → `69b3baf`, #592 en `1eed165` → `ca14ef1`). Las dos las fusionó la cuenta `hdgarzon` antes de la orden; #592 entró con un check aún pendiente. Se archivaron 20 sesiones viejas.
-- **Pendiente:** bzzz #593 (resto del inglés en Pinch) abierto con CI verde, esperando revisión y fusión de Henry. bzzz #594 (`puerta-apps` delante del router de opsRUN) abierto en `4d4fd83`, con CI corriendo.
+- **Pendiente:** bzzz #593 fusionado (`b8d35e9` → `74fb472`). bzzz #594 (`puerta-apps` delante del router de opsRUN) abierto en `4d4fd83`, con CI corriendo.
 - **Bloqueado (decide Henry):** la sesión pinch-ingles agregó `BZZZ_IDIOMA=en` en `compose/.env` de pinch-01, sin tocar nada más. Henry decide si esa línea se queda. Tampoco se sabe quién fusionó #591 y #592.
-- **Siguiente paso:** escribir la hoja de despliegue de pinch-01 con el main nuevo de opsRUN (#116, #119, #120, #122, #123, #124 sin desplegar; modelo: `reportes/opsrun-deploy-pinch01-97c1bca.md`). Luego Henry despliega en la caja bzzz #591, #592 y #593 con `rsync` y `actualizar.sh --plan`/`--aplicar`. El tercer agente que pidió Henry nunca se aclaró. Los commits de ESTADO en esta rama siguen sin push.
+- **Siguiente paso:** opsRUN no necesita despliegue: pinch-01 ya corre `e17f489` y `b6e7152` (main) solo suma docs (#125-#127); hoja por si acaso en `reportes/opsrun-deploy-pinch01-b6e7152.md`. El CI de main en `b6e7152` salió rojo (run 47913764313, un Playwright de redirección; ¿intermitente?). Henry despliega en la caja bzzz #591, #592 y #593 con `rsync` y `actualizar.sh --plan`/`--aplicar`. El tercer agente que pidió Henry nunca se aclaró. Los commits de ESTADO en esta rama siguen sin push.
 
 ## Handoff priorización de las tarjetas de Henry (7 dic, sin cambios en el código)
 **Hecho**
