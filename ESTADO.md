@@ -71,9 +71,11 @@
 
 - BZZ-13 (7 dic, grill con Henry, sin publicar): (1) el estéreo que anunció Diana (30 nov, 2 dic) no está verificado en ningún lado; Henry corre en Febor, solo lectura, el comando de `docs/OPERACION_conectores.md:261` de bzzz (`docker exec bzzz-conector-pbx … /metricas | grep '^conector_audio_forma'`) y se publica la cifra de `canales` tal cual, o que el conector no la expone; (2) la alerta 18 sigue retenida con la regla de Federico; (3) la 19 se importa después de la lectura, en otra ventana; (4) una sola respuesta normal cuando haya cifra, sin pasar turno. La nota de Diana sobre D55 «sin firmar» va en BOB-6, no en BZZ-13.
 
+- BOB-11 (8 dic, grill con Henry, publicada: normal, sin pasar turno): los 4 puntos de D-31 ya están en BOb-engine main `7195f91`: topes al escribir la intención como fila `suppressed` con motivo, estado `awaiting_approval` que el drenaje nunca toma, triggers `trg_response_requires_limit` y `trg_autobotz_keeps_limit` contra el enganche sin tope, `alert_log_id NOT NULL` con llave foránea. Las 3 pruebas están en `tests/slice6-registries-outbox.test.mjs`. Diferencia nombrada: no hay «scheduled integrity check»; lo reemplazan los dos triggers. No se verificó si las migraciones están aplicadas en Febor. Henry cierra la tarjeta desde la web.
+
 **Siguiente paso**
 - BZZ-13: esperar la lectura de Henry en Febor y redactar la respuesta con la cifra. El 8 dic Henry corrió el comando en su Mac («No such container»); hay que correrlo dentro de la caja de Febor, primero `docker ps --format '{{.Names}}' | grep -i conector` por si el contenedor se llama distinto.
-- Seguir la tanda 2 con BOB-11, BOB-15 y BOB-17, más BZZ-24 (CI rojo de bzzz main). Una tarjeta a la vez: `ver_tarea`, verificar en los repos, borrador para Henry y su OK antes de `responder`. Henry: cerrar BZZ-19 y BZZ-10 desde la web y decidir si los 4 pendientes de arriba van en tarjetas.
+- Seguir la tanda 2 con BOB-15 y BOB-17, más BZZ-24 (BOB-11 hecha el 8 dic) (CI rojo de bzzz main). Una tarjeta a la vez: `ver_tarea`, verificar en los repos, borrador para Henry y su OK antes de `responder`. Henry: cerrar BZZ-19 y BZZ-10 desde la web y decidir si los 4 pendientes de arriba van en tarjetas.
 
 ## Handoff tarjetas OPR al día (7 dic, sin cambios en el código)
 **Hecho**
