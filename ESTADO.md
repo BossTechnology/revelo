@@ -5,6 +5,12 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
+## Handoff capa de IA de Bzzz para opsRUN (OPR-36/37) (8 dic, sin código todavía)
+- **Hecho:** Henry aprobó las 5 recomendaciones de alineación («Sí, las 5»): una decisión nueva (D86?) con un proxy `bzzz-salida-ia` que solo llega a `api.anthropic.com:443`; sale el correo original y los candidatos con ID y nombre, sin teléfonos ni correos; los resultados van en tablas `bzzz_ia` del Postgres de la caja, con las vistas `v1/opsrun/ai_analisis` y `ai_propuesta`; un trabajador en Python con el patrón de `puente_opsrun.py`; el interruptor `opsrun_ia` apagado, la llave solo desde `ANTHROPIC_API_KEY` en el `.env` de la caja y el modelo `BZZZ_IA_MODELO` (por omisión `claude-haiku-5-5`). El contrato del lado de opsRUN ya estaba aprobado (spec `ia-real-bzzzbx.md` §4 y §5.3). `lib/claude.ts` y `/api/ai` son de bob-web, no de Bzzz.
+- **Pendiente:** construir según la sección «APROBADO» de la nota compartida `bzzz-capa-ia-opsrun-alineacion.md` (carpeta side-session-notes/local_a49c87f7-…). Termina en un PR en bzzz con pruebas verdes y una revisión APTO, sin fusionar ni desplegar.
+- **Bloqueado (externo):** la llave y ZDR (Renzo, OPR-11); la firma de D86 y su frase para clientes (Henry); el rol de lectura del write-back de opsRUN en la caja (el mismo hueco H-4 de `puente_opsrun`).
+- **Siguiente paso:** abrir un worktree nuevo de `~/Projects/Bzzz` desde `origin/main` y seguir los pasos 1-7 de la sección «APROBADO» de la nota.
+
 ## Handoff carril BOb: módulos de IA para Carlos y ruta de engines (8 dic, sin cambios en el código de Relevo)
 - **Hecho:**
   - Guía para Carlos: `BOb-guia-carlos-modulos-ia.md` (raíz de relevo, sin commitear). Explica la arquitectura, el entorno local, el estado de los 5 módulos de IA, el orden y las reglas. No lleva fechas. La sección 6 la actualizó la sesión de decisiones.
@@ -22,7 +28,7 @@
 ## Handoff despliegue opsRUN e17f489 en pinch-01 (7 dic) — DESPLEGADO Y REVISADO
 - **Hecho:** Henry desplegó `e17f489` en pinch-01 con `reportes/despliegue-pinch01-7-dic.md` (§A cuadró, migración `20270103130000_write_po_reenvio` aplicada, humo y guard de secretos en verde, contenedor `healthy`). El «Loading board…» era la pestaña de Claude in Chrome congelada, no el servidor: en una ventana normal de Henry el tablero carga. Además `b343f2e..e17f489` no toca `page.tsx`, `lib/tablero/*` ni `lib/sesion/servidor.ts` (G21 de #122 solo cambió un test). §D completa: D.3 (307 a `/sign-in`) y la cabecera CSP comprobadas con curl; D.1, D.2, D.4 en consola y D.5 las confirmó Henry. Con su OK se comentó en OPR-28 y OPR-22 que `e17f489` corre en pinch-01 (normal, sin pasar turno).
 - **OPR-11 (7 dic):** Henry le pide a Renzo por WhatsApp dos llaves de Anthropic: una para la IA de opsRUN (Haiku) y otra para Rossi (Opus), cada una en su workspace con tope de gasto, y pregunta si la cuenta tiene ZDR. Las llaves no van atadas a un modelo. La de opsRUN va en el `.env` de pinch-01 (BzzzBX), nunca en opsRUN: `una-sola-salida.test.ts` prohíbe el SDK de Anthropic. Falta además la capa de IA en Bzzz (`v1/opsrun/ai_analisis`, `ai_propuesta`).
-- **Pendiente (Henry):** cerrar OPR-28 y OPR-22 desde la web. Confirmar que no queda `/home/bzzzops/opsrun-e17f489.bundle` en la caja (paso F).
+- **Pendiente (Henry):** cerrar OPR-28 y OPR-22 desde la web. Paso F hecho: el bundle ya no está en la caja (comprobado el 8 dic).
 - **Bloqueado:** nada.
 - **Siguiente paso:** cierres de OPR hechos el 7 dic con OK de Henry: OPR-5 y OPR-60 en Terminado (OPR-60 con nota que pasa a OPR-21 la decisión en `docs/decisions` de Bzzz, que no existe, y la prueba en navegador de la cookie `__Host-` y la IP real en Traefik). OPR-62 sigue abierta: falta que Henry decida DX-2 (asunto, cuerpo o ambos, y cuánto tapa el filtro). Lo que sigue es la tanda 2 de decisiones (abajo).
 - **Revisión de OPR (mismo día):** de 47 abiertas, 15 son V1.5/V2. Cierres posibles esta semana: OPR-28, OPR-22 (tras este deploy), OPR-5 (solo pasar a Terminado), OPR-60 (superada por el dominio `opsrun.pinch.bzzzbx.com`, ver OPR-21), OPR-62 (falta DX-2). Bloqueo mayor: OPR-11 (cuenta y llave de Claude en la caja + capa de IA en Bzzz que publique `v1/opsrun/ai_analisis` y `ai_propuesta`, aún no escrita).
