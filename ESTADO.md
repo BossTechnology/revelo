@@ -69,7 +69,8 @@
 
 ## Handoff bzzz#586 y accesos de Pinch (7 dic, sin cambios en el código)
 - **Hecho:** bzzz#586 (portal solo con la marca de Pinch) fusionado el 3 dic en `2a9166f` con APTO sobre `f3a0bc0`; la sesión del logo comprobó que pinch-01 ya lo sirve (no se miró en navegador). El 7 dic Henry creó en pinch-01 las cuentas de Neal, Fernando y Juliana (`invitar-portal.sh --para todas`) y las dio de alta en opsRUN como `operations` (aplicado: 3 altas). Scripts usados: `reportes/operadores-pinch01-7-dic.sh` y `reportes/operadores-pinch01-juliana.sh` (no repetir `--aplicar`).
-- **Pendiente (Henry):** enviar los 3 correos; los enlaces de activación caducan 24 h después del 7 dic. Si alguno caducó, repetir solo la invitación. Confirmar que los 3 entran al portal y a opsRUN (no se comprobó). Fernando quedó sin apellido en opsRUN.
+- **9 dic:** los enlaces de Neal y Fernando caducaron sin usarse. Henry reemitió las dos invitaciones en pinch-01 (`/opt/bzzz/scripts/invitar-portal.sh <correo> --para todas`, salió `tipo=invite` porque ninguno había activado la cuenta). No se repitió el alta en opsRUN. Los enlaces nuevos caducan 24 h después y quedaron solo en el chat de esa sesión; los correos van en inglés y se los envía Henry.
+- **Pendiente (Henry):** enviar los correos con los enlaces nuevos a Neal y Fernando, y el de Juliana si no se envió. Confirmar que los 3 entran al portal y a opsRUN (no se comprobó). Fernando sigue sin apellido en opsRUN: el correo se lo pide; al tenerlo, corregir su `display_name`.
 - **Bloqueado:** nada. Ojo: los enlaces de activación quedaron en el chat de esa sesión.
 - **Siguiente paso:** ninguno para Claude en esta tarea; el trabajo abierto sigue en el handoff de abajo.
 
