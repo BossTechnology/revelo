@@ -5,6 +5,24 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
+## Revisión del aviso «PR mergeado: ¿mover a Terminado?» en OPR (8 dic, solo lectura)
+- **Hecho:** leídas con `ver_tarea` las 24 tarjetas OPR abiertas con el aviso; comprobado en opsRUN `origin/main` (`7666093`, #128) y Bzzz `origin/main` (`0417f2b`). Conclusión: el aviso no sirve. El vínculo a Git se hace por mención, así que casi todas arrastran PRs de otras tarjetas (OPR-11 ← #35/#52/#59/#68/#80 de OPR-36/37; OPR-41 ← #87 «acciones no disponibles»; OPR-12 ← #63, spec de Rosie). Ningún «Hecho cuando» se cumple solo con un PR fusionado: casi todos piden una prueba en staging o una firma.
+- **Mover (hecho verificado):** ninguna.
+- **No mover:**
+  - Decisión sin firma completa: OPR-2 (método firmado el 29 nov, falta la lista de usuarios de Federico), OPR-4 (hilo vacío, turno de Fernando).
+  - Externo pendiente: OPR-6 (Federico: fechas, vistas de IA, límite de filas, roles por entorno; sin llamada de prueba desde staging), OPR-8 y OPR-9 (Renzo, sin respuesta), OPR-10 (Finance/CI, Paid en staging), OPR-12 (sin predicción consultable; #63 es solo el spec de Rosie), OPR-13 (PINCH IT, 10DLC), OPR-14 (Renzo, Gmail solo lectura, pedido el 2 dic).
+  - Depende de un externo aunque el código esté en main: OPR-16 (`send_email` contra el falso; necesita OPR-14), OPR-17 (#92 en main con `BZZZBX_TEXTOS` apagado; necesita OPR-13), OPR-18 (pide E2E-1 y E2E-9; E2E-9 está fuera de la beta), OPR-33 (opsRUN #71/#90 y en Bzzz las 9 reglas como datos en `conectores/reglas/signal_maker/` con casos sintéticos, pero no disparan en staging; depende de OPR-8/9).
+  - Depende de OPR-11: OPR-36 (bzzz#597 abierto), OPR-37 (#80 en main sobre el falso, falta medir en staging), OPR-39 (hilo vacío).
+  - Fuera de la beta (D5 revisada): OPR-24 (write-back) y OPR-38 (Rosie, solo spec).
+  - El PR no corresponde: OPR-41 (training; #87 es de acciones no disponibles; no hubo entrenamiento).
+  - QA real pendiente: OPR-40 (Henry canceló el QA en modo falso el 2 dic; el QA va en pinch-01 con requests de correos reales, que dependen de OPR-15/14).
+  - No se tocan: OPR-11 (externo, Renzo) y OPR-21 (PR abierto, CI en rojo).
+- **Dudosa (pregunta para Henry):**
+  - OPR-3: tu firma del 29 nov es «provisional, se confirma con Operations de PINCH», y en Bzzz los límites salen como `provisional`. ¿La das por final, o la tarjeta espera a PINCH?
+  - OPR-42: el hilo fija la beta para el 3 dic a las 14:00, pero no hay firma de go-live. ¿Se entregó ese día? Si sí, falta anotarlo como firmado.
+  - OPR-44: pediste fechas de JR-47 y D47 (aceptado en OPR-6), pero no confirmaste el orden JR-47 → JR-46 → JR-48. JR-47 ya da 41.065 jobs en pinch-01. ¿Confirmas el orden y se anota?
+- **Siguiente paso:** Henry responde las tres dudosas. Ninguna tarjeta se mueve sin su OK; él cierra desde la web.
+
 ## Handoff lista de cierre del 8 dic (7 pasos, uno a la vez)
 - **Hecho:**
   - Paso 1: Henry desplegó bzzz main `b666513` (#591, #593, #595) en pinch-01 con `actualizar.sh --aplicar`. Cambiaron solo `portal/index.html`, `portal/portal.js` y `ESTADO.md`, sin acciones (#594 ya estaba). Verify da NO conforme solo por el fallo conocido de la atestación de `opsrun-produccion` (no hay nada en `/opt/opsrun/atestaciones`); los 5 avisos ya se conocían (redes D59, `docker diff` de presidio y kafka, secretos de GoTrue y de la base de identidad). No se revirtió. `https://pinch.bzzzbx.com/` ya sirve el `index.html` nuevo (lleva `.decidida`). `BZZZ_IDIOMA=en` sigue en `compose/.env`.
