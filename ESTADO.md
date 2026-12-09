@@ -5,6 +5,27 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
+## Capa de IA de Bzzz para opsRUN, OPR-36/37 (8-9 dic)
+- **Hecho:** abierto bzzz#597 (`opsrun-analisis-anticipado`, head `0a86e85`). El CI está en verde (`conectores` pasó al segundo reintento por una prueba inestable que no es del PR). Una revisión independiente le dio **APTO** sobre `b203168` y lo mantuvo sobre `0a86e85`. Contiene:
+  - el trabajador `ia-opsrun`, del perfil `ia`, con el interruptor `opsrun_ia` apagado;
+  - `bzzz_ia` en Postgres, donde la base impone los estados, y las vistas `ai_analisis` y `ai_propuesta`;
+  - el proxy `salida-ia`, que solo deja pasar un nombre al 443;
+  - D86 en el registro como «sin firmar», con sus insumos en `docs/INSUMOS_D86_proxy_salida_ia.md`, y el runbook `docs/OPERACION_ia_opsrun.md`.
+  No está fusionado ni desplegado.
+- **Bloqueado:**
+  - La firma de D86 y la frase para clientes: Henry.
+  - La llave del modelo, ZDR y la confirmación del modelo contra esa cuenta: Renzo (OPR-11).
+  - El lector del write-back de opsRUN en la caja: H-4.
+- **Pendiente:**
+  - Antes de firmar D86, Henry revisa el volumen que sale por llamada (hasta 2000 nombres de contacto por correo; §2 de los insumos).
+  - Fusionar #597, con el OK de Henry.
+  - Recomendaciones de la revisión que no bloquean:
+    - que `bzzz_ia_opsrun` no pueda pertenecer a otro rol (`pg_auth_members`);
+    - limitar `ia/` en la lista blanca de imágenes solo a `ia/Dockerfile`;
+    - anotar en §3 del runbook que, mientras `actualizar.sh` diga «nada», la imagen se reconstruye a mano.
+  - Aparte: `conectores/pruebas/test_puente_opsrun.py` falla de forma intermitente cuando otras pruebas corren antes (1 de cada 10 en local). Es de main y no del PR.
+- **Siguiente paso:** Henry firma D86 (o la corrige) y decide si se fusiona #597. Cuando llegue la llave, C11 en la caja según `docs/OPERACION_ia_opsrun.md` §5.
+
 ## Revisión del aviso «PR mergeado: ¿mover a Terminado?» en OPR (8 dic, solo lectura)
 - **Hecho:** leídas con `ver_tarea` las 24 tarjetas OPR abiertas con el aviso; comprobado en opsRUN `origin/main` (`7666093`, #128) y Bzzz `origin/main` (`0417f2b`). Conclusión: el aviso no sirve. El vínculo a Git se hace por mención, así que casi todas arrastran PRs de otras tarjetas (OPR-11 ← #35/#52/#59/#68/#80 de OPR-36/37; OPR-41 ← #87 «acciones no disponibles»; OPR-12 ← #63, spec de Rosie). Ningún «Hecho cuando» se cumple solo con un PR fusionado: casi todos piden una prueba en staging o una firma.
 - **Mover (hecho verificado):** ninguna.
