@@ -5,6 +5,20 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
+## Handoff lista de cierre del 8 dic (7 pasos, uno a la vez)
+- **Hecho:**
+  - Paso 1: Henry desplegó bzzz main `b666513` (#591, #593, #595) en pinch-01 con `actualizar.sh --aplicar`. Cambiaron solo `portal/index.html`, `portal/portal.js` y `ESTADO.md`, sin acciones (#594 ya estaba). Verify da NO conforme solo por el fallo conocido de la atestación de `opsrun-produccion` (no hay nada en `/opt/opsrun/atestaciones`); los 5 avisos ya se conocían (redes D59, `docker diff` de presidio y kafka, secretos de GoTrue y de la base de identidad). No se revirtió. `https://pinch.bzzzbx.com/` ya sirve el `index.html` nuevo (lleva `.decidida`). `BZZZ_IDIOMA=en` sigue en `compose/.env`.
+- **Pendiente:**
+  - Paso 1: que Henry confirme con Cmd+Shift+R que el portal muestra solo el logo PINCH y en inglés. Sedimento en la caja, para revisar otro día y no hoy: `config/kafka-connect/mongodb/pinch-01.json(.save)`, `conectores/altas/gmail.borrador.json`, `compose/.env.antes-opr21` y `ruta-opsrun.yml.antes-opr21`. Puede borrarse `/tmp/bzzz-main` en el Mac (copia vieja sin git), solo con el sí de Henry.
+  - Paso 2: agentes-dev en Hetzner, según la nota `agentes-dev-costo-08dic.md`. Henry confirma el tipo y el precio en la consola. Se le muestra la lista exacta de lo que se apaga (26 `claude` ociosos en tmux, el `next-server` de `opsRUN-rev-91` y 6 Supabase de laboratorio) y se espera su sí. No tocar los 4 `actions.runner*`. Antes de redimensionar a 8 vCPU y 32 GB, poner `OPSRUN_RUNS_ON=ubuntu-latest`.
+  - Paso 3: BZZ-13. Henry corre en Febor `docker ps --format '{{.Names}}' | grep -i conector` y el `/metricas | grep '^conector_audio_forma'` de `docs/OPERACION_conectores.md:261`. Con la cifra de `canales` se redacta la respuesta y se publica con su OK (normal).
+  - Paso 4: Henry cierra desde la web BZZ-19, BZZ-10, OPR-28, OPR-22 y BOB-11; se comprueba con `ver_board` o `buscar`.
+  - Paso 5: BOB-20. Preguntarle si corrió los 4 pasos en Febor y responder con su OK.
+  - Paso 6: BOB-17 y BZZ-24, una a la vez (`ver_tarea`, verificar, borrador y OK). Ojo: el último commit (`bb92ffa`) ya dice «BZZ-24 verificada y respondida»; revisar antes de repetirlo. Si pide código, va en una sesión aparte.
+  - Paso 7: preguntarle a Henry qué era el «tercer agente».
+- **Bloqueado:** nada. Todo espera a Henry.
+- **Siguiente paso:** sesión nueva desde el paso 2. La sesión «Login único» abrió bzzz PR #596 y siguió en `opr21-opsrun-puerta`: no tocarlas.
+
 ## Handoff capa de IA de Bzzz para opsRUN (OPR-36/37) (8 dic, sin código todavía)
 - **Hecho:** Henry aprobó las 5 recomendaciones de alineación («Sí, las 5»): una decisión nueva (D86?) con un proxy `bzzz-salida-ia` que solo llega a `api.anthropic.com:443`; sale el correo original y los candidatos con ID y nombre, sin teléfonos ni correos; los resultados van en tablas `bzzz_ia` del Postgres de la caja, con las vistas `v1/opsrun/ai_analisis` y `ai_propuesta`; un trabajador en Python con el patrón de `puente_opsrun.py`; el interruptor `opsrun_ia` apagado, la llave solo desde `ANTHROPIC_API_KEY` en el `.env` de la caja y el modelo `BZZZ_IA_MODELO` (por omisión `claude-haiku-5-5`). El contrato del lado de opsRUN ya estaba aprobado (spec `ia-real-bzzzbx.md` §4 y §5.3). `lib/claude.ts` y `/api/ai` son de bob-web, no de Bzzz.
 - **Pendiente:** construir según la sección «APROBADO» de la nota compartida `bzzz-capa-ia-opsrun-alineacion.md` (carpeta side-session-notes/local_a49c87f7-…). Termina en un PR en bzzz con pruebas verdes y una revisión APTO, sin fusionar ni desplegar.
