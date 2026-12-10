@@ -5,7 +5,7 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
-## Metodología de trabajo con orquestadores y ahorro de tokens (10 dic, paso 1 cerrado)
+## Metodología de trabajo con orquestadores y ahorro de tokens (10 dic, pasos 1 y 2a cerrados)
 
 **Hecho (solo análisis, sin cambios en código ni en Relevo):**
 - Mapa de Boss Technology. Producto base: BzzzBX (repo `bzzz`), una caja por cliente. Engines encima: BOB, Momentum, EyeSite activos; Metamap y Chass1s quietos; Flashboards, Sentient y Machina solo en la web. A medida: opsRUN y jobRUN (Pinch), Relevo (interno).
@@ -47,7 +47,19 @@ Orden acordado con Henry (10 dic): 1 → 2a → 4 → 5 → 3 → 6 → 7. El re
 
 **Paso 1 cerrado:** Henry autorizó el MCP de Relevo (10 dic).
 
-**Siguiente paso:** paso 2a (rescate de cambios sin commit, ramas sin push y PRs abiertos en los worktrees del app), sesión nueva con Sonnet.
+**Paso 2a hecho (10 dic, rescate de los worktrees del app de Claude, últimas dos semanas):**
+- Alcance: 23 worktrees del registro del app (`~/Library/Application Support/Claude/git-worktrees.json`), los `agent-*` y otros que el registro no lista, y el checkout principal de Relevo. Los PRs se consultaron en vivo con `gh`.
+- **A commit y PR (Henry decidió):** Relevo, commit `1eae27f` en `docs-estado-limpieza-3-dic` (HANDOFF, guía y paquete de ejemplos para Carlos, ESTADO); bzzz#605 (acta de entrega Febor v1.0, BZZ-27), bzzz#606 (análisis ZBX-3 y ZBX-22), bzzz#607 (banco del alta de opsrun en el CI y guía de staging, OPR-6); opsRUN#132 (arreglo de L8 en `alertas.spec.ts`, sin verificar con el e2e) y opsRUN#133 (arnés del e2e del modal y `launch.json`).
+- **A rama de respaldo en bzzz:** `respaldo/pinch-b1-red-kafka-connect`, `respaldo/pinch-b2-lector-desplegable`, `respaldo/pinch-b3-llenador-mapeo-pinch`, `respaldo/pinch-b4-catalogo-nombres-intermedio` (trabajo único del 1 dic que main no tiene; la sesión de Pinch decide qué sirve) y `respaldo/estado-ycloud-pruebas-ciegas` (commit `3f1eefb`, ya superado por el ESTADO de main; la rama local se borró).
+- **Descartado, con copia en `~/respaldo-rescate-2a-10dic/`:** los cambios de `alta-gmail-pin47` (ya estaban en main), `q.json` y `tmp-base.mjs` / `tmp-q.mjs`.
+- **Quedó fuera a propósito:** bzzz#603 (Kardex `init: true`, con conflicto con main) lo lleva otra sesión; `gallant-shaw` (Bob-New) tiene una sesión viva con 1 archivo sin commit.
+- **Fuera del rango de dos semanas, sin tocar:** 12 worktrees de oct y nov, cada uno con 1 archivo suelto, y el commit `88d79a7` sin push en `febor-main` (merge del 9 oct). Henry decide si se rescatan.
+- **PRs abiertos que siguen sin worktree en el app:** bzzz#602 (limpio, espera el OK de Henry) y #566 (viejo, ver si sigue vigente), opsRUN#130 (SMS, CI no verde), relevo#39, y los de E-Irene, utilia y dependabot.
+- Fallo propio, sin daño: un archivo temporal quedó un momento en el worktree de esta sesión y se movió antes de cualquier cambio.
+
+**Paso 2a cerrado:** en las dos últimas semanas no queda trabajo sin commit ni sin push en los worktrees del app, salvo bzzz#603 y `gallant-shaw`, que son de sesiones vivas.
+
+**Siguiente paso:** paso 4 (`/grill-me` de la metodología con Opus, y después `/to-spec`), sesión nueva. Usa como ejemplos reales los casos de este rescate: ramas `respaldo/`, los PRs que chocaron con main (bzzz#607, opsRUN#132) y la sesión doble sobre bzzz#603.
 
 ## Entrega de opsRUN a Pinch: los 4 conectores de punta a punta en pinch-01 (9 dic, solo lectura)
 Base: opsRUN `origin/main` `5f97257` (ya incluye #129), Bzzz `origin/main` `ed8f2d8` (ya incluye #597), tablero OPR y JR leído el 9 dic. Lo que corre en pinch-01 sale del ESTADO de Bzzz (3, 4 y 7 dic): **sin comprobar hoy en la caja**. pinch-01 corre opsRUN `e17f489` (7 dic), 19 commits detrás de main.
