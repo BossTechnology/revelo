@@ -5,6 +5,38 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
+## Metodología de trabajo con orquestadores y ahorro de tokens (10 dic, solo conversación: nada implementado)
+
+**Hecho (solo análisis, sin cambios en código ni en Relevo):**
+- Mapa de Boss Technology. Producto base: BzzzBX (repo `bzzz`), una caja por cliente. Engines encima: BOB, Momentum, EyeSite activos; Metamap y Chass1s quietos; Flashboards, Sentient y Machina solo en la web. A medida: opsRUN y jobRUN (Pinch), Relevo (interno).
+- Clientes: Pinch (OPR, JR), Zerrano (ZBX, ZES), Fuerza de Fuerza (TBT) y Febor (sin empresa en Relevo; su trabajo va dentro de BZZ y BOB). ZBX se trabaja en el repo `bzzz`.
+- Propuesta de metodología, sin firmar: orquestador de producto (único que manda agentes a su repo) y orquestador de cliente (cuida la entrega y pide por tarjeta de Relevo); arnés como reglas automáticas y no como otro agente (un worktree por tarea, carriles por carpeta con guard de CI, zonas compartidas con candado, cola de fusión, números reservados); agentes con una tarjeta, una rama y un PR.
+- Piezas de Orca que encajan: workers de orquestación, mensajes entre agentes, automatizaciones (hoy ninguna creada) y bots (Pull request review, Unreviewed agent work, CI failures, Workspace cleanup). GitHub aparece sin conectar en los bots de Orca.
+- Fugas de tokens vistas: plugins que no se usan cargados en cada sesión (ventas, legal, finanzas, marketing, Qt, Wix, SEO, Figma, Twilio con 188 herramientas), aviso largo del plugin de Vercel al iniciar, sesiones observadoras de claude-mem (sin medir), documentos enormes en Bzzz (`PROJECT_STATE.md` ~340 KB, `ESTADO.md` ~180 KB) y modelo caro en tareas de rutina.
+- Sesiones del app de Claude en esta Mac, última semana: ~67 de relevo, ~30 de Bzzz, 12 de turnOS, 11 de Utilia y varias de opsRUN en worktrees sueltos.
+
+**Plan de acción (un paso = una sesión nueva; no se empieza el siguiente sin cumplir el "Hecho cuando"):**
+
+| Paso | Qué se hace | Dónde | Modelo | Hecho cuando |
+|---|---|---|---|---|
+| 1 | Reglas contra las fugas de tokens: plugins por proyecto, avisos de inicio solo donde aplican, tabla de modelo según la tarea, medir las sesiones observadoras de claude-mem | Configuración de Claude Code (global y por repo) | Sonnet | Una sesión nueva en `relevo` arranca sin plugins ajenos y Henry ve el antes y el después en tokens de arranque |
+| 2 | Inventario de las sesiones del app de Claude (últimas dos semanas): proyecto, tarea, rama o PR, estado, tarjeta de Relevo. Revisar cambios sin commit en los worktrees del app | Solo lectura en la Mac | Sonnet | Henry tiene la tabla y marcó cada fila: sigue, se cierra o se une |
+| 3 | Migración: un workspace de Orca por tarea que sigue, con su rama, su tarjeta y una nota corta de relevo | Orca | Sonnet | Ninguna tarea viva depende de una sesión del app |
+| 4 | `/grill-me` de la metodología (orquestador de producto y de cliente, arnés, carriles, zonas con candado, tope de frentes, qué fusiona el orquestador sin OK) y después `/to-spec` | Repo `relevo`, `docs/` | Opus | Hay una spec única firmada por Henry |
+| 5 | CI en Hetzner: dos niveles, filtros por ruta, cancelar corridas viejas, cachés en el runner, runners idénticos | El repo que más minutos gasta | Sonnet | El CI rápido baja de 3 minutos y el pesado solo corre en PR listo |
+| 6 | Piloto de la spec en `bzzz` con Zerrano: mapa de carriles, guard de CI, reglas en `CLAUDE.md`, bots Pull request review y Unreviewed agent work | Repo `bzzz` | Opus para el guard, Sonnet para el resto | El guard se vio fallar una vez y dos agentes trabajaron en paralelo sin pisarse |
+| 7 | Una semana de uso, ajustes a la spec y copia a opsRUN, BOb-engine, Bob-New, relevo y momentum (una sesión por repo) | Cada repo | Sonnet | Todos los repos activos tienen carriles, guard y reglas |
+
+Los pasos 1, 2 y 5 no dependen de la spec y pueden adelantarse. El 6 necesita el 4.
+
+**Lo que solo puede hacer Henry:** conectar GitHub en los bots de Orca; activar la cola de fusión y la protección de ramas en la organización; firmar la spec y los OK permanentes; contestar lo que está "sin confirmar"; decidir si BOb-engine sigue en GitHub CI.
+
+**Sin confirmar por Henry:** si JR va en el repo `jobRUN`; si `CHS` es Chass1s; qué es `CredSys`; si Sentient, Machina y Flashboards existen como producto; si TBT y Momentum tienen repo; si se crea Febor como empresa en Relevo; si se agregan Zerrano y la relación dueña/clientes al glosario de `CONTEXT.md`.
+
+**Bloqueado:** nada.
+
+**Siguiente paso:** sesión nueva para el paso 1 del plan (reglas contra las fugas de tokens).
+
 ## Entrega de opsRUN a Pinch: los 4 conectores de punta a punta en pinch-01 (9 dic, solo lectura)
 Base: opsRUN `origin/main` `5f97257` (ya incluye #129), Bzzz `origin/main` `ed8f2d8` (ya incluye #597), tablero OPR y JR leído el 9 dic. Lo que corre en pinch-01 sale del ESTADO de Bzzz (3, 4 y 7 dic): **sin comprobar hoy en la caja**. pinch-01 corre opsRUN `e17f489` (7 dic), 19 commits detrás de main.
 
