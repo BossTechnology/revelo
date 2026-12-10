@@ -5,6 +5,33 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
+## Decisiones de los módulos de IA de BOb, sección 6 de la guía de Carlos (7-9 dic)
+
+**Hecho**
+- Henry firmó todas las decisiones de la sección 6. D55 y BObee pasaron antes por el abogado del diablo.
+- Quedaron escritas en BOb-engine, PR #100 (rama `docs-decisiones-modulos-ia`):
+  - ADR 0002 a 0007;
+  - una entrada nueva en `contract-amendments.md`;
+  - una nota de estado en las specs de Slice 4 y 4b.
+- Una revisión independiente del PR encontró hallazgos (1 alto, 4 medios). Quedaron corregidos en `73bd6b7`.
+- Se reescribió la sección 6 de `BOb-guia-carlos-modulos-ia.md` en «Resuelto» y «Sigue abierto», sin fechas.
+- La sesión hija construyó el timer de `bob_evaluate` (ADR 0004) en el PR #101, con CI en verde sobre `9559d00`.
+
+**Pendiente**
+- Henry fusiona el #100 y después el #101. El #101 depende del #100.
+- La revisión independiente del #101 no había terminado cuando la sesión hija reportó.
+- La guía de Carlos (`BOb-guia-carlos-modulos-ia.md`) sigue sin commitear en relevo.
+
+**Bloqueado**
+- El riesgo legal (Ley 1581) antes de encender cualquier fuente. Dueño: Henry.
+- Los cambios de contrato de temas y de `coherence`. Los firma Federico.
+- La regla MECA.
+- La cuenta de Claude del cliente.
+
+**Siguiente paso**
+- Revisar la desviación que reportó la sesión del #101: le negaron permisos al hacer staging.
+- Fusionar el #100 y el #101.
+
 ## Entrega de opsRUN a Pinch: los 4 conectores de punta a punta en pinch-01 (9 dic, solo lectura)
 Base: opsRUN `origin/main` `5f97257` (ya incluye #129), Bzzz `origin/main` `ed8f2d8` (ya incluye #597), tablero OPR y JR leído el 9 dic. Lo que corre en pinch-01 sale del ESTADO de Bzzz (3, 4 y 7 dic): **sin comprobar hoy en la caja**. pinch-01 corre opsRUN `e17f489` (7 dic), 19 commits detrás de main.
 
@@ -20,6 +47,8 @@ Base: opsRUN `origin/main` `5f97257` (ya incluye #129), Bzzz `origin/main` `ed8f
 **Decisiones de Henry (9 dic, tarde):** el proveedor de SMS es **Twilio** (falta contestarle a Diana en OPR-5). El correo sale por **Gmail** (send-as del buzón compartido) y no por SendGrid. Las llaves de Anthropic llegan el 10 dic.
 - Para Gmail falta: añadir el alcance `gmail.send` al cliente OAuth (hoy es `gmail.readonly`), que el dueño del buzón vuelva a autorizar, y el alias send-as. Además hay que escribir un **adaptador de Gmail** en el plano: no existe (PIN-62 lo dejó fuera) y tiene que responder en el mismo hilo (`threadId`, `In-Reply-To`, `References`). También hay que abrirle a `api.gmail.com` la salida de la caja.
 - Para Twilio, con el 10DLC aprobado falta: el SID y el token (o una API key) en la caja; el número o el Messaging Service dentro de la campaña 10DLC; el StatusCallback y la URL de entrantes apuntando a la caja; y STOP/HELP. A eso se suma el código: el alta de `twilio` y de `twilio-entrantes`, el traductor `send_text` y la lectura real de entrantes en opsRUN.
+
+- Henry (9 dic, tarde) confirma **Gmail y no SendGrid**: quiere que los correos queden en la carpeta Enviados del buzón compartido. Le pide a Renzo `gmail.send` y el send-as. Publicado en OPR-5 que sigue Twilio.
 
 **Orden propuesto (lo más largo primero, y en paralelo lo que ya casi está):**
 1. **Hoy, Henry con Federico:** cerrar el proveedor de SMS en OPR-5 y contestar a Diana. Decidir por dónde sale el correo (SendGrid o Gmail send-as). Sin esto, el 10DLC no arranca y el traductor de `send_email` no se puede escribir.
