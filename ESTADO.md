@@ -5,7 +5,7 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
-## Metodología de trabajo con orquestadores y ahorro de tokens (10 dic, pasos 1 y 2a cerrados)
+## Metodología de trabajo con orquestadores y ahorro de tokens (10 dic, pasos 1 y 2a cerrados; paso 4 con la spec escrita y sin firmar)
 
 **Hecho (solo análisis, sin cambios en código ni en Relevo):**
 - Mapa de Boss Technology. Producto base: BzzzBX (repo `bzzz`), una caja por cliente. Engines encima: BOB, Momentum, EyeSite activos; Metamap y Chass1s quietos; Flashboards, Sentient y Machina solo en la web. A medida: opsRUN y jobRUN (Pinch), Relevo (interno).
@@ -59,7 +59,32 @@ Orden acordado con Henry (10 dic): 1 → 2a → 4 → 5 → 3 → 6 → 7. El re
 
 **Paso 2a cerrado:** en las dos últimas semanas no queda trabajo sin commit ni sin push en los worktrees del app, salvo bzzz#603 y `gallant-shaw`, que son de sesiones vivas.
 
-**Siguiente paso:** paso 4 (`/grill-me` de la metodología con Opus, y después `/to-spec`), sesión nueva. Usa como ejemplos reales los casos de este rescate: ramas `respaldo/`, los PRs que chocaron con main (bzzz#607, opsRUN#132) y la sesión doble sobre bzzz#603.
+**Paso 4 hecho (10 dic): spec escrita, falta firmarla.**
+- Archivo: `docs/diseno/spec-metodologia-orquestadores.md` (commits `d0d5da2` y `8b2bfa9`). Salió de un `/grill-me` de 4 rondas y una revisión externa.
+- Lo acordado:
+  - Orquestador de producto y orquestador de cliente.
+  - Una tarjeta, una rama y un PR por agente.
+  - Tope de 3 agentes por repo y 2 frentes por cliente.
+  - Fusión sin OK con la receta del `ok_permanente_bob`.
+  - Exclusiones de fusión: producción, cajas, firmas, `release/*`, migraciones, auth, RLS, permisos, secretos, el guard y las listas de exclusión.
+  - Fragmentos de changelog `changelog.d/<tarjeta>.md`, con `ESTADO.md` escrito solo por el orquestador; esto solo en `bzzz` hasta que pase el piloto.
+  - Modo urgente que activa solo Henry y caduca solo.
+  - Tabla de reglas automáticas y de convención, con quién revisa cada una.
+- Piloto en `bzzz`, que pasa si cumple estos cinco criterios contra la línea base de noviembre:
+  - menos choques con main;
+  - el guard visto fallar una vez;
+  - dos agentes en paralelo sin pisarse;
+  - como mucho un falso positivo por semana;
+  - menos tokens por semana.
+- Datos de `bzzz` (main, nov, 328 commits): 84 % tocó `ESTADO.md` o `CHANGELOG.md`. Sin esos dos archivos y dejando pasar `docs/`, `evidence/` y `pruebas/`, el 27 % cruza dos o más carpetas, sobre todo de infraestructura (`.github`, `scripts`, `config`, `compose`).
+- Anexo: JR va en el repo de opsRUN. CHS es Chass1s (`BossTechnology/CHS`). CredSys es StartupBoss. TBT tiene `hdgarzon/tbt` y `hdgarzon/tbt.cafe`. Momentum tiene `BossTechnology/momentum`. Siguen abiertos: Sentient, Machina, Flashboards, Febor como empresa, y Zerrano en el glosario.
+
+**Pendiente del paso 4:**
+- Firma de Henry y de Federico.
+- Tarjeta en Relevo para la forma del guard: carriles por carpeta, o rutas declaradas por tarjeta. Es prerrequisito del piloto y no bloquea la firma. Falta decidir en qué proyecto va.
+- Al firmar: ADR de roles y regla de fusión, y términos nuevos en `CONTEXT.md`.
+
+**Siguiente paso:** firmar la spec. Después, el paso 5 (CI en Hetzner, Sonnet) en una sesión nueva. Antes del paso 6 hay que cerrar la tarjeta del guard y tomar las líneas base de choques y de tokens en `bzzz`.
 
 ## Entrega de opsRUN a Pinch: los 4 conectores de punta a punta en pinch-01 (9 dic, solo lectura)
 Base: opsRUN `origin/main` `5f97257` (ya incluye #129), Bzzz `origin/main` `ed8f2d8` (ya incluye #597), tablero OPR y JR leído el 9 dic. Lo que corre en pinch-01 sale del ESTADO de Bzzz (3, 4 y 7 dic): **sin comprobar hoy en la caja**. pinch-01 corre opsRUN `e17f489` (7 dic), 19 commits detrás de main.
