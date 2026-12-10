@@ -18,7 +18,7 @@
 - La sesión hija construyó el timer de `bob_evaluate` (ADR 0004) en el PR #101, con CI en verde sobre `9559d00`.
 
 **Pendiente**
-- Henry fusiona el #100 y después el #101. El #101 depende del #100.
+- En `main` de BOb-engine ya están el #100, el #102 y el #101 (`903743b`). Falta el #105. El estado del #102, #103 y #104 está en la sesión «Avance de BOb».
 - La revisión independiente del #101 no había terminado cuando la sesión hija reportó.
 - La guía de Carlos (`BOb-guia-carlos-modulos-ia.md`) sigue sin commitear en relevo.
 
@@ -123,13 +123,26 @@ Base: opsRUN `origin/main` `5f97257` (ya incluye #129), Bzzz `origin/main` `ed8f
   - Paso 6: BOB-17 y BZZ-24, una a la vez (`ver_tarea`, verificar, borrador y OK). Ojo: el último commit (`bb92ffa`) ya dice «BZZ-24 verificada y respondida»; revisar antes de repetirlo. Si pide código, va en una sesión aparte.
   - Paso 7: preguntarle a Henry qué era el «tercer agente».
 - **Bloqueado:** nada. Todo espera a Henry.
-- **Siguiente paso:** sesión nueva: seguir el paso 2 desde «Siguiente, en el nuevo» (a); luego los pasos 3 a 7. La sesión «Login único» abrió bzzz PR #596 y siguió en `opr21-opsrun-puerta`: no tocarlas.
+- **Siguiente paso:** cambiar `HostName` del alias `agentes-dev` en `~/.ssh/config` de Henry a `5.222.105.2` (`User dev`, `IdentityFile ~/.ssh/hetzner_agentes`), con su OK; proponerle una sesión aparte en opsRUN para el L10c rojo (`e2e/login.spec.ts:306`, CI `48392891282`); después seguir con el paso 3 (BZZ-13). La sesión «Login único» abrió bzzz PR #596 y siguió en `opr21-opsrun-puerta`: no tocarlas.
 
 ## Handoff capa de IA de Bzzz para opsRUN (OPR-36/37) (8 dic, sin código todavía)
 - **Hecho:** Henry aprobó las 5 recomendaciones de alineación («Sí, las 5»): una decisión nueva (D86?) con un proxy `bzzz-salida-ia` que solo llega a `api.anthropic.com:443`; sale el correo original y los candidatos con ID y nombre, sin teléfonos ni correos; los resultados van en tablas `bzzz_ia` del Postgres de la caja, con las vistas `v1/opsrun/ai_analisis` y `ai_propuesta`; un trabajador en Python con el patrón de `puente_opsrun.py`; el interruptor `opsrun_ia` apagado, la llave solo desde `ANTHROPIC_API_KEY` en el `.env` de la caja y el modelo `BZZZ_IA_MODELO` (por omisión `claude-haiku-5-5`). El contrato del lado de opsRUN ya estaba aprobado (spec `ia-real-bzzzbx.md` §4 y §5.3). `lib/claude.ts` y `/api/ai` son de bob-web, no de Bzzz.
 - **Pendiente:** construir según la sección «APROBADO» de la nota compartida `bzzz-capa-ia-opsrun-alineacion.md` (carpeta side-session-notes/local_a49c87f7-…). Termina en un PR en bzzz con pruebas verdes y una revisión APTO, sin fusionar ni desplegar.
 - **Bloqueado (externo):** la llave y ZDR (Renzo, OPR-11); la firma de D86 y su frase para clientes (Henry); el rol de lectura del write-back de opsRUN en la caja (el mismo hueco H-4 de `puente_opsrun`).
 - **Siguiente paso:** abrir un worktree nuevo de `~/Projects/Bzzz` desde `origin/main` y seguir los pasos 1-7 de la sección «APROBADO» de la nota.
+
+## Handoff ruta de IA de BOb (9 dic, solo lectura, sin cambios en el código)
+- **Hecho:** informe «Ruta de IA de BOb sin pisar lo que está en marcha» (doc privado: https://claude.ai/artifact/NBSR9NgGyNmhvBHMEMxYV7). Henry aprobó las 7 recomendaciones («vamos así», 9 dic):
+  1. Drone: una sesión de Claude escribe la spec (empuje/jale, Presidio de vuelta, banco, qué guarda el VPS) y Henry la firma; Carlos lo construye junto con Sentimiento; va en un repo privado nuevo de BossTechnology (BOb-engine es público); Henry opera VPS y llaves. Pasar antes por `/abogado-del-diablo`.
+  2. SQ-10 se revierte: `bob-feeder` no gana salida; en su lugar, un proxy de salida en la caja que solo llega al drone. Se escribe como ADR 0008, con `/abogado-del-diablo` antes.
+  3. Carlos construye los 5 módulos; las sesiones de Claude solo hacen specs, revisión y la caja.
+  4. Enmendar la ADR 0003: el LOGIN de `bob_ai_ro` es un paso de aprovisionamiento, con los dos tests vistos fallar y pasar en el PR del servicio.
+  5. Orden de fusión en BOb-engine: #100 → #101 → #105 → #104 → #102 → #103 (confirmar antes que el hallazgo alto de #103 se cerró). A1–A11 de #104: las recomendadas. #105: push a main pasa sin comprobar y dependabot sin excepción.
+  6. Paquete de Carlos: actualizarlo después de que entren #102 y #104 (hoy dice que falta `alert_type` 'anomaly' y no trae `orga_labels`, el relay ni `inferencia/`), commitearlo en relevo con la guía y luego enviar el correo, sin fechas. Ojo: Relevo #38 no lo contiene.
+  7. El artefacto «Avance de BOb, 9 dic» no se corrige; el informe lo reemplaza para la IA.
+- **Pendiente:** fusionar en ese orden (Henry); ADR 0008 (proxy de salida) y la enmienda de la ADR 0003; spec del drone y la creación del repo privado; actualizar el paquete y enviar el correo.
+- **Bloqueado:** nada técnico. F-82/F-83 y la regla MECA esperan a Federico; la cuenta de Claude del cliente y la Ley 1581 bloquean encender, no construir.
+- **Siguiente paso:** sesión nueva en BOb-engine para la ADR 0008 y la enmienda de la ADR 0003, con `/abogado-del-diablo` antes de escribirlas.
 
 ## Handoff carril BOb: módulos de IA para Carlos y ruta de engines (8 dic, sin cambios en el código de Relevo)
 - **Hecho:**
