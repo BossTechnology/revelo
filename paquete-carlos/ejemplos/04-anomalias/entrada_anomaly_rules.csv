@@ -1,0 +1,6 @@
+id,org_id,metric_id,rule_type,name,condition,keywords,freq_threshold
+00000000-0000-4000-8000-0000000a0001,00000000-0000-4000-8000-0000000d0001,escalations,known,Pico de escalamientos del bot,frequency,,3
+00000000-0000-4000-8000-0000000a0002,00000000-0000-4000-8000-0000000d0001,resolved,unknown_warning,Caída de resueltos,pattern,,
+00000000-0000-4000-8000-0000000a0003,00000000-0000-4000-8000-0000000d0001,abandoned_in_queue,unknown_critical,Cola abandonada en hora valle,frequency,,2
+00000000-0000-4000-8000-0000000a0004,00000000-0000-4000-8000-0000000d0001,classifier_down,known,Clasificador caído,frequency,,1
+00000000-0000-4000-8000-0000000a0005,00000000-0000-4000-8000-0000000d0001,response_time,unknown_warning,Respuesta lenta fuera de lo normal,pattern,,

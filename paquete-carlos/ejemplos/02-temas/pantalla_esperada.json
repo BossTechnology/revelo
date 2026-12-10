@@ -1,0 +1,59 @@
+{
+  "_nota": "Cómo se ve cada celda de tema. Los temas no son excluyentes: event_count / conversation_count no suma 1 y nunca se apila al 100 %.",
+  "rows": [
+    {
+      "channel_id": "00000000-0000-4000-8000-00000000c0a1",
+      "bucket_start": "2000-01-01T10:00:00Z",
+      "topic": "Envíos demorados",
+      "topic_state": "registered",
+      "state": "observed",
+      "reasons": [],
+      "event_count": 1,
+      "denominador": 3
+    },
+    {
+      "channel_id": "00000000-0000-4000-8000-00000000c0a1",
+      "bucket_start": "2000-01-01T10:00:00Z",
+      "topic": "Cambio de dirección",
+      "topic_state": "proposed",
+      "state": "observed",
+      "reasons": [],
+      "event_count": 1,
+      "denominador": 3
+    },
+    {
+      "channel_id": "00000000-0000-4000-8000-00000000c0a3",
+      "bucket_start": "2000-01-01T10:00:00Z",
+      "topic": "Envíos demorados",
+      "kind": "question",
+      "state": "not_configured",
+      "reasons": [
+        "capability_not_declared:topics_turn"
+      ],
+      "event_count": null,
+      "denominador": null
+    },
+    {
+      "channel_id": "00000000-0000-4000-8000-00000000c0a1",
+      "bucket_start": "2000-01-01T10:05:00Z",
+      "topic": "Envíos demorados",
+      "state": "pending",
+      "reasons": [
+        "not_sealed"
+      ],
+      "event_count": null,
+      "denominador": null
+    },
+    {
+      "channel_id": "00000000-0000-4000-8000-00000000c0a2",
+      "bucket_start": "2000-01-01T09:50:00Z",
+      "topic": "Cobro duplicado",
+      "state": "not_observed",
+      "reasons": [
+        "no_rows_for_source"
+      ],
+      "event_count": null,
+      "denominador": null
+    }
+  ]
+}

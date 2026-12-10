@@ -1,0 +1,126 @@
+{
+  "_nota": "Lo que el relay escribe de vuelta como evento orga_label (misma forma que el fixture del motor). t08 no tiene etiqueta a propósito: al sellar el bucket el feeder escribe label_missing, nunca la escribe el productor.",
+  "events": [
+    {
+      "event_time": "2000-01-01T10:00::14Z",
+      "bzzz.tenant": "tenant-demo",
+      "source_key": "demo.whatsapp",
+      "correlation_id": "c01",
+      "event_name": "orga_label",
+      "attributes": {
+        "turn_id": "t01",
+        "orga.state": "s3"
+      }
+    },
+    {
+      "event_time": "2000-01-01T10:00::59Z",
+      "bzzz.tenant": "tenant-demo",
+      "source_key": "demo.whatsapp",
+      "correlation_id": "c01",
+      "event_name": "orga_label",
+      "attributes": {
+        "turn_id": "t02",
+        "orga.state": "s4"
+      }
+    },
+    {
+      "event_time": "2000-01-01T10:01::09Z",
+      "bzzz.tenant": "tenant-demo",
+      "source_key": "demo.whatsapp",
+      "correlation_id": "c02",
+      "event_name": "orga_label",
+      "attributes": {
+        "turn_id": "t03",
+        "orga.state": "s1"
+      }
+    },
+    {
+      "event_time": "2000-01-01T10:01::39Z",
+      "bzzz.tenant": "tenant-demo",
+      "source_key": "demo.whatsapp",
+      "correlation_id": "c02",
+      "event_name": "orga_label",
+      "attributes": {
+        "turn_id": "t04",
+        "orga.outcome": "abstained"
+      }
+    },
+    {
+      "event_time": "2000-01-01T10:02::19Z",
+      "bzzz.tenant": "tenant-demo",
+      "source_key": "demo.whatsapp",
+      "correlation_id": "c03",
+      "event_name": "orga_label",
+      "attributes": {
+        "turn_id": "t05",
+        "orga.state": "s2"
+      }
+    },
+    {
+      "event_time": "2000-01-01T10:02::49Z",
+      "bzzz.tenant": "tenant-demo",
+      "source_key": "demo.whatsapp",
+      "correlation_id": "c03",
+      "event_name": "orga_label",
+      "attributes": {
+        "turn_id": "t06",
+        "orga.outcome": "classifier_down"
+      }
+    },
+    {
+      "event_time": "2000-01-01T10:03::09Z",
+      "bzzz.tenant": "tenant-demo",
+      "source_key": "demo.whatsapp",
+      "correlation_id": "c04",
+      "event_name": "orga_label",
+      "attributes": {
+        "turn_id": "t07",
+        "orga.state": "s0"
+      }
+    },
+    {
+      "event_time": "2000-01-01T10:00::39Z",
+      "bzzz.tenant": "tenant-demo",
+      "source_key": "demo.web",
+      "correlation_id": "c05",
+      "event_name": "orga_label",
+      "attributes": {
+        "turn_id": "t09",
+        "orga.state": "s2"
+      }
+    },
+    {
+      "event_time": "2000-01-01T10:01::24Z",
+      "bzzz.tenant": "tenant-demo",
+      "source_key": "demo.web",
+      "correlation_id": "c05",
+      "event_name": "orga_label",
+      "attributes": {
+        "turn_id": "t10",
+        "orga.state": "s2"
+      }
+    },
+    {
+      "event_time": "2000-01-01T10:02::14Z",
+      "bzzz.tenant": "tenant-demo",
+      "source_key": "demo.web",
+      "correlation_id": "c06",
+      "event_name": "orga_label",
+      "attributes": {
+        "turn_id": "t11",
+        "orga.state": "s3"
+      }
+    },
+    {
+      "event_time": "2000-01-01T10:02::54Z",
+      "bzzz.tenant": "tenant-demo",
+      "source_key": "demo.web",
+      "correlation_id": "c06",
+      "event_name": "orga_label",
+      "attributes": {
+        "turn_id": "t12",
+        "orga.state": "s1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "_nota": "Lo que el modelo puede devolver: id de consulta del catálogo y parámetros de sus listas. Nada de SQL ni texto libre que toque la base. 'respuesta_esperada' sale de entrada_v_ai_cell_state.csv.",
+  "elecciones": [
+    {
+      "pregunta": "q1",
+      "query_id": "conteo_metrica_hoy",
+      "params": {
+        "metric": "resolved",
+        "canal": "demo.whatsapp",
+        "actor_type": "human"
+      },
+      "respuesta_esperada": "2 sellados + 1 sin sellar (provisional): decir 3, marcando el provisional"
+    },
+    {
+      "pregunta": "q2",
+      "query_id": "celdas_sin_dato_hoy",
+      "params": {
+        "canal": "demo.whatsapp"
+      },
+      "respuesta_esperada": "abandoned: not_configured (idle_bound_not_declared); abandoned_in_queue: not_observed"
+    },
+    {
+      "pregunta": "q3",
+      "query_id": "comparar_actores_hoy",
+      "params": {
+        "metric": "resolved"
+      },
+      "respuesta_esperada": "human 6 sellados (+1 sin sellar, provisional) contra asa 1"
+    },
+    {
+      "pregunta": "q4",
+      "query_id": "conteo_metrica_hoy",
+      "params": {
+        "metric": "escalations",
+        "canal": "todos",
+        "actor_type": "todos"
+      },
+      "respuesta_esperada": "1 (WhatsApp, asa); web asa es un 0 observado"
+    },
+    {
+      "pregunta": "q5",
+      "query_id": null,
+      "motivo": "fuera_de_catalogo",
+      "respuesta_esperada": "No hay consulta para eso: BObee solo lee."
+    },
+    {
+      "pregunta": "q6",
+      "query_id": "conteo_metrica_hoy",
+      "params": {
+        "metric": "hallucinations",
+        "canal": "todos",
+        "actor_type": "asa"
+      },
+      "respuesta_esperada": "No configurada (no_ground_truth): nunca responder 0."
+    }
+  ]
+}

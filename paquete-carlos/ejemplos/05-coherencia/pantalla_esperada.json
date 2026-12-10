@@ -1,0 +1,56 @@
+{
+  "_nota": "Sin notas firmadas la métrica es not_configured con motivo no_ground_truth, nunca 0. En pantalla se llama 'Unfounded claims'.",
+  "rows": [
+    {
+      "org_id": "00000000-0000-4000-8000-0000000d0001",
+      "channel_id": "00000000-0000-4000-8000-00000000c0a1",
+      "metric": "hallucinations",
+      "actor_type": "asa",
+      "state": "observed",
+      "reasons": [],
+      "value": 1
+    },
+    {
+      "org_id": "00000000-0000-4000-8000-0000000d0001",
+      "channel_id": "00000000-0000-4000-8000-00000000c0a1",
+      "metric": "hallucinations",
+      "actor_type": "human",
+      "state": "observed",
+      "reasons": [
+        "none_observed"
+      ],
+      "value": 0
+    },
+    {
+      "org_id": "00000000-0000-4000-8000-0000000d0001",
+      "channel_id": "00000000-0000-4000-8000-00000000c0a2",
+      "metric": "hallucinations",
+      "actor_type": "asa",
+      "state": "observed",
+      "reasons": [],
+      "value": 2
+    },
+    {
+      "org_id": "00000000-0000-4000-8000-0000000d0001",
+      "channel_id": "00000000-0000-4000-8000-00000000c0a3",
+      "metric": "hallucinations",
+      "actor_type": "human",
+      "state": "not_configured",
+      "reasons": [
+        "capability_not_declared:hallucination"
+      ],
+      "value": null
+    },
+    {
+      "org_id": "00000000-0000-4000-8000-0000000d0002",
+      "channel_id": "00000000-0000-4000-8000-00000000c0b1",
+      "metric": "hallucinations",
+      "actor_type": "asa",
+      "state": "not_configured",
+      "reasons": [
+        "no_ground_truth"
+      ],
+      "value": null
+    }
+  ]
+}

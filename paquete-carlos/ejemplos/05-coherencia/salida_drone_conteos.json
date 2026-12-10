@@ -1,0 +1,47 @@
+{
+  "_nota": "Lo único que vuelve a BOb: conteos por actor, canal y bucket. Nunca el texto ni la nota.",
+  "org_id": "00000000-0000-4000-8000-0000000d0001",
+  "version_notas": 2,
+  "conteos": [
+    {
+      "source_key": "demo.whatsapp",
+      "bucket_start": "2000-01-01T10:00:00Z",
+      "actor_type": "asa",
+      "hallucinations": 1,
+      "contradicciones": 0,
+      "conversaciones": 1
+    },
+    {
+      "source_key": "demo.whatsapp",
+      "bucket_start": "2000-01-01T10:00:00Z",
+      "actor_type": "human",
+      "hallucinations": 0,
+      "contradicciones": 0,
+      "conversaciones": 2
+    },
+    {
+      "source_key": "demo.web",
+      "bucket_start": "2000-01-01T10:00:00Z",
+      "actor_type": "asa",
+      "hallucinations": 2,
+      "contradicciones": 1,
+      "conversaciones": 2
+    },
+    {
+      "source_key": "demo.web",
+      "bucket_start": "2000-01-01T10:00:00Z",
+      "actor_type": "human",
+      "hallucinations": 0,
+      "contradicciones": 0,
+      "conversaciones": 1
+    },
+    {
+      "source_key": "demo.web",
+      "bucket_start": "2000-01-01T10:00:00Z",
+      "actor_type": "arep",
+      "hallucinations": 0,
+      "contradicciones": 0,
+      "conversaciones": 1
+    }
+  ]
+}

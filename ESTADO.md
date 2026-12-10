@@ -41,7 +41,7 @@ Fuentes: tablero BOB y OPR, los ESTADO de Relevo y Bzzz, y los PRs de BOb-engine
 - La sesión hija construyó el timer de `bob_evaluate` (ADR 0004) en el PR #101, con CI en verde sobre `9559d00`.
 
 **Pendiente**
-- En `main` de BOb-engine ya están el #100, el #102 y el #101 (`903743b`). Falta el #105. El estado del #102, #103 y #104 está en la sesión «Avance de BOb».
+- En `main` de BOb-engine ya están el #100, el #102 y el #101 (`903743b`). Sin fusionar: el #104 (APTO a la resolución; espera CI), el #105 (espera CI y revisión), bzzz#600 (espera sus bancos de prueba) y el #103 (slice3-cierres espera la respuesta de Henry). Las pruebas de BOb corren solo en el CI de GitHub. El estado del #102, #103 y #104 está en la sesión «Avance de BOb».
 - La revisión independiente del #101 no había terminado cuando la sesión hija reportó.
 - La guía de Carlos (`BOb-guia-carlos-modulos-ia.md`) sigue sin commitear en relevo.
 
