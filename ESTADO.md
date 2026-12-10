@@ -5,7 +5,7 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
-## Metodología de trabajo con orquestadores y ahorro de tokens (10 dic, solo conversación: nada implementado)
+## Metodología de trabajo con orquestadores y ahorro de tokens (10 dic, paso 1 aplicado)
 
 **Hecho (solo análisis, sin cambios en código ni en Relevo):**
 - Mapa de Boss Technology. Producto base: BzzzBX (repo `bzzz`), una caja por cliente. Engines encima: BOB, Momentum, EyeSite activos; Metamap y Chass1s quietos; Flashboards, Sentient y Machina solo en la web. A medida: opsRUN y jobRUN (Pinch), Relevo (interno).
@@ -35,7 +35,19 @@ Los pasos 1, 2 y 5 no dependen de la spec y pueden adelantarse. El 6 necesita el
 
 **Bloqueado:** nada.
 
-**Siguiente paso:** sesión nueva para el paso 1 del plan (reglas contra las fugas de tokens).
+**Paso 1 hecho (10 dic, configuración de la Mac, fuera del repo):**
+- Arranque de una sesión nueva en `relevo` (medido con `claude -p`, Sonnet): **77.567 → 44.839 tokens (−42 %)**.
+- Plugins apagados en global (`~/.claude/settings.json`): los dos de Vercel, Figma, superpowers, Supabase, frontend-design, context7 y los 19 sincronizados de la cuenta (`<nombre>@synced`). Quedan encendidos claude-mem, mattpocock-skills, powerline y warp. Utilia y turnOS pueden encender los sincronizados con `"<nombre>@synced": true` en su `.claude/settings.json`.
+- Conectores de claude.ai apagados en Claude Code (`disableClaudeAiConnectors: true`). Relevo quedó como MCP propio en global (`https://relevo-bosstechnology.vercel.app/api/mcp`). Proyectos personales: `"disableClaudeAiConnectors": false` en su `.claude/settings.local.json`.
+- Twilio salió de global y quedó solo en `~/Projects/opsRUN` (local, las llaves no van al repo).
+- Chrome ya no arranca por defecto (`claude --chrome` cuando haga falta).
+- claude-mem: contexto de inicio recortado a 20 observaciones y 5 sesiones. Sus sesiones observadoras (Haiku) gastaron ~4,3 M de entrada y ~2 M de salida en 7 días, menos del 0,1 % de lo normal: no son una fuga. La fuga real son las sesiones largas: 16.500 M tokens de caché leídos en la misma semana.
+- Tabla de modelo según la tarea y regla de "nada nuevo en global sin preguntar" en `~/.claude/CLAUDE.md`.
+- Respaldos: `~/.claude/settings.json.bak-20261210-paso1`, `~/.claude.json.bak-20261210-paso1` y `-paso1b`, `~/.claude-mem/settings.json.bak-20261210-paso1`.
+
+**Pendiente de Henry para cerrar el paso 1:** autorizar Relevo una vez (`/mcp` → `relevo` en una sesión interactiva) y abrir una sesión nueva en `relevo` para ver el arranque.
+
+**Siguiente paso:** paso 2 del plan (inventario de las sesiones del app de Claude), sesión nueva con Sonnet.
 
 ## Entrega de opsRUN a Pinch: los 4 conectores de punta a punta en pinch-01 (9 dic, solo lectura)
 Base: opsRUN `origin/main` `5f97257` (ya incluye #129), Bzzz `origin/main` `ed8f2d8` (ya incluye #597), tablero OPR y JR leído el 9 dic. Lo que corre en pinch-01 sale del ESTADO de Bzzz (3, 4 y 7 dic): **sin comprobar hoy en la caja**. pinch-01 corre opsRUN `e17f489` (7 dic), 19 commits detrás de main.
