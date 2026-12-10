@@ -5,6 +5,29 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
+## Avance de BOb y opsRUN (10 dic, solo lectura)
+Fuentes: tablero BOB y OPR, los ESTADO de Relevo y Bzzz, y los PRs de BOb-engine, Bob-New, opsRUN y Bzzz. No se comprobó nada en pinch-01 ni en Febor. BOB-17 y BOB-11 ya están terminadas.
+
+**BOb en Febor: ≈ 55 %.** Cada slice pesa según su tamaño en BOB-7 (el 2 y el 9 son los más grandes). Con el código fusionado (Slices 0 a 7; el 4b y el 8 en spec; el 9 sin empezar) se llega a ≈ 63 %. En Febor corre menos: falta la web nueva y la data real cubre del 15 al 20 % de lo que BOb puede mostrar. Por tarjetas sería 16/22, pero son casi todas decisiones.
+- Ya funciona: el feeder con BOb-engine `7195f91` (#91 a #99, recarga desde el 8 oct, 56/56); las llamadas contestadas y abandonadas del PBX por canal y hora; `ycloud-atencion-febor` declarado.
+- Código: fusionar BOb-engine #105, luego #104 y luego #103 (antes, confirmar que el hallazgo alto del #103 se cerró). El 4b y el 8 están en spec y el 9 no ha empezado. Carlos construye los 5 módulos de IA. Faltan la ADR 0008 y la enmienda de la ADR 0003.
+- Despliegue (Henry): la web de main (Bob-New #85 a #87 y #89) con `preparar-cola-febor.sh`, `aplicar-cola-febor.sh` y `entregar-bob.sh web`. Rehacer el paquete de la ventana. Subir el Bzzz de Febor a `bd3d899` o posterior.
+- Decisiones (Henry): los agentes de Febor, la sonda `uptime_probe`, el umbral de inactividad y BOB-15 (E.164). Federico: BOB-6 (contrato 0.6), la regla MECA (F-62) y BOB-18.
+- QA: la columna IA en pantalla está sin verificar.
+- Bloqueos: el 0.6 y MECA esperan a Federico. Para encender la IA faltan la Ley 1581 y la cuenta de Claude del cliente.
+- Próximos 3: desplegar la web y cerrar BOB-20 (vencía el 2 dic). Fusionar #105, #104 y #103. Escribir la ADR 0008 y la enmienda de la 0003 (con `/abogado-del-diablo`) y enviar el paquete a Carlos.
+
+**opsRUN beta v1.1 para Pinch: ≈ 60 %** (los 4 conectores, ≈ 53 %). Pesos: la app P1 a P4 (40 % × 90 %), los conectores (40 % × 53 %), P5 Rosie y medición de IA (10 % × 20 %) y P6 aceptación y salida a producción (10 % × 10 %). Por tarjetas: 19/47 de la beta, sin V1.5 ni V2.
+- Conectores: base de datos 85 %; IA 60 % (H-4 en bzzz#604); correo 45 % (Gmail decidido, la vuelta sin fusionar); SMS 20–25 % (Twilio, opsRUN#130).
+- Ya funciona en pinch-01: el tablero, las acciones de P2 a P4, Audit, las alertas, una sola entrada por la puerta (OPR-21, `5f97257`), 41 mil jobs reales que se recargan cada 60 s y la entrada de correo.
+- Código: el adaptador de Gmail que responde en el mismo hilo y el traductor `send_email`; `twilio` y `twilio-entrantes` y la lectura de entrantes (#130); H-4 (#604); el L10c rojo (la sesión lo dejó en el PR #131).
+- Despliegue (Henry): el perfil `ia` con la prueba C11, y main en pinch-01.
+- Firmas y decisiones: Henry (D86, OPR-62 y la respuesta a Diana en OPR-5); Federico (OPR-2, OPR-3 y OPR-42); Fernando (OPR-4).
+- Externos: OPR-11, la llave de Anthropic (llegaba el 10 dic); Pinch TI (`gmail.send` y el send-as en OPR-14; el 10DLC en OPR-13); Renzo (OPR-7 a OPR-9); Finance (OPR-10).
+- QA: Tailscale y la atestación de `opsrun-produccion`; E2E-1 a E2E-12 (OPR-40); los 20 417 `no_se_pudo_leer` y el OOM.
+- Bloqueos: el Assign trabado en modo puerta (falta un HAR con el clic); el 10DLC; la firma de D86 y la llave.
+- Próximos 3: el HAR del Assign, que sirve también para la carga de 41 s. Para la IA: D86, la llave, fusionar #604 y desplegar el perfil `ia`. Pedirle a Renzo `gmail.send` y el send-as y arrancar el 10DLC.
+
 ## Decisiones de los módulos de IA de BOb, sección 6 de la guía de Carlos (7-9 dic)
 
 **Hecho**
