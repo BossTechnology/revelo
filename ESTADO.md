@@ -79,12 +79,20 @@ Orden acordado con Henry (10 dic): 1 → 2a → 4 → 5 → 3 → 6 → 7. El re
 - Datos de `bzzz` (main, nov, 328 commits): 84 % tocó `ESTADO.md` o `CHANGELOG.md`. Sin esos dos archivos y dejando pasar `docs/`, `evidence/` y `pruebas/`, el 27 % cruza dos o más carpetas, sobre todo de infraestructura (`.github`, `scripts`, `config`, `compose`).
 - Anexo: JR va en el repo de opsRUN. CHS es Chass1s (`BossTechnology/CHS`). CredSys es StartupBoss. TBT tiene `hdgarzon/tbt` y `hdgarzon/tbt.cafe`. Momentum tiene `BossTechnology/momentum`. Siguen abiertos: Sentient, Machina, Flashboards, Febor como empresa, y Zerrano en el glosario.
 
-**Pendiente del paso 4:**
-- Firma de Henry y de Federico.
-- Tarjeta en Relevo para la forma del guard: carriles por carpeta, o rutas declaradas por tarjeta. Es prerrequisito del piloto y no bloquea la firma. Falta decidir en qué proyecto va.
-- Al firmar: ADR de roles y regla de fusión, y términos nuevos en `CONTEXT.md`.
+**Paso 4 cerrado (10 dic):**
+- Henry firmó la spec. La firma de Federico está pendiente y, por decisión de Henry, no bloquea.
+- Se escribió la ADR 0003 (roles y fusión sin OK) y se agregaron los términos a `CONTEXT.md`. Todo va en relevo#40.
+- Forma del guard: carriles por carpeta, con un carril de infraestructura (`.github`, `scripts`, `config`, `compose`). Con ese carril, el cruce en noviembre baja a 18,6 % (61 de 328). No se creó tarjeta porque no hay proyecto de Relevo dentro de Relevo; las tarjetas de la metodología van al proyecto del repo afectado.
 
-**Siguiente paso:** firmar la spec. Después, el paso 5 (CI en Hetzner, Sonnet) en una sesión nueva. Antes del paso 6 hay que cerrar la tarjeta del guard y tomar las líneas base de choques y de tokens en `bzzz`.
+**Siguiente paso:** paso 6, el piloto en `bzzz`. Va en una sesión nueva en el repo `bzzz`, con Opus para el guard. Henry quiere avanzar ya, así que se adelanta al paso 5, que no depende de nada. Prompt de arranque:
+
+> Paso 6 de la metodología: piloto en `bzzz` de `relevo/docs/diseno/spec-metodologia-orquestadores.md` (ADR 0003 en relevo). En orden, una tarjeta BZZ por pieza:
+> (1) Líneas base de noviembre: choques de PR con main por semana, y consumo de tokens por semana, medido como en el paso 1.
+> (2) Mapa de carriles en el repo, con un carril de infraestructura y el tema visible en `docs/`, `evidence/` y `pruebas/`.
+> (3) Guard de CI que descubre las rutas del diff. Hay que verlo fallar una vez con un PR que invade a propósito.
+> (4) Fragmentos `changelog.d/<tarjeta>.md` y `ESTADO.md` escrito solo por el orquestador, en el agent-kit de `bzzz` y solo allí.
+> (5) Exclusiones de fusión en el `CLAUDE.md` de `bzzz`.
+> Respeta que el guard de CI y las listas de exclusión no se fusionan sin el OK de Henry.
 
 ## Entrega de opsRUN a Pinch: los 4 conectores de punta a punta en pinch-01 (9 dic, solo lectura)
 Base: opsRUN `origin/main` `5f97257` (ya incluye #129), Bzzz `origin/main` `ed8f2d8` (ya incluye #597), tablero OPR y JR leído el 9 dic. Lo que corre en pinch-01 sale del ESTADO de Bzzz (3, 4 y 7 dic): **sin comprobar hoy en la caja**. pinch-01 corre opsRUN `e17f489` (7 dic), 19 commits detrás de main.

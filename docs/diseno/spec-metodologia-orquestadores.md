@@ -1,6 +1,6 @@
 # Spec: metodología de orquestadores y arnés
 
-Estado: **borrador, sin firmar**. La firman Henry y Federico. Sale del `/grill-me` del paso 4 (10 dic 2026) y de una revisión externa del mismo día. Casos de contraste: bzzz#607, opsRUN#132, bzzz#603, `gallant-shaw` y las ramas `respaldo/`.
+Estado: **firmada por Henry el 10 dic 2026.** La firma de Federico está pendiente y no bloquea el avance (decisión de Henry). Sale del `/grill-me` del paso 4 y de una revisión externa del mismo día. Casos de contraste: bzzz#607, opsRUN#132, bzzz#603, `gallant-shaw` y las ramas `respaldo/`. ADR: `docs/adr/0003-orquestadores-y-fusion-sin-ok.md`.
 
 ## Problem Statement
 
@@ -64,9 +64,10 @@ Esta spec separa lo que se cumple solo (automático) de lo que depende de que el
 ### Carriles y zonas con candado
 - Un carril es un conjunto de rutas con un solo dueño. Lo que no está en ningún carril es zona compartida.
 - El guard de CI descubre las rutas del diff; no enumera archivos. Se da por bueno solo después de verlo fallar una vez.
-- **Forma del guard: decisión abierta, en tarjeta propia, prerrequisito del piloto.** Recuento de noviembre en `bzzz` sin `ESTADO.md` ni `CHANGELOG.md` y dejando pasar `docs/`, `evidence/` y `pruebas/`: **89 de 328 commits (27 %) cruzan dos o más carpetas de primer nivel**. Los cruces más comunes son de infraestructura (`.github` + `scripts`, `config` + `scripts`, `compose` + `config` + `scripts`). Hay dos opciones:
-  - Si el cruce real baja de ~20 % (por ejemplo, con un carril de infraestructura que agrupe esas carpetas): carriles por carpeta, con la excepción del propio tema. El tema se ve en la ruta (`docs/<carril>/`, `evidence/<carril>/`), así el guard no enumera.
-  - Si sigue alto: cada tarjeta declara las rutas que va a tocar. El guard falla si el diff se sale de lo declarado o se cruza con las rutas de otro PR "En curso".
+- **Forma del guard: decidida el 10 dic con la regla que puso Henry**: si el cruce baja de ~20 %, carriles por carpeta; si no, rutas declaradas por tarjeta. Recuentos de noviembre en `bzzz` (328 commits fusionados):
+  - Sin `ESTADO.md` ni `CHANGELOG.md`, y dejando pasar `docs/`, `evidence/` y `pruebas/`: 89 commits (27 %) cruzan dos o más carpetas de primer nivel. Casi todos los cruces son de infraestructura.
+  - Además, agrupando `.github`, `scripts`, `config` y `compose` en un **carril de infraestructura** y dejando pasar los docs de la raíz (`CONTEXT.md`, `PROJECT_STATE.md`, `.gitleaksignore`): **61 commits (18,6 %)**.
+- Por eso: **carriles por carpeta, con un carril de infraestructura y la excepción del propio tema.** El tema se ve en la ruta (`docs/<carril>/`, `evidence/<carril>/`, `pruebas/<carril>/`), así el guard no enumera archivos. Si en el piloto los falsos positivos pasan de uno por semana, se cambia a rutas declaradas por tarjeta: el guard falla si el diff se sale de lo declarado o se cruza con las rutas de otro PR "En curso".
 - Zonas con candado: migraciones, lockfiles y flujos de CI. `ESTADO.md` y `CHANGELOG.md` ya no lo necesitan (ver arriba). El candado es la tarjeta en "En curso".
 - Los números (ADR, migración, tarjeta) los reserva el orquestador de producto antes de lanzar al agente.
 
@@ -98,8 +99,8 @@ Esta spec separa lo que se cumple solo (automático) de lo que depende de que el
 - El dueño de la tarjeta firma lo suyo (Henry o Federico). Lo que cruza empresas o toca producción lo firman los dos.
 
 ### Prerrequisitos del piloto
-- Firma de Henry y de Federico.
-- Tarjeta de la forma del guard, cerrada.
+- Firma de Henry (hecha). La de Federico puede llegar durante el piloto.
+- Forma del guard (cerrada: carriles por carpeta, con un carril de infraestructura).
 - Línea base de choques con main por semana en `bzzz` durante noviembre.
 - Línea base del consumo semanal de tokens en `bzzz`, medido igual que en el paso 1.
 - Prerrequisitos de Henry: conectar GitHub en los bots de Orca, activar la protección de ramas y decidir si BOb-engine sigue en GitHub CI. La cola de fusión es recomendada, no obligatoria.
@@ -134,9 +135,11 @@ Esta spec separa lo que se cumple solo (automático) de lo que depende de que el
 
 ## Further Notes
 
-**Términos nuevos para `CONTEXT.md`:** orquestador de producto, orquestador de cliente, carril, zona con candado, frente, fragmento de changelog, modo urgente y APTO. Se agregan al firmar la spec.
+**Términos nuevos:** están en `CONTEXT.md`, en la sección "Metodología de trabajo con agentes".
 
-**ADR:** al firmar, se registran en `docs/adr/` los roles y la regla de fusión, porque son caros de revertir.
+**ADR:** `docs/adr/0003-orquestadores-y-fusion-sin-ok.md`.
+
+**Sin proyecto en Relevo:** Relevo no tiene un proyecto propio dentro de Relevo. Las tarjetas de esta metodología van al proyecto del repo afectado; para el piloto, BZZ.
 
 ### Anexo A: confirmado
 
