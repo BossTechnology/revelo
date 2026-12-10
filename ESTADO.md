@@ -5,7 +5,7 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
-## Metodología de trabajo con orquestadores y ahorro de tokens (10 dic, paso 1 aplicado)
+## Metodología de trabajo con orquestadores y ahorro de tokens (10 dic, paso 1 cerrado)
 
 **Hecho (solo análisis, sin cambios en código ni en Relevo):**
 - Mapa de Boss Technology. Producto base: BzzzBX (repo `bzzz`), una caja por cliente. Engines encima: BOB, Momentum, EyeSite activos; Metamap y Chass1s quietos; Flashboards, Sentient y Machina solo en la web. A medida: opsRUN y jobRUN (Pinch), Relevo (interno).
@@ -20,14 +20,14 @@
 | Paso | Qué se hace | Dónde | Modelo | Hecho cuando |
 |---|---|---|---|---|
 | 1 | Reglas contra las fugas de tokens: plugins por proyecto, avisos de inicio solo donde aplican, tabla de modelo según la tarea, medir las sesiones observadoras de claude-mem | Configuración de Claude Code (global y por repo) | Sonnet | Una sesión nueva en `relevo` arranca sin plugins ajenos y Henry ve el antes y el después en tokens de arranque |
-| 2 | Inventario de las sesiones del app de Claude (últimas dos semanas): proyecto, tarea, rama o PR, estado, tarjeta de Relevo. Revisar cambios sin commit en los worktrees del app | Solo lectura en la Mac | Sonnet | Henry tiene la tabla y marcó cada fila: sigue, se cierra o se une |
-| 3 | Migración: un workspace de Orca por tarea que sigue, con su rama, su tarjeta y una nota corta de relevo | Orca | Sonnet | Ninguna tarea viva depende de una sesión del app |
-| 4 | `/grill-me` de la metodología (orquestador de producto y de cliente, arnés, carriles, zonas con candado, tope de frentes, qué fusiona el orquestador sin OK) y después `/to-spec` | Repo `relevo`, `docs/` | Opus | Hay una spec única firmada por Henry |
+| 2a | Rescate: en los worktrees del app de Claude, solo cambios sin commit, ramas sin push y PRs abiertos. Cada cosa queda en commit o PR, o se descarta si Henry lo dice. Sin clasificar todas las sesiones | Mac, worktrees del app | Sonnet | No queda trabajo sin commit ni sin push en los worktrees del app y Henry decidió cada caso |
+| 4 | `/grill-me` de la metodología (orquestador de producto y de cliente, arnés, carriles, zonas con candado, tope de frentes, qué fusiona el orquestador sin OK) y después `/to-spec`. Usa como ejemplos reales lo que salió del rescate 2a | Repo `relevo`, `docs/` | Opus | Hay una spec única firmada por Henry |
 | 5 | CI en Hetzner: dos niveles, filtros por ruta, cancelar corridas viejas, cachés en el runner, runners idénticos | El repo que más minutos gasta | Sonnet | El CI rápido baja de 3 minutos y el pesado solo corre en PR listo |
+| 3 | Inventario completo de las sesiones del app (últimas dos semanas) y migración: un workspace de Orca por tarea que sigue, con su rama, su tarjeta y una nota corta de relevo, ya con la estructura de la spec | Orca | Sonnet | Ninguna tarea viva depende de una sesión del app |
 | 6 | Piloto de la spec en `bzzz` con Zerrano: mapa de carriles, guard de CI, reglas en `CLAUDE.md`, bots Pull request review y Unreviewed agent work | Repo `bzzz` | Opus para el guard, Sonnet para el resto | El guard se vio fallar una vez y dos agentes trabajaron en paralelo sin pisarse |
 | 7 | Una semana de uso, ajustes a la spec y copia a opsRUN, BOb-engine, Bob-New, relevo y momentum (una sesión por repo) | Cada repo | Sonnet | Todos los repos activos tienen carriles, guard y reglas |
 
-Los pasos 1, 2 y 5 no dependen de la spec y pueden adelantarse. El 6 necesita el 4.
+Orden acordado con Henry (10 dic): 1 → 2a → 4 → 5 → 3 → 6 → 7. El rescate va primero porque protege el trabajo; el inventario completo y la migración (3) van después de la spec para ordenar una sola vez. El 5 no depende de nada y puede ir en paralelo. El 6 necesita el 4.
 
 **Lo que solo puede hacer Henry:** conectar GitHub en los bots de Orca; activar la cola de fusión y la protección de ramas en la organización; firmar la spec y los OK permanentes; contestar lo que está "sin confirmar"; decidir si BOb-engine sigue en GitHub CI.
 
@@ -45,9 +45,9 @@ Los pasos 1, 2 y 5 no dependen de la spec y pueden adelantarse. El 6 necesita el
 - Tabla de modelo según la tarea y regla de "nada nuevo en global sin preguntar" en `~/.claude/CLAUDE.md`.
 - Respaldos: `~/.claude/settings.json.bak-20261210-paso1`, `~/.claude.json.bak-20261210-paso1` y `-paso1b`, `~/.claude-mem/settings.json.bak-20261210-paso1`.
 
-**Pendiente de Henry para cerrar el paso 1:** autorizar Relevo una vez (`/mcp` → `relevo` en una sesión interactiva) y abrir una sesión nueva en `relevo` para ver el arranque.
+**Paso 1 cerrado:** Henry autorizó el MCP de Relevo (10 dic).
 
-**Siguiente paso:** paso 2 del plan (inventario de las sesiones del app de Claude), sesión nueva con Sonnet.
+**Siguiente paso:** paso 2a (rescate de cambios sin commit, ramas sin push y PRs abiertos en los worktrees del app), sesión nueva con Sonnet.
 
 ## Entrega de opsRUN a Pinch: los 4 conectores de punta a punta en pinch-01 (9 dic, solo lectura)
 Base: opsRUN `origin/main` `5f97257` (ya incluye #129), Bzzz `origin/main` `ed8f2d8` (ya incluye #597), tablero OPR y JR leído el 9 dic. Lo que corre en pinch-01 sale del ESTADO de Bzzz (3, 4 y 7 dic): **sin comprobar hoy en la caja**. pinch-01 corre opsRUN `e17f489` (7 dic), 19 commits detrás de main.
