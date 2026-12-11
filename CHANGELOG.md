@@ -3,6 +3,7 @@
 Una línea por cambio entregado, en lenguaje de usuario.
 
 ## Sin publicar
+- Propuesta: spec de construcción del arnés (migración, `ver_lote`, cliente OAuth y script `abrir`/`cerrar`), sin firmar.
 - Propuesta: el arnés abre los agentes por lote firmado en Relevo, con topes y asignación aplicados por un script sin IA (ADR 0007, enmienda a la spec pendiente de firma).
 - Zerrano se alinea a la ADR 0005: eyeSITE pasa a ser Producto de Boss (EYE), los proyectos se llaman "Bzzz Zerrano" y "eyeSITE Zerrano" y conservan sus prefijos ZBX y ZES (ADR 0006).
 - MIBZ pasa a la empresa MIMP con el nombre "Bzzz MIMP"; la empresa "Bzzz MIMP", creada por error al cruzar los campos, se borra al quedar vacía.
