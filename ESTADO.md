@@ -5,6 +5,13 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
+## Tarjetas fijas de orquestador de OPR y BOB (11 dic, creadas)
+
+- **Hecho:** se crearon en Relevo `OPR-64` («Orquestador de producto de opsRUN», proyecto OPR, empresa Pinch) y `BOB-24` («Orquestador de producto de BOb», proyecto BOB, empresa Boss), con el formato de MIBZ-1 y MIMM-8. Ambas en turno de Henry, que respondió: él orquesta las dos; BOB tiene un solo orquestador para `BOb-engine` y `Bob-New`, con tope de 3 agentes por repo. Cada tarjeta lleva rol, prompt de arranque, reglas que no se activan todavía (carriles, guard, fragmentos de changelog, fusión sin OK, arnés), lo que falta para arrancar y modelo (Opus decide, Sonnet vigila). No se abrió ninguna sesión, worktree ni lote; no se tocó ningún repo; nada se marcó firmado ni se cerró.
+- **Pendiente (Henry):** quitar el registro duplicado `bob-web` en Orca; decidir si BOb-engine sigue en GitHub CI; cerrar opsRUN#134 y #138; las exclusiones de fusión de los `CLAUDE.md` de opsRUN, BOb-engine y Bob-New (propone el orquestador, firma el dueño); marcadores del agent-kit en opsRUN (paso 7). BOB-20 y BOB-23 siguen sin decidir.
+- **Cambio de rumbo (Henry, 11 dic, misma sesión):** los proyectos no pueden esperar al 18 dic. Los orquestadores de OPR y BOB se abren ya, en versión ligera (solo convención: único que manda agentes y escribe ESTADO.md/CHANGELOG.md, tope 3 por repo, empezar con 2, todo PR lo fusiona Henry). Quedó como respuesta oficial en OPR-64 y BOB-24; no está firmada. Sigue esperando al piloto (18 dic y BZZ-31): carriles, guard, fragmentos de changelog como regla, fusión sin OK, arnés y copiar el agent-kit. BOB corre en el workspace de `BOb-engine` y lee `Bob-New` por ruta.
+- **Siguiente paso:** (1) abrir la sesión del orquestador de OPR (OPR-64, repo `opsRUN`, Opus) y la de BOB (BOB-24, repo `BOb-engine`, Opus); cada una solo lee y propone, sin lanzar agentes hasta el OK de Henry. (2) Sesión de orquestador de cliente de Zerrano desde `relevo`, sin tocar `bzzz`: su código va en BZZ por la regla de la gemela. (3) Paso 7 (copiar la metodología completa) solo después de BZZ-31.
+
 ## Inventario de adopción de la metodología (11 dic, solo lectura)
 
 - **Hecho:** `docs/diseno/inventario-adopcion.md` (rama `docs-inventario-adopcion`): una tabla por proyecto (ZBX, ZES, BOB, OPR, JR, MOTS), siete choques con lo firmado y listas de decisiones de Henry y de Federico. Nada cambió en repos ajenos ni en Relevo.
