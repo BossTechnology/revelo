@@ -92,7 +92,15 @@ Orden acordado con Henry (10 dic): 1 → 2a → 4 → 5 → 3 → 6 → 7. El re
 > (3) Guard de CI que descubre las rutas del diff. Hay que verlo fallar una vez con un PR que invade a propósito.
 > (4) Fragmentos `changelog.d/<tarjeta>.md` y `ESTADO.md` escrito solo por el orquestador, en el agent-kit de `bzzz` y solo allí.
 > (5) Exclusiones de fusión en el `CLAUDE.md` de `bzzz`.
-> Respeta que el guard de CI y las listas de exclusión no se fusionan sin el OK de Henry.
+> (6) Pasada de `harness-audit` / `prompt-audit` sobre el `CLAUDE.md` y el agent-kit de `bzzz`, antes y después de los cambios.
+> Respeta que el guard de CI y las listas de exclusión no se fusionan sin el OK de Henry. No hay protección de ramas: el guard es solo un aviso, y no se fusiona nada con el guard en rojo. El orquestador puede hacer él mismo los cambios pequeños; delegar no es obligatorio.
+
+**Ajustes del 10 dic tras el post "Unhobbling agent harnesses" (Anthropic, 8 dic):**
+- Delegar no es obligatorio.
+- El orquestador de cliente es opcional, y el piloto mide si hace falta.
+- Se hace una auditoría de `CLAUDE.md` antes y después del piloto.
+
+**Protección de ramas en `bzzz`:** opción (b), sin protección durante el piloto. Hay dos motivos: la organización está en el plan gratuito, donde un repo privado no admite protección de ramas ni rulesets, y el token de `gh` no tiene admin.
 
 ## Entrega de opsRUN a Pinch: los 4 conectores de punta a punta en pinch-01 (9 dic, solo lectura)
 Base: opsRUN `origin/main` `5f97257` (ya incluye #129), Bzzz `origin/main` `ed8f2d8` (ya incluye #597), tablero OPR y JR leído el 9 dic. Lo que corre en pinch-01 sale del ESTADO de Bzzz (3, 4 y 7 dic): **sin comprobar hoy en la caja**. pinch-01 corre opsRUN `e17f489` (7 dic), 19 commits detrás de main.
