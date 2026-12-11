@@ -75,6 +75,7 @@ Esta spec separa lo que se cumple solo (automático) de lo que depende de que el
 
 ### Choques y trabajo suelto
 - El agente rebasa sobre main antes de pedir el APTO. Si el choque toca más de 3 archivos o una zona con candado, lo devuelve al orquestador.
+- Al rebasar, el agente anota en su tarjeta si hubo conflicto y en qué archivos, también cuando no lo hubo. Motivo: un rebase no deja rastro en GitHub, y sin esa nota el piloto escondería sus propios choques.
 - Un PR sin actividad por 7 días se cierra a una rama `respaldo/<tarjeta>-<tema>` y se cierra la tarjeta, con el motivo en una línea.
 - Las ramas `respaldo/` se revisan cada mes. Una rama sin tarjeta o sin decisión a los 30 días se propone para borrar, y el borrado lo confirma siempre Henry.
 
@@ -103,8 +104,14 @@ Esta spec separa lo que se cumple solo (automático) de lo que depende de que el
 ### Prerrequisitos del piloto
 - Firma de Henry (hecha). La de Federico puede llegar durante el piloto.
 - Forma del guard (cerrada: carriles por carpeta, con un carril de infraestructura).
-- Línea base de choques con main por semana en `bzzz` durante noviembre.
-- Línea base del consumo semanal de tokens en `bzzz`, medido igual que en el paso 1.
+- Líneas base de noviembre en `bzzz` (hechas y aceptadas por Henry el 10 dic; detalle en BZZ-29). Se miden como tasa para que una semana de entrega no deforme la comparación:
+  - **Choques por PR:** 23 de 318 PRs (7,2 %), sin contar ESTADO.md ni CHANGELOG.md. Con esos dos archivos: 153 de 318 (48 %). Un PR cuenta si al traer main hubo conflicto real; se comprobó repitiendo cada merge con `git merge-tree`. Los PRs que se rebasaron no dejan rastro, así que la cifra se queda corta.
+  - **Tokens por PR fusionado:** 19,6 M (5.927 M entre el 2 y el 29 nov, 302 PRs fusionados). Se mide igual que en el paso 1, con los transcripts de Claude Code de `bzzz`. El 97 % es lectura de caché.
+
+### Orden del piloto
+- Primero va solo la pieza de los fragmentos de changelog y de `ESTADO.md` escrito solo por el orquestador, durante una semana. En noviembre, 130 de los 153 choques fueron solo en esos dos archivos.
+- Al cerrar esa semana se miden las dos tasas. Con ese resultado Henry decide si el mapa de carriles y el guard valen su costo. Si no se hacen, los criterios 2 y 4 no aplican.
+- Las piezas de exclusiones de fusión y de la pasada de `harness-audit` / `prompt-audit` no dependen de esa decisión.
 - Pasada de `harness-audit` / `prompt-audit` sobre el `CLAUDE.md` y el agent-kit de `bzzz`, antes y después de los cambios del piloto. Se quitan reglas viejas y énfasis como "Nunca" o "IMPORTANT", y en las reglas que quedan se dice cuándo aplican y por qué.
 - Prerrequisitos de Henry: conectar GitHub en los bots de Orca y decidir si BOb-engine sigue en GitHub CI. La cola de fusión es recomendada, no obligatoria.
 - Protección de ramas: el piloto arranca sin ella (decisión de Henry, 10 dic), porque la organización está en el plan gratuito y el token de `gh` no tiene admin. Si el piloto pasa, se decide con datos si se paga GitHub Team para que el guard bloquee.
@@ -121,11 +128,11 @@ Esta spec separa lo que se cumple solo (automático) de lo que depende de que el
   - `gallant-shaw`: sesión viva con un archivo sin commit. El barrido diario la cuenta como frente y no se lanza un cuarto agente.
   - Ramas `respaldo/`: cada una tiene tarjeta y motivo; sin eso entra a la revisión de 30 días.
 - **El piloto pasa solo si se cumplen los cinco criterios, comparados contra la línea base:**
-  1. Menos choques de PR con main por semana que en noviembre.
+  1. Menos choques por PR que en noviembre (7,2 % sin ESTADO.md ni CHANGELOG.md). Durante el piloto, los choques salen de las notas de rebase en las tarjetas y de los merges de main en las ramas.
   2. El guard se vio fallar una vez.
   3. Dos agentes trabajaron en paralelo sin pisarse.
   4. El guard bloqueó PRs legítimos (falsos positivos) como mucho una vez por semana.
-  5. El consumo semanal de tokens en `bzzz` bajó.
+  5. Menos tokens por PR fusionado en `bzzz` que en noviembre (19,6 M).
 - Además, el piloto registra cuántas veces el orquestador de cliente hizo falta y cuántos cambios hizo el orquestador de producto él mismo. Con eso se decide si el orquestador de cliente sigue en la spec.
 - Si el piloto falla, se ajusta la spec y no se copia a otros repos.
 - Prior art: el principio del `CLAUDE.md` de relevo, según el cual los guards descubren en vez de enumerar y se ven fallar una vez antes de darlos por buenos.

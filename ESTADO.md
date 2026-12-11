@@ -84,16 +84,16 @@ Orden acordado con Henry (10 dic): 1 → 2a → 4 → 5 → 3 → 6 → 7. El re
 - Se escribió la ADR 0003 (roles y fusión sin OK) y se agregaron los términos a `CONTEXT.md`. Todo va en relevo#40.
 - Forma del guard: carriles por carpeta, con un carril de infraestructura (`.github`, `scripts`, `config`, `compose`). Con ese carril, el cruce en noviembre baja a 18,6 % (61 de 328). No se creó tarjeta porque no hay proyecto de Relevo dentro de Relevo; las tarjetas de la metodología van al proyecto del repo afectado.
 
-**Siguiente paso:** paso 6, el piloto en `bzzz`. Va en una sesión nueva en el repo `bzzz`, con Opus para el guard. Henry quiere avanzar ya, así que se adelanta al paso 5, que no depende de nada. Prompt de arranque:
+**Paso 6, pieza 1 hecha (10 dic):** Henry aceptó las líneas base de noviembre en `bzzz` (BZZ-29), medidas como tasa: 7,2 % de choques por PR sin ESTADO.md ni CHANGELOG.md (23 de 318) y 19,6 M de tokens por PR fusionado. Con esos dos archivos, los choques suben a 153 de 318; 130 fueron solo en ellos. Henry cambió el orden: primero va sola la pieza de fragmentos y `ESTADO.md`, durante una semana. Al rebasar, cada agente anota en su tarjeta si hubo conflicto. Todo quedó en la spec.
 
-> Paso 6 de la metodología: piloto en `bzzz` de `relevo/docs/diseno/spec-metodologia-orquestadores.md` (ADR 0003 en relevo). En orden, una tarjeta BZZ por pieza:
-> (1) Líneas base de noviembre: choques de PR con main por semana, y consumo de tokens por semana, medido como en el paso 1.
-> (2) Mapa de carriles en el repo, con un carril de infraestructura y el tema visible en `docs/`, `evidence/` y `pruebas/`.
-> (3) Guard de CI que descubre las rutas del diff. Hay que verlo fallar una vez con un PR que invade a propósito.
-> (4) Fragmentos `changelog.d/<tarjeta>.md` y `ESTADO.md` escrito solo por el orquestador, en el agent-kit de `bzzz` y solo allí.
-> (5) Exclusiones de fusión en el `CLAUDE.md` de `bzzz`.
-> (6) Pasada de `harness-audit` / `prompt-audit` sobre el `CLAUDE.md` y el agent-kit de `bzzz`, antes y después de los cambios.
-> Respeta que el guard de CI y las listas de exclusión no se fusionan sin el OK de Henry. No hay protección de ramas: el guard es solo un aviso, y no se fusiona nada con el guard en rojo. El orquestador puede hacer él mismo los cambios pequeños; delegar no es obligatorio.
+**Siguiente paso:** seguir el paso 6 en una sesión nueva en un workspace de `bzzz` (esta corrió en el de relevo). Prompt de arranque:
+
+> Paso 6 de la metodología: piloto en `bzzz` de `relevo/docs/diseno/spec-metodologia-orquestadores.md` (ADR 0003 en relevo; sección "Orden del piloto"). La pieza 1, las líneas base, ya está hecha en BZZ-29. Una tarjeta BZZ por pieza:
+> (a) Fragmentos `changelog.d/<tarjeta>.md` y `ESTADO.md` escrito solo por el orquestador, en el agent-kit de `bzzz` y solo allí. Al rebasar, cada agente anota en su tarjeta si hubo conflicto y en qué archivos. Va sola, durante una semana. Al cerrarla se miden los choques por PR y los tokens por PR fusionado contra la línea base.
+> (b) Con esa medida, Henry decide si se hacen el mapa de carriles (con un carril de infraestructura y el tema visible en `docs/`, `evidence/` y `pruebas/`) y el guard de CI que descubre las rutas del diff y se ve fallar una vez.
+> (c) Exclusiones de fusión en el `CLAUDE.md` de `bzzz`.
+> (d) Pasada de `harness-audit` / `prompt-audit` sobre el `CLAUDE.md` y el agent-kit de `bzzz`, antes y después de los cambios.
+> Respeta que el guard de CI y las listas de exclusión no se fusionan sin el OK de Henry. No hay protección de ramas. El orquestador puede hacer él mismo los cambios pequeños; delegar no es obligatorio.
 
 **Ajustes del 10 dic tras el post "Unhobbling agent harnesses" (Anthropic, 8 dic):**
 - Delegar no es obligatorio.
