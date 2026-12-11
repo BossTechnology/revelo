@@ -5,10 +5,10 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
-## MOTS pasa a Boss (11 dic, PR abierto, falta producción)
+## MOTS pasa a Boss (11 dic, en producción)
 
 - **Hecho:** migración `20261211120000_mover_mots_a_boss.sql`: pasa MOTS de Boss.Technology a Boss y borra Boss.Technology si queda vacía. Probada en local en 4 casos (caso real, sin MOTS, otra empresa, Boss.Technology con otro proyecto); `supabase test db` en verde.
-- **Siguiente paso (Henry):** fusionar el PR y aplicar la migración en producción. Verificar que `/p/MOTS` sale bajo Boss y que Boss.Technology ya no aparece.
+- **Hecho (Henry, 11 dic):** PR #54 fusionado y migración aplicada en producción con `db push`. Verificado: el MCP muestra MOTS bajo Boss con sus 16 tareas, y la empresa Boss.Technology ya no existe (0 filas).
 
 ## Fuerza de Fuerza salió de Relevo (10 dic, en producción)
 
