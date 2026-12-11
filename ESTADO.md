@@ -171,6 +171,28 @@ Orden acordado con Henry (10 dic): 1 → 2a → 4 → 5 → 3 → 6 → 7. El re
 - Siguiente: fusionar los tres PRs. Hasta entonces, en Utilia y turnOS la regla vieja sigue en main. Después se pueden reintentar los commits trabados (`.claude/launch.json` en relevo; `ci.yml` de opsRUN `paso-5-ci-dos-niveles` si sigue pendiente).
 - Aparte, sin tocar: el `autoMode` del global trae el entorno de tbt.cafe («el único repo de confianza es hdgarzon/tbt.cafe»). Conviene moverlo a ese repo en otra tarea.
 
+**Paso 5, cierre (11 dic):**
+- opsRUN#134 (CI en dos niveles) fusionado con squash en `main` (`362e818`, head `beb0c75`, con `--match-head-commit` y el OK de Henry).
+- Resultado contra el «Hecho cuando» («El CI rápido baja de 3 minutos y el pesado solo corre en PR listo»):
+  - Rápido: 87 s en 3 corridas limpias (antes, mediana 34,7 min en PR). Se cumple.
+  - Pesado solo en PR listo: en borrador sus jobs salen `skipped`. Se cumple.
+  - Pesado, con la cola vacía y sin otra sesión: 2 de 2 en verde (1541 s y 1372 s de pared; el grupo b es la ruta crítica, ~1260 s). Con carga encima, 3 de 3 en rojo (1451, 1296 y 1429 s).
+- Flakiness, sin defecto atribuible a #134 (detalle en el comentario del PR):
+  - `etapas.spec.ts` E1/E6 (línea 492) es una carrera de la prueba: el ciclo de fondo adelanta el cursor de `/api/tablero/cambios` entre dos lecturas.
+  - E2 (línea 170): en el reintento, la aserción de la línea 179 va antes del guard `limpiada()`, así que si un intento ya hizo Clear alert el reintento no puede pasar. No se vio el error del primer intento: Playwright solo guarda trace en reintentos.
+  - Sigue sin explicar el rojo de main en #135 (C1/C7 y F2/F3). Cada job parte de una base nueva, así que no es estado heredado de otra corrida.
+  - Para ver el primer fallo haría falta una corrida con `retries: 0` y `trace: 'retain-on-failure'`, en una rama aparte. No se hizo.
+- Servidor: la actualización diaria (`unattended-upgrade` con `needrestart`) paró los runners 2-1, 2-2 y 2-4 a las 06:27Z. Con OK de Henry se agregó `/etc/needrestart/conf.d/50-opsrun-runners.conf` en `agentes-dev` (excluye runners, Docker y containerd; revertir = borrarlo). **Sin probar:** la próxima actualización es ~06:50Z del 12 dic. Comprobar con `journalctl` en `agentes-dev` que no aparezca «Stopping actions.runner».
+- Propuesta sin aplicar: pasar el job final «Playwright y pool contra Postgres» a `ubuntu-latest`. Es una compuerta de ~15 s, sin Postgres; con la cola vacía no cambia nada, pero con los 4 runners ocupados evita una espera de 7 a 30 min. Cuesta ~15 s de minutos de GitHub por corrida pesada. Va en otro PR, con OK de Henry.
+- La primera corrida pesada de `main` con el CI nuevo es la 48807081570 (push de la fusión); su resultado no se revisó al escribir esto.
+
+**Paso 3, cierre (11 dic):**
+- El worker borró los workspaces de bzzz #605, #606 y #603, de Bob-New #90 y de la maqueta del modal (opsRUN#133), y borró también sus ramas. Descartó `cc732b8` (el relevo del Assign trabado quedó como respuesta en OPR-21) por orden de Henry.
+- Sin revisar: el despliegue de `main` de Utilia, que puede haber quedado bloqueado por la invitación de Vercel (utilia#90 y #91); el estado de landing#2, turnOS#221 y bzzz#610 (según este archivo, cerrado y fusionados) y las ramas viejas de bzzz y Bob-New.
+- Los commits que trababa `git add` con punto (`.claude/launch.json` en relevo, `ci.yml` de opsRUN) se pueden reintentar: el arreglo de permisos está fusionado (relevo#52, utilia#91 y turnOS#222).
+
+**Bots de Orca (11 dic):** los dos, «Pull request review» y «Unreviewed agent work», tienen GitHub enlazado. Falta probar «Pull request review» con un PR real de bzzz y confirmar a qué repos tiene acceso.
+
 **Protección de ramas en `bzzz`:** opción (b), sin protección durante el piloto. Hay dos motivos: la organización está en el plan gratuito, donde un repo privado no admite protección de ramas ni rulesets, y el token de `gh` no tiene admin.
 
 ## Entrega de opsRUN a Pinch: los 4 conectores de punta a punta en pinch-01 (9 dic, solo lectura)
