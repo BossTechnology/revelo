@@ -34,8 +34,8 @@ Esta spec separa lo que se cumple solo (automático) de lo que depende de que el
 
 | Regla | Tipo | Quién lo revisa y cada cuánto |
 |---|---|---|
-| Un agente no sale de su carril | Automática (guard de CI) | — |
-| Nada entra a main sin CI verde ni PR | Automática (protección de ramas) | — |
+| Un agente no sale de su carril | Aviso automático (el guard de CI se pone en rojo); no bloquea mientras no haya protección de ramas | El orquestador de producto no fusiona un PR con el guard en rojo |
+| Nada entra a main sin CI verde ni PR | Convención durante el piloto: la organización está en el plan gratuito y la protección de ramas en repos privados pide GitHub Team | El orquestador de producto, en cada fusión. En `bzzz` no hubo push directo a main en los 14 días previos (133 de 133 commits entraron por PR) |
 | Fusión sin OK solo si cumple la receta | Automática en parte: `--match-head-commit` y CI; el APTO independiente es convención | El orquestador de producto, en cada fusión |
 | Tope de 3 agentes por repo y 2 frentes por cliente | Convención | VIGÍA: consulta en Relevo las tarjetas "En curso" por repo, al arrancar cada orquestador |
 | Un agente por tarjeta | Convención (campo "asignado") | El agente, antes de escribir; el VIGÍA, al arrancar |
@@ -47,8 +47,10 @@ Esta spec separa lo que se cumple solo (automático) de lo que depende de que el
 
 ### Roles
 - **Orquestador de producto**: uno por producto (bzzz, opsRUN, BOb, relevo). Es el único que manda agentes a su repo, y el único que escribe `ESTADO.md`. Edita el mapa de carriles solo con OK de una persona.
-- **Orquestador de cliente**: uno por cliente (Pinch, Zerrano, Fuerza de Fuerza, Febor). Nunca toca un repo: solo crea tarjetas.
+- **Orquestador de cliente**: es **opcional**. Se crea solo cuando un cliente tiene varios frentes en más de un repo y alguien tiene que cuidar la entrega completa. Nunca toca un repo: solo crea tarjetas. El piloto mide si hace falta.
 - Un orquestador es una sesión de Claude en su propio workspace de Orca, con una tarjeta fija en Relevo. Los agentes que lanza son workers de Orca con una tarjeta, una rama y un PR, y terminan al cerrar el PR.
+- **Delegar no es obligatorio.** El orquestador de producto puede hacer él mismo un cambio pequeño, con su propia tarjeta, rama y PR. Lanza un agente cuando el trabajo es largo o cuando conviene que avance en paralelo. La regla "una tarjeta, una rama, un PR" aplica igual, y el APTO lo sigue dando otro agente.
+- Motivo: según el post "Unhobbling agent harnesses" (Anthropic, 8 dic 2026), la delegación obligatoria y los roles fijos que copian el organigrama encarecen sin mejorar el resultado. Los roles de esta spec existen para que dos sesiones no escriban el mismo repo a la vez, no para repartir especialidades.
 
 ### Asignación y tope
 - El campo "asignado" de la tarjeta lleva el nombre del workspace de Orca. El agente lo lee con `mi_turno` o `ver_tarea` antes de escribir. Si llega una segunda sesión a la misma tarjeta, se detiene y avisa al orquestador. Una sesión retomada tras `/clear` sobre la misma tarjeta cuenta como el mismo agente.
@@ -103,7 +105,9 @@ Esta spec separa lo que se cumple solo (automático) de lo que depende de que el
 - Forma del guard (cerrada: carriles por carpeta, con un carril de infraestructura).
 - Línea base de choques con main por semana en `bzzz` durante noviembre.
 - Línea base del consumo semanal de tokens en `bzzz`, medido igual que en el paso 1.
-- Prerrequisitos de Henry: conectar GitHub en los bots de Orca, activar la protección de ramas y decidir si BOb-engine sigue en GitHub CI. La cola de fusión es recomendada, no obligatoria.
+- Pasada de `harness-audit` / `prompt-audit` sobre el `CLAUDE.md` y el agent-kit de `bzzz`, antes y después de los cambios del piloto. Se quitan reglas viejas y énfasis como "Nunca" o "IMPORTANT", y en las reglas que quedan se dice cuándo aplican y por qué.
+- Prerrequisitos de Henry: conectar GitHub en los bots de Orca y decidir si BOb-engine sigue en GitHub CI. La cola de fusión es recomendada, no obligatoria.
+- Protección de ramas: el piloto arranca sin ella (decisión de Henry, 10 dic), porque la organización está en el plan gratuito y el token de `gh` no tiene admin. Si el piloto pasa, se decide con datos si se paga GitHub Team para que el guard bloquee.
 
 ## Testing Decisions
 
@@ -122,6 +126,7 @@ Esta spec separa lo que se cumple solo (automático) de lo que depende de que el
   3. Dos agentes trabajaron en paralelo sin pisarse.
   4. El guard bloqueó PRs legítimos (falsos positivos) como mucho una vez por semana.
   5. El consumo semanal de tokens en `bzzz` bajó.
+- Además, el piloto registra cuántas veces el orquestador de cliente hizo falta y cuántos cambios hizo el orquestador de producto él mismo. Con eso se decide si el orquestador de cliente sigue en la spec.
 - Si el piloto falla, se ajusta la spec y no se copia a otros repos.
 - Prior art: el principio del `CLAUDE.md` de relevo, según el cual los guards descubren en vez de enumerar y se ven fallar una vez antes de darlos por buenos.
 
