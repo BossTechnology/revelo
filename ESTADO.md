@@ -5,6 +5,14 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
+## Inventario de adopción de la metodología (11 dic, solo lectura)
+
+- **Hecho:** `docs/diseno/inventario-adopcion.md` (rama `docs-inventario-adopcion`): una tabla por proyecto (ZBX, ZES, BOB, OPR, JR, MOTS), siete choques con lo firmado y listas de decisiones de Henry y de Federico. Nada cambió en repos ajenos ni en Relevo.
+- **Hallazgos que importan:** ninguno de los cinco es adoptable hoy. Solo OPR (`opsRUN`) y BOB (`BOb-engine`, `Bob-New`) tienen repo propio con CLAUDE.md, ESTADO.md, CI y agent-kit; opsRUN sin los marcadores del kit. ZBX, JR y MOTS no tienen repo propio (su código va o iría a `bzzz`); ZES apunta a `eyesite`, que no existe, y EYE no se ve por MCP. `Bob-New` está dos veces en Orca (`bob-web`). Ningún `CLAUDE.md` lista exclusiones de fusión. MOTS-3 pregunta por el catálogo de packs, no por el código de MOTIF, que el plan v2 asigna a `bzzz`.
+- **No se pudo ver:** qué repos tiene conectados cada proyecto en `project_repos` (el MCP no lo expone); los estados del repo son los de los checkouts locales, sin `fetch`.
+- **Pendiente (Henry y Federico):** las listas de decisiones al final del documento.
+- **Siguiente paso (acordado con Henry, 11 dic):** sesión nueva con Sonnet, rama nueva, una sola tarea: crear en Relevo las **tarjetas fijas de orquestador de producto de OPR y BOB** (como MIBZ-1 y MIMM-8), con su prompt de arranque según la spec vigente (metodología + ADR 0007). Solo tarjetas: no se abre ninguna sesión de orquestador ni se toca ningún repo antes del 18 dic y de BZZ-31. Antes de crearlas, Henry responde quién orquesta OPR y BOB (decisión 1 del inventario). ZBX, ZES, JR y MOTS quedan fuera hasta resolver los choques 1, 4 y 7.
+
 ## Cliente Zerrano: Producto e Implementación (11 dic, decidido)
 
 - **Hecho:** grill con Henry y ADR 0006. eyeSITE es Producto de Boss (`EYE`). ZBX pasa a "Bzzz Zerrano" y ZES a "eyeSITE Zerrano"; los prefijos se quedan como excepción. Las tarjetas de código de ZBX/ZES abren su gemela en BZZ/EYE cuando se empiezan, y la de Zerrano la cita. El repo de eyeSITE es `eyesite` (del Producto), no `eyesite-zerrano`.
