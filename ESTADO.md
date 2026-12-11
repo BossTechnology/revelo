@@ -11,6 +11,14 @@
 - **Pendiente (Henry, web):** crear el proyecto "eyeSITE" (`EYE`) en Boss; renombrar ZBX y ZES; sumar como lectores en BZZ y EYE a quien trabaje en Zerrano; cuando exista, crear el repo `eyesite` y conectarlo a EYE.
 - **Pendiente (Relevo):** nota en ZES-2 que diga que la ADR 0006 cambia el repo a `eyesite`.
 
+## MIMP: documentos del build MetaMAP Beta 1.1 adjuntos en Relevo (11 dic, hecho)
+
+- **Hecho:** se revisó el zip de documentos de MIMP (37 archivos) y se subieron 27 adjuntos a 12 tarjetas desde la web (sesión de Henry en el navegador de Orca), verificados por el contador de la página y por MCP. MIBZ-1: Matriz OSDN, Pedido de información, Calendario (versión de `MIMP-ProductionPlan`) y 5 informes por rol. MIBZ-2: especificación del entorno BzzzBX. MIBZ-6: fuentes VF y priorizadas. MIBZ-10/21/33/46: Entorno, Captura, Comprensión y Comando. MIMM-1: guía v1.0 del 11 dic, HTML v1 e Intro Guide. MIMM-2: build document, runbook, summary, plan de tarjetas y contrato. MIMM-3: MIMP Data Systems and Sources. MIMM-9: contrato. MIMM-14: guía Beta 1.1 y su HTML.
+- **Decidido (Henry):** no se suben las propuestas comerciales, la carta compromiso ni el Informe para la Dirección (confidencial); quedan en el Drive de origen. Tampoco las versiones viejas ni la carpeta `archives`.
+- **Aprendido:** `adjuntar` del MCP no sirve para archivos de cientos de KB (base64 dentro de la llamada); la vía es la web con `orca upload`. `orca upload --files` parte el nombre por comas: el contrato se subió como `… (Beta 1.1) draft.docx`, sin coma.
+- **Pendiente (Henry):** avisar a quien armó el zip que `Data Systems and Sources .xlsx` es de otro cliente (ClientTether, GoHighLevel, Zendesk), no de MIMP.
+- **Siguiente (otra sesión, repo `BossTechnology/MetaMAP`, Opus):** orquestador de producto (MIMM-8): MIMM-4 (3 commits sin push y dónde vive el fuente del engine), MIMM-9 (contrato v1.0) y MIMM-11 (supabase-js con RLS o API delgada). Ningún agente antes de cerrar MIMM-4 y MIMM-5.
+
 ## Cliente MIMP: Producto e Implementación (11 dic, en producción)
 
 - **Hecho:** grill con Henry y ADR 0005 (PR #56). Un cliente que usa productos de Boss tiene un proyecto de **Implementación** por producto en su empresa; el **Producto** (BZZ, MMAP) sigue en Boss, dueño de su repo. El código que pide el cliente va en una tarjeta del Producto y la Implementación la cita por su clave. Prefijo cliente+producto. Términos nuevos en `CONTEXT.md`.
