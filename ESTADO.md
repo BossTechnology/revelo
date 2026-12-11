@@ -11,7 +11,7 @@
 - **Hallazgos que importan:** ninguno de los cinco es adoptable hoy. Solo OPR (`opsRUN`) y BOB (`BOb-engine`, `Bob-New`) tienen repo propio con CLAUDE.md, ESTADO.md, CI y agent-kit; opsRUN sin los marcadores del kit. ZBX, JR y MOTS no tienen repo propio (su código va o iría a `bzzz`); ZES apunta a `eyesite`, que no existe, y EYE no se ve por MCP. `Bob-New` está dos veces en Orca (`bob-web`). Ningún `CLAUDE.md` lista exclusiones de fusión. MOTS-3 pregunta por el catálogo de packs, no por el código de MOTIF, que el plan v2 asigna a `bzzz`.
 - **No se pudo ver:** qué repos tiene conectados cada proyecto en `project_repos` (el MCP no lo expone); los estados del repo son los de los checkouts locales, sin `fetch`.
 - **Pendiente (Henry y Federico):** las listas de decisiones al final del documento.
-- **Siguiente paso:** Henry revisa el inventario y responde las decisiones 1 a 3 (orquestadores de OPR y BOB, regla de la gemela, lectura de O1–O8). No se copia nada a otros repos antes del 18 dic y de BZZ-31.
+- **Siguiente paso (acordado con Henry, 11 dic):** sesión nueva con Sonnet, rama nueva, una sola tarea: crear en Relevo las **tarjetas fijas de orquestador de producto de OPR y BOB** (como MIBZ-1 y MIMM-8), con su prompt de arranque según la spec vigente (metodología + ADR 0007). Solo tarjetas: no se abre ninguna sesión de orquestador ni se toca ningún repo antes del 18 dic y de BZZ-31. Antes de crearlas, Henry responde quién orquesta OPR y BOB (decisión 1 del inventario). ZBX, ZES, JR y MOTS quedan fuera hasta resolver los choques 1, 4 y 7.
 
 ## Cliente Zerrano: Producto e Implementación (11 dic, decidido)
 
