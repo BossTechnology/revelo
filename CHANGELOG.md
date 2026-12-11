@@ -3,6 +3,7 @@
 Una línea por cambio entregado, en lenguaje de usuario.
 
 ## Sin publicar
+- Tickets de construcción del arnés (`docs/tickets/arnes/`): migración, bloques y `ver_lote`, cliente OAuth, núcleo y `abrir`, `cerrar`, adaptadores; más lo que solo hace Henry.
 - Spec de construcción del arnés (migración, `ver_lote`, cliente OAuth y script `abrir`/`cerrar`), firmada por Henry el 11 dic.
 - El arnés abre los agentes por lote firmado en Relevo, con topes y asignación aplicados por un script sin IA (ADR 0007, enmienda a la spec firmada por Henry el 11 dic).
 - Zerrano se alinea a la ADR 0005: eyeSITE pasa a ser Producto de Boss (EYE), los proyectos se llaman "Bzzz Zerrano" y "eyeSITE Zerrano" y conservan sus prefijos ZBX y ZES (ADR 0006).
