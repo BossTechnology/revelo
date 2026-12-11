@@ -16,6 +16,22 @@ Términos del proyecto y su significado exacto. Úsalos en código, commits, doc
 | Editor | Miembro que lee y escribe en el proyecto, gestiona miembros y puede tener el turno. | `acceso = 'editor'`, `puede_editar()` |
 | Lector | Miembro que solo ve el proyecto (tablero, hilos, historial, adjuntos); no escribe nada ni puede tener el turno. Acceso por defecto al sumar a alguien. | `acceso = 'lector'`, etiqueta "Solo lectura" |
 
+## Metodología de trabajo con agentes
+
+Términos de la forma de trabajar en todos los repos, no del producto Relevo. Detalle en `docs/diseno/spec-metodologia-orquestadores.md`.
+
+| Término | Significado |
+|---|---|
+| Orquestador de producto | Sesión de Claude que es la única que manda agentes a un repo y la única que escribe su `ESTADO.md`. |
+| Orquestador de cliente | Sesión de Claude que cuida la entrega a un cliente. Nunca toca un repo: pide trabajo creando tarjetas. |
+| Agente | Worker con una tarjeta, una rama y un PR. Termina al cerrar el PR. |
+| Frente | Trabajo abierto que cuenta para el tope: un agente escribiendo o una sesión viva con cambios sin commit. |
+| Carril | Conjunto de rutas de un repo con un solo dueño. El guard de CI falla si un PR sale de su carril. |
+| Zona con candado | Archivos compartidos (migraciones, lockfiles, flujos de CI) que solo escribe a la vez quien tiene la tarjeta en "En curso". |
+| Fragmento de changelog | `changelog.d/<tarjeta>.md`: la línea de changelog de un agente, que el orquestador junta en `CHANGELOG.md` al fusionar. |
+| APTO | Revisión que da un agente distinto del que escribió el código, sobre el head exacto del PR. |
+| Modo urgente | Excepción por tarjeta que activa solo Henry, con fecha de fin: sube el tope y amplía la fusión sin OK, sin tocar las exclusiones. |
+
 ## Fuera de alcance
 Lo que este proyecto explícitamente NO hace.
 
@@ -23,3 +39,4 @@ Lo que este proyecto explícitamente NO hace.
 Enlaces a ADRs en `docs/adr/`.
 - [0001 — Empresas encima de los proyectos y categorías dentro](docs/adr/0001-empresas-y-categorias.md)
 - [0002 — Miembros lectores por proyecto](docs/adr/0002-miembros-lectores.md)
+- [0003 — Orquestadores por producto y por cliente, y fusión sin OK](docs/adr/0003-orquestadores-y-fusion-sin-ok.md)

@@ -5,6 +5,95 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
+## Metodología de trabajo con orquestadores y ahorro de tokens (10 dic, pasos 1 y 2a cerrados; paso 4 con la spec escrita y sin firmar)
+
+**Hecho (solo análisis, sin cambios en código ni en Relevo):**
+- Mapa de Boss Technology. Producto base: BzzzBX (repo `bzzz`), una caja por cliente. Engines encima: BOB, Momentum, EyeSite activos; Metamap y Chass1s quietos; Flashboards, Sentient y Machina solo en la web. A medida: opsRUN y jobRUN (Pinch), Relevo (interno).
+- Clientes: Pinch (OPR, JR), Zerrano (ZBX, ZES), Fuerza de Fuerza (TBT) y Febor (sin empresa en Relevo; su trabajo va dentro de BZZ y BOB). ZBX se trabaja en el repo `bzzz`.
+- Propuesta de metodología, sin firmar: orquestador de producto (único que manda agentes a su repo) y orquestador de cliente (cuida la entrega y pide por tarjeta de Relevo); arnés como reglas automáticas y no como otro agente (un worktree por tarea, carriles por carpeta con guard de CI, zonas compartidas con candado, cola de fusión, números reservados); agentes con una tarjeta, una rama y un PR.
+- Piezas de Orca que encajan: workers de orquestación, mensajes entre agentes, automatizaciones (hoy ninguna creada) y bots (Pull request review, Unreviewed agent work, CI failures, Workspace cleanup). GitHub aparece sin conectar en los bots de Orca.
+- Fugas de tokens vistas: plugins que no se usan cargados en cada sesión (ventas, legal, finanzas, marketing, Qt, Wix, SEO, Figma, Twilio con 188 herramientas), aviso largo del plugin de Vercel al iniciar, sesiones observadoras de claude-mem (sin medir), documentos enormes en Bzzz (`PROJECT_STATE.md` ~340 KB, `ESTADO.md` ~180 KB) y modelo caro en tareas de rutina.
+- Sesiones del app de Claude en esta Mac, última semana: ~67 de relevo, ~30 de Bzzz, 12 de turnOS, 11 de Utilia y varias de opsRUN en worktrees sueltos.
+
+**Plan de acción (un paso = una sesión nueva; no se empieza el siguiente sin cumplir el "Hecho cuando"):**
+
+| Paso | Qué se hace | Dónde | Modelo | Hecho cuando |
+|---|---|---|---|---|
+| 1 | Reglas contra las fugas de tokens: plugins por proyecto, avisos de inicio solo donde aplican, tabla de modelo según la tarea, medir las sesiones observadoras de claude-mem | Configuración de Claude Code (global y por repo) | Sonnet | Una sesión nueva en `relevo` arranca sin plugins ajenos y Henry ve el antes y el después en tokens de arranque |
+| 2a | Rescate: en los worktrees del app de Claude, solo cambios sin commit, ramas sin push y PRs abiertos. Cada cosa queda en commit o PR, o se descarta si Henry lo dice. Sin clasificar todas las sesiones | Mac, worktrees del app | Sonnet | No queda trabajo sin commit ni sin push en los worktrees del app y Henry decidió cada caso |
+| 4 | `/grill-me` de la metodología (orquestador de producto y de cliente, arnés, carriles, zonas con candado, tope de frentes, qué fusiona el orquestador sin OK) y después `/to-spec`. Usa como ejemplos reales lo que salió del rescate 2a | Repo `relevo`, `docs/` | Opus | Hay una spec única firmada por Henry |
+| 5 | CI en Hetzner: dos niveles, filtros por ruta, cancelar corridas viejas, cachés en el runner, runners idénticos | El repo que más minutos gasta | Sonnet | El CI rápido baja de 3 minutos y el pesado solo corre en PR listo |
+| 3 | Inventario completo de las sesiones del app (últimas dos semanas) y migración: un workspace de Orca por tarea que sigue, con su rama, su tarjeta y una nota corta de relevo, ya con la estructura de la spec | Orca | Sonnet | Ninguna tarea viva depende de una sesión del app |
+| 6 | Piloto de la spec en `bzzz` con Zerrano: mapa de carriles, guard de CI, reglas en `CLAUDE.md`, bots Pull request review y Unreviewed agent work | Repo `bzzz` | Opus para el guard, Sonnet para el resto | El guard se vio fallar una vez y dos agentes trabajaron en paralelo sin pisarse |
+| 7 | Una semana de uso, ajustes a la spec y copia a opsRUN, BOb-engine, Bob-New, relevo y momentum (una sesión por repo) | Cada repo | Sonnet | Todos los repos activos tienen carriles, guard y reglas |
+
+Orden acordado con Henry (10 dic): 1 → 2a → 4 → 5 → 3 → 6 → 7. El rescate va primero porque protege el trabajo; el inventario completo y la migración (3) van después de la spec para ordenar una sola vez. El 5 no depende de nada y puede ir en paralelo. El 6 necesita el 4.
+
+**Lo que solo puede hacer Henry:** conectar GitHub en los bots de Orca; activar la cola de fusión y la protección de ramas en la organización; firmar la spec y los OK permanentes; contestar lo que está "sin confirmar"; decidir si BOb-engine sigue en GitHub CI.
+
+**Sin confirmar por Henry:** si JR va en el repo `jobRUN`; si `CHS` es Chass1s; qué es `CredSys`; si Sentient, Machina y Flashboards existen como producto; si TBT y Momentum tienen repo; si se crea Febor como empresa en Relevo; si se agregan Zerrano y la relación dueña/clientes al glosario de `CONTEXT.md`.
+
+**Bloqueado:** nada.
+
+**Paso 1 hecho (10 dic, configuración de la Mac, fuera del repo):**
+- Arranque de una sesión nueva en `relevo` (medido con `claude -p`, Sonnet): **77.567 → 44.839 tokens (−42 %)**.
+- Plugins apagados en global (`~/.claude/settings.json`): los dos de Vercel, Figma, superpowers, Supabase, frontend-design, context7 y los 19 sincronizados de la cuenta (`<nombre>@synced`). Quedan encendidos claude-mem, mattpocock-skills, powerline y warp. Utilia y turnOS pueden encender los sincronizados con `"<nombre>@synced": true` en su `.claude/settings.json`.
+- Conectores de claude.ai apagados en Claude Code (`disableClaudeAiConnectors: true`). Relevo quedó como MCP propio en global (`https://relevo-bosstechnology.vercel.app/api/mcp`). Proyectos personales: `"disableClaudeAiConnectors": false` en su `.claude/settings.local.json`.
+- Twilio salió de global y quedó solo en `~/Projects/opsRUN` (local, las llaves no van al repo).
+- Chrome ya no arranca por defecto (`claude --chrome` cuando haga falta).
+- claude-mem: contexto de inicio recortado a 20 observaciones y 5 sesiones. Sus sesiones observadoras (Haiku) gastaron ~4,3 M de entrada y ~2 M de salida en 7 días, menos del 0,1 % de lo normal: no son una fuga. La fuga real son las sesiones largas: 16.500 M tokens de caché leídos en la misma semana.
+- Tabla de modelo según la tarea y regla de "nada nuevo en global sin preguntar" en `~/.claude/CLAUDE.md`.
+- Respaldos: `~/.claude/settings.json.bak-20261210-paso1`, `~/.claude.json.bak-20261210-paso1` y `-paso1b`, `~/.claude-mem/settings.json.bak-20261210-paso1`.
+
+**Paso 1 cerrado:** Henry autorizó el MCP de Relevo (10 dic).
+
+**Paso 2a hecho (10 dic, rescate de los worktrees del app de Claude, últimas dos semanas):**
+- Alcance: 23 worktrees del registro del app (`~/Library/Application Support/Claude/git-worktrees.json`), los `agent-*` y otros que el registro no lista, y el checkout principal de Relevo. Los PRs se consultaron en vivo con `gh`.
+- **A commit y PR (Henry decidió):** Relevo, commit `1eae27f` en `docs-estado-limpieza-3-dic` (HANDOFF, guía y paquete de ejemplos para Carlos, ESTADO); bzzz#605 (acta de entrega Febor v1.0, BZZ-27), bzzz#606 (análisis ZBX-3 y ZBX-22), bzzz#607 (banco del alta de opsrun en el CI y guía de staging, OPR-6); opsRUN#132 (arreglo de L8 en `alertas.spec.ts`, sin verificar con el e2e) y opsRUN#133 (arnés del e2e del modal y `launch.json`).
+- **A rama de respaldo en bzzz:** `respaldo/pinch-b1-red-kafka-connect`, `respaldo/pinch-b2-lector-desplegable`, `respaldo/pinch-b3-llenador-mapeo-pinch`, `respaldo/pinch-b4-catalogo-nombres-intermedio` (trabajo único del 1 dic que main no tiene; la sesión de Pinch decide qué sirve) y `respaldo/estado-ycloud-pruebas-ciegas` (commit `3f1eefb`, ya superado por el ESTADO de main; la rama local se borró).
+- **Descartado, con copia en `~/respaldo-rescate-2a-10dic/`:** los cambios de `alta-gmail-pin47` (ya estaban en main), `q.json` y `tmp-base.mjs` / `tmp-q.mjs`.
+- **Quedó fuera a propósito:** bzzz#603 (Kardex `init: true`, con conflicto con main) lo lleva otra sesión; `gallant-shaw` (Bob-New) tiene una sesión viva con 1 archivo sin commit.
+- **Worktrees viejos de oct y nov (fuera del rango, rescatados también el 10 dic):** a rama de respaldo, `respaldo/e-irene-negocio-nice-gagarin` y `respaldo/e-irene-negocio-ecstatic-torvalds` (E-Irene), `respaldo/tbt-informes-admiring-tereshkova` (tbt.cafe), `respaldo/jr-6-borradores`, `respaldo/pin14-borrador`, `respaldo/pin49-paso-ci` (bzzz; el paso de CI de PIN-49 no está en main y queda para decidir si va en PR) y `respaldo/febor-main-tmp-ycloud` (merge `88d79a7` del 9 oct; rama local borrada). A copia local en `~/respaldo-rescate-2a-10dic/viejos/` y descartados: el borrador de tarjetas BOB-13 y BOB-6, `launch.json` de turnOS, la nota de T-183 (ya en main), los dos `config.toml` de BOb-engine y el `AGENTS.md` de bob-web.
+- **PRs abiertos que siguen sin worktree en el app:** bzzz#602 (limpio, espera el OK de Henry) y #566 (viejo, ver si sigue vigente), opsRUN#130 (SMS, CI no verde), relevo#39, y los de E-Irene, utilia y dependabot.
+- Fallo propio, sin daño: un archivo temporal quedó un momento en el worktree de esta sesión y se movió antes de cualquier cambio.
+
+**Paso 2a cerrado:** en las dos últimas semanas no queda trabajo sin commit ni sin push en los worktrees del app, salvo bzzz#603 y `gallant-shaw`, que son de sesiones vivas.
+
+**Paso 4 hecho (10 dic): spec escrita, falta firmarla.**
+- Archivo: `docs/diseno/spec-metodologia-orquestadores.md` (commits `d0d5da2` y `8b2bfa9`). Salió de un `/grill-me` de 4 rondas y una revisión externa.
+- Lo acordado:
+  - Orquestador de producto y orquestador de cliente.
+  - Una tarjeta, una rama y un PR por agente.
+  - Tope de 3 agentes por repo y 2 frentes por cliente.
+  - Fusión sin OK con la receta del `ok_permanente_bob`.
+  - Exclusiones de fusión: producción, cajas, firmas, `release/*`, migraciones, auth, RLS, permisos, secretos, el guard y las listas de exclusión.
+  - Fragmentos de changelog `changelog.d/<tarjeta>.md`, con `ESTADO.md` escrito solo por el orquestador; esto solo en `bzzz` hasta que pase el piloto.
+  - Modo urgente que activa solo Henry y caduca solo.
+  - Tabla de reglas automáticas y de convención, con quién revisa cada una.
+- Piloto en `bzzz`, que pasa si cumple estos cinco criterios contra la línea base de noviembre:
+  - menos choques con main;
+  - el guard visto fallar una vez;
+  - dos agentes en paralelo sin pisarse;
+  - como mucho un falso positivo por semana;
+  - menos tokens por semana.
+- Datos de `bzzz` (main, nov, 328 commits): 84 % tocó `ESTADO.md` o `CHANGELOG.md`. Sin esos dos archivos y dejando pasar `docs/`, `evidence/` y `pruebas/`, el 27 % cruza dos o más carpetas, sobre todo de infraestructura (`.github`, `scripts`, `config`, `compose`).
+- Anexo: JR va en el repo de opsRUN. CHS es Chass1s (`BossTechnology/CHS`). CredSys es StartupBoss. TBT tiene `hdgarzon/tbt` y `hdgarzon/tbt.cafe`. Momentum tiene `BossTechnology/momentum`. Siguen abiertos: Sentient, Machina, Flashboards, Febor como empresa, y Zerrano en el glosario.
+
+**Paso 4 cerrado (10 dic):**
+- Henry firmó la spec. La firma de Federico está pendiente y, por decisión de Henry, no bloquea.
+- Se escribió la ADR 0003 (roles y fusión sin OK) y se agregaron los términos a `CONTEXT.md`. Todo va en relevo#40.
+- Forma del guard: carriles por carpeta, con un carril de infraestructura (`.github`, `scripts`, `config`, `compose`). Con ese carril, el cruce en noviembre baja a 18,6 % (61 de 328). No se creó tarjeta porque no hay proyecto de Relevo dentro de Relevo; las tarjetas de la metodología van al proyecto del repo afectado.
+
+**Siguiente paso:** paso 6, el piloto en `bzzz`. Va en una sesión nueva en el repo `bzzz`, con Opus para el guard. Henry quiere avanzar ya, así que se adelanta al paso 5, que no depende de nada. Prompt de arranque:
+
+> Paso 6 de la metodología: piloto en `bzzz` de `relevo/docs/diseno/spec-metodologia-orquestadores.md` (ADR 0003 en relevo). En orden, una tarjeta BZZ por pieza:
+> (1) Líneas base de noviembre: choques de PR con main por semana, y consumo de tokens por semana, medido como en el paso 1.
+> (2) Mapa de carriles en el repo, con un carril de infraestructura y el tema visible en `docs/`, `evidence/` y `pruebas/`.
+> (3) Guard de CI que descubre las rutas del diff. Hay que verlo fallar una vez con un PR que invade a propósito.
+> (4) Fragmentos `changelog.d/<tarjeta>.md` y `ESTADO.md` escrito solo por el orquestador, en el agent-kit de `bzzz` y solo allí.
+> (5) Exclusiones de fusión en el `CLAUDE.md` de `bzzz`.
+> Respeta que el guard de CI y las listas de exclusión no se fusionan sin el OK de Henry.
+
 ## Entrega de opsRUN a Pinch: los 4 conectores de punta a punta en pinch-01 (9 dic, solo lectura)
 Base: opsRUN `origin/main` `5f97257` (ya incluye #129), Bzzz `origin/main` `ed8f2d8` (ya incluye #597), tablero OPR y JR leído el 9 dic. Lo que corre en pinch-01 sale del ESTADO de Bzzz (3, 4 y 7 dic): **sin comprobar hoy en la caja**. pinch-01 corre opsRUN `e17f489` (7 dic), 19 commits detrás de main.
 
