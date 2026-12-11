@@ -3,6 +3,7 @@
 Una línea por cambio entregado, en lenguaje de usuario.
 
 ## Sin publicar
+- Zerrano se alinea a la ADR 0005: eyeSITE pasa a ser Producto de Boss (EYE), los proyectos se llaman "Bzzz Zerrano" y "eyeSITE Zerrano" y conservan sus prefijos ZBX y ZES (ADR 0006).
 - MIBZ pasa a la empresa MIMP con el nombre "Bzzz MIMP"; la empresa "Bzzz MIMP", creada por error al cruzar los campos, se borra al quedar vacía.
 - Clientes que usan productos de Boss: cada producto que implementa un cliente es un proyecto de Implementación en la empresa del cliente (p. ej. "Bzzz MIMP", `MIBZ`); el código sigue en el Producto (ADR 0005).
 - MOTS pasa a la empresa Boss; la empresa Boss.Technology, creada por error, se borra al quedar vacía.

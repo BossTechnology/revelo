@@ -5,12 +5,18 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
+## Cliente Zerrano: Producto e Implementación (11 dic, decidido)
+
+- **Hecho:** grill con Henry y ADR 0006. eyeSITE es Producto de Boss (`EYE`). ZBX pasa a "Bzzz Zerrano" y ZES a "eyeSITE Zerrano"; los prefijos se quedan como excepción. Las tarjetas de código de ZBX/ZES abren su gemela en BZZ/EYE cuando se empiezan, y la de Zerrano la cita. El repo de eyeSITE es `eyesite` (del Producto), no `eyesite-zerrano`.
+- **Pendiente (Henry, web):** crear el proyecto "eyeSITE" (`EYE`) en Boss; renombrar ZBX y ZES; sumar como lectores en BZZ y EYE a quien trabaje en Zerrano; cuando exista, crear el repo `eyesite` y conectarlo a EYE.
+- **Pendiente (Relevo):** nota en ZES-2 que diga que la ADR 0006 cambia el repo a `eyesite`.
+
 ## Cliente MIMP: Producto e Implementación (11 dic, en producción)
 
 - **Hecho:** grill con Henry y ADR 0005 (PR #56). Un cliente que usa productos de Boss tiene un proyecto de **Implementación** por producto en su empresa; el **Producto** (BZZ, MMAP) sigue en Boss, dueño de su repo. El código que pide el cliente va en una tarjeta del Producto y la Implementación la cita por su clave. Prefijo cliente+producto. Términos nuevos en `CONTEXT.md`.
 - **Hecho (Henry, 11 dic):** empresa MIMP con "Bzzz MIMP" (`MIBZ`) y "MetaMAP MIMP" (`MIMM`), creadas desde la web. `MIBZ` nació con los campos cruzados (nombre "MIMP" en una empresa "Bzzz MIMP"); lo arregló la migración `20261211130000_mover_mibz_a_mimp.sql` (PR #57), aplicada por Henry. Verificado: MCP muestra `MIBZ` como "Bzzz MIMP" en MIMP y la empresa "Bzzz MIMP" ya no existe (0 filas).
 - **Pendiente (Henry, web):** sumar a Henry, Federico, Diana y Amadeus como editores en MIBZ y MIMM; Diana y Amadeus como lectores en BZZ y MMAP si no están.
-- **Siguiente (otra sesión):** (1) decidir si Zerrano (BzzzBX, eyeSITE), creada antes de la ADR 0005, se ajusta al patrón o queda como excepción anotada; (2) CI de Relevo: `db` y `e2e` chocan en el puerto 55322 si corren a la vez en el mismo runner (pasó en PR #56; se resolvió volviendo a correr `e2e`).
+- **Siguiente (otra sesión):** (1) ~~Zerrano~~ decidido en la ADR 0006; (2) CI de Relevo: `db` y `e2e` chocan en el puerto 55322 si corren a la vez en el mismo runner (pasó en PR #56; se resolvió volviendo a correr `e2e`).
 
 ## MOTS pasa a Boss (11 dic, en producción)
 
