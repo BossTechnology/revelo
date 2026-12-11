@@ -28,7 +28,7 @@ Términos de la forma de trabajar en todos los repos, no del producto Relevo. De
 | Frente | Trabajo abierto que cuenta para el tope: un agente escribiendo o una sesión viva con cambios sin commit. |
 | Carril | Conjunto de rutas de un repo con un solo dueño. El guard de CI falla si un PR sale de su carril. |
 | Zona con candado | Archivos compartidos (migraciones, lockfiles, flujos de CI) que solo escribe a la vez quien tiene la tarjeta en "En curso". |
-| Fragmento de changelog | `changelog.d/<tarjeta>.md`: la línea de changelog de un agente, que el orquestador junta en `CHANGELOG.md` al fusionar. |
+| Fragmento de changelog | `changelog.d/<tarjeta>.md`: la línea de changelog de un agente, que el orquestador junta por lotes en `CHANGELOG.md`, no en cada fusión. |
 | APTO | Revisión que da un agente distinto del que escribió el código, sobre el head exacto del PR. |
 | Modo urgente | Excepción por tarjeta que activa solo Henry, con fecha de fin: sube el tope y amplía la fusión sin OK, sin tocar las exclusiones. |
 
