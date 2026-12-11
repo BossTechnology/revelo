@@ -6,8 +6,10 @@ Términos del proyecto y su significado exacto. Úsalos en código, commits, doc
 
 | Término | Significado | Dónde aparece |
 |---|---|---|
-| Empresa | Agrupa proyectos: Boss, Pinch. Todo proyecto pertenece a una. Fuerza de Fuerza (TBT) salió en diciembre de 2026 (ADR 0004). | `companies`, barra lateral, vista de proyectos |
+| Empresa | Agrupa proyectos: Boss (productos), Pinch y MIMP (clientes). Todo proyecto pertenece a una. Fuerza de Fuerza (TBT) salió en diciembre de 2026 (ADR 0004). | `companies`, barra lateral, vista de proyectos |
 | Proyecto | Un producto con su prefijo de tareas (BOB, BZZ, JR…), sus miembros y sus repos. | `projects` |
+| Producto | Proyecto de Boss que lleva el avance total de algo que se vende a varios clientes (BZZ, MMAP). Es dueño de su repo (ADR 0005). | `projects` en la empresa Boss |
+| Implementación | Proyecto dentro de la empresa cliente que lleva la puesta en marcha de un Producto para ese cliente: configuración, decisiones y pedidos. Nombre "Producto Cliente", prefijo cliente+producto (`MIBZ`). El código que pide se hace en el Producto (ADR 0005). | `projects` en la empresa cliente |
 | Categoría | Subdivisión opcional de un proyecto; p. ej. cada pestaña de un Doc importado. Una tarea tiene como máximo una. | `categories`, filtro del tablero |
 | Tarea | Handoff, pregunta, decisión o pendiente externo, con turno, hilo y adjuntos. Clave `PREFIJO-N`. | `tasks` |
 | Turno | Quién tiene que mover la tarea: una persona, un tercero o nadie (terminada). | `tasks.turn` |
@@ -41,3 +43,4 @@ Enlaces a ADRs en `docs/adr/`.
 - [0002 — Miembros lectores por proyecto](docs/adr/0002-miembros-lectores.md)
 - [0003 — Orquestadores por producto y por cliente, y fusión sin OK](docs/adr/0003-orquestadores-y-fusion-sin-ok.md)
 - [0004 — Fuerza de Fuerza sale de Relevo borrando sus datos](docs/adr/0004-borrar-fuerza-de-fuerza.md)
+- [0005 — Producto en Boss, Implementación en la empresa cliente](docs/adr/0005-producto-e-implementacion.md)
