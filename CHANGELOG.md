@@ -3,6 +3,7 @@
 Una línea por cambio entregado, en lenguaje de usuario.
 
 ## Sin publicar
+- Inventario de adopción de la metodología (`docs/diseno/inventario-adopcion.md`): estado de ZBX, ZES, BOB, OPR, JR y MOTS, choques con la ADR 0005 y el arnés, y decisiones de Henry y Federico.
 - Tickets de construcción del arnés (`docs/tickets/arnes/`): migración, bloques y `ver_lote`, cliente OAuth, núcleo y `abrir`, `cerrar`, adaptadores; más lo que solo hace Henry.
 - Spec de construcción del arnés (migración, `ver_lote`, cliente OAuth y script `abrir`/`cerrar`), firmada por Henry el 11 dic.
 - El arnés abre los agentes por lote firmado en Relevo, con topes y asignación aplicados por un script sin IA (ADR 0007, enmienda a la spec firmada por Henry el 11 dic).
