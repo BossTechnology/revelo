@@ -5,7 +5,7 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
-## Metodología de trabajo con orquestadores y ahorro de tokens (10 dic, pasos 1 y 2a cerrados; paso 4 con la spec escrita y sin firmar)
+## Metodología de trabajo con orquestadores y ahorro de tokens (11 dic, pasos 1, 2a y 4 cerrados; paso 6 en curso en bzzz)
 
 **Hecho (solo análisis, sin cambios en código ni en Relevo):**
 - Mapa de Boss Technology. Producto base: BzzzBX (repo `bzzz`), una caja por cliente. Engines encima: BOB, Momentum, EyeSite activos; Metamap y Chass1s quietos; Flashboards, Sentient y Machina solo en la web. A medida: opsRUN y jobRUN (Pinch), Relevo (interno).
@@ -86,14 +86,19 @@ Orden acordado con Henry (10 dic): 1 → 2a → 4 → 5 → 3 → 6 → 7. El re
 
 **Paso 6, pieza 1 hecha (10 dic):** Henry aceptó las líneas base de noviembre en `bzzz` (BZZ-29), medidas como tasa: 7,2 % de choques por PR sin ESTADO.md ni CHANGELOG.md (23 de 318) y 19,6 M de tokens por PR fusionado. Con esos dos archivos, los choques suben a 153 de 318; 130 fueron solo en ellos. Henry cambió el orden: primero va sola la pieza de fragmentos y `ESTADO.md`, durante una semana. Al rebasar, cada agente anota en su tarjeta si hubo conflicto. Todo quedó en la spec.
 
-**Siguiente paso:** seguir el paso 6 en una sesión nueva en un workspace de `bzzz` (esta corrió en el de relevo). Prompt de arranque:
+**Paso 6, tarjetas creadas (11 dic):** una por pieza en BZZ.
+- BZZ-30, pieza 2: fragmentos `changelog.d/<tarjeta>.md`, `ESTADO.md` escrito solo por el orquestador y nota de rebase en la tarjeta. Va sola, durante una semana. El método de medida está en la tarjeta.
+- BZZ-31, pieza 3: decisión de Henry sobre los carriles y el guard, con la medida de BZZ-30.
+- BZZ-32, pieza 4: exclusiones de fusión en el `CLAUDE.md` de `bzzz`. Necesitan el OK de Henry y no entran mientras corre la semana de BZZ-30.
+- BZZ-33, pieza 5: `harness-audit` / `prompt-audit`. La pasada "antes" es solo un informe y se puede hacer ya. Los cambios esperan a que termine la semana de BZZ-30.
 
-> Paso 6 de la metodología: piloto en `bzzz` de `relevo/docs/diseno/spec-metodologia-orquestadores.md` (ADR 0003 en relevo; sección "Orden del piloto"). La pieza 1, las líneas base, ya está hecha en BZZ-29. Una tarjeta BZZ por pieza:
-> (a) Fragmentos `changelog.d/<tarjeta>.md` y `ESTADO.md` escrito solo por el orquestador, en el agent-kit de `bzzz` y solo allí. Al rebasar, cada agente anota en su tarjeta si hubo conflicto y en qué archivos. Va sola, durante una semana. Al cerrarla se miden los choques por PR y los tokens por PR fusionado contra la línea base.
-> (b) Con esa medida, Henry decide si se hacen el mapa de carriles (con un carril de infraestructura y el tema visible en `docs/`, `evidence/` y `pruebas/`) y el guard de CI que descubre las rutas del diff y se ve fallar una vez.
-> (c) Exclusiones de fusión en el `CLAUDE.md` de `bzzz`.
-> (d) Pasada de `harness-audit` / `prompt-audit` sobre el `CLAUDE.md` y el agent-kit de `bzzz`, antes y después de los cambios.
-> Respeta que el guard de CI y las listas de exclusión no se fusionan sin el OK de Henry. No hay protección de ramas. El orquestador puede hacer él mismo los cambios pequeños; delegar no es obligatorio.
+**Juntar por lotes (11 dic):** Henry aprobó que los fragmentos se junten por lotes y no en cada fusión. En `bzzz` lo hace `scripts/juntar-changelog.sh`. Quedó en la spec y en `CONTEXT.md` (relevo#43, fusionado en `0549561`).
+
+**Pendiente:** bzzz#608 (pieza 2) está abierto y lo fusiona Henry, porque toca `actualizar.sh` y la lista de envío. Antes de fusionar faltan tres cosas: el APTO publicado con el commit que revisó (el head `f0a36fe` entró después del APTO), el caso del `.DS_Store` en rojo contra `32fb5fa` y la CI del head en verde. La sesión de `bzzz` tiene el pedido.
+
+**Bloqueado:** nada.
+
+**Siguiente paso:** cuando #608 esté fusionado, la sesión de `bzzz` anota la fecha en BZZ-30 y empieza la semana de medida. Al cerrarla, se miden las dos tasas y se abre la decisión de BZZ-31. Esta sesión de relevo no tiene más trabajo del paso 6.
 
 **Ajustes del 10 dic tras el post "Unhobbling agent harnesses" (Anthropic, 8 dic):**
 - Delegar no es obligatorio.
