@@ -2,6 +2,8 @@
 
 Estado: **firmada por Henry el 10 dic 2026.** La firma de Federico está pendiente y no bloquea el avance (decisión de Henry). Sale del `/grill-me` del paso 4 y de una revisión externa del mismo día. Casos de contraste: bzzz#607, opsRUN#132, bzzz#603, `gallant-shaw` y las ramas `respaldo/`. ADR: `docs/adr/0003-orquestadores-y-fusion-sin-ok.md`.
 
+**Enmienda del 11 dic, pendiente de firma:** el arnés pasa a abrir los agentes por lote firmado (ADR 0007). Lo marcado como enmienda no vale hasta que Henry la firme; el resto sigue firmado.
+
 ## Problem Statement
 
 Henry y Federico trabajan con muchas sesiones de Claude a la vez (en una semana: ~67 de relevo, ~30 de Bzzz, 12 de turnOS, 11 de Utilia). Nadie decide quién escribe dónde. Eso produce:
@@ -37,8 +39,10 @@ Esta spec separa lo que se cumple solo (automático) de lo que depende de que el
 | Un agente no sale de su carril | Aviso automático (el guard de CI se pone en rojo); no bloquea mientras no haya protección de ramas | El orquestador de producto no fusiona un PR con el guard en rojo |
 | Nada entra a main sin CI verde ni PR | Convención durante el piloto: la organización está en el plan gratuito y la protección de ramas en repos privados pide GitHub Team | El orquestador de producto, en cada fusión. En `bzzz` no hubo push directo a main en los 14 días previos (133 de 133 commits entraron por PR) |
 | Fusión sin OK solo si cumple la receta | Automática en parte: `--match-head-commit` y CI; el APTO independiente es convención | El orquestador de producto, en cada fusión |
-| Tope de 3 agentes por repo y 2 frentes por cliente | Convención | VIGÍA: consulta en Relevo las tarjetas "En curso" por repo, al arrancar cada orquestador |
-| Un agente por tarjeta | Convención (campo "asignado") | El agente, antes de escribir; el VIGÍA, al arrancar |
+| Tope de 3 agentes por repo | Automático (enmienda, ADR 0007): el arnés no abre un lote que lo pase | El arnés, en cada lote |
+| Tope de 2 frentes por cliente | Convención | VIGÍA: consulta en Relevo las tarjetas "En curso" por cliente, al arrancar cada orquestador |
+| Un agente por tarjeta | Automático en parte (enmienda, ADR 0007): el arnés escribe la asignación en la tarjeta; el agente que no es el asignado se detiene | El arnés, al abrir; el agente, antes de escribir |
+| Solo se abren agentes con lote firmado | Automático (enmienda, ADR 0007): el arnés verifica la firma en Relevo | El arnés, en cada lote |
 | Sesión viva con cambios sin commit cuenta como frente | Convención | Orquestador de producto: recorre los worktrees de Orca con `git status` una vez al día |
 | Candado de zona = tarjeta "En curso" | Convención | Orquestador de producto, en cada fusión |
 | PR sin actividad 7 días → `respaldo/` | Convención | VIGÍA: lista los PRs sin actividad, una vez al día |
@@ -48,13 +52,24 @@ Esta spec separa lo que se cumple solo (automático) de lo que depende de que el
 ### Roles
 - **Orquestador de producto**: uno por producto (bzzz, opsRUN, BOb, relevo). Es el único que manda agentes a su repo, y el único que escribe `ESTADO.md`. Edita el mapa de carriles solo con OK de una persona.
 - **Orquestador de cliente**: es **opcional**. Se crea solo cuando un cliente tiene varios frentes en más de un repo y alguien tiene que cuidar la entrega completa. Nunca toca un repo: solo crea tarjetas. El piloto mide si hace falta.
-- Un orquestador es una sesión de Claude en su propio workspace de Orca, con una tarjeta fija en Relevo. Los agentes que lanza son workers de Orca con una tarjeta, una rama y un PR, y terminan al cerrar el PR.
+- Un orquestador es una sesión de Claude en su propio workspace de Orca, con una tarjeta fija en Relevo. Los agentes que lanza son workers de Orca con una tarjeta, una rama y un PR, y terminan al cerrar el PR. **Enmienda (ADR 0007):** no los lanza el orquestador directamente; propone un lote y el arnés lo abre cuando está firmado.
 - **Delegar no es obligatorio.** El orquestador de producto puede hacer él mismo un cambio pequeño, con su propia tarjeta, rama y PR. Lanza un agente cuando el trabajo es largo o cuando conviene que avance en paralelo. La regla "una tarjeta, una rama, un PR" aplica igual, y el APTO lo sigue dando otro agente.
 - Motivo: según el post "Unhobbling agent harnesses" (Anthropic, 8 dic 2026), la delegación obligatoria y los roles fijos que copian el organigrama encarecen sin mejorar el resultado. Los roles de esta spec existen para que dos sesiones no escriban el mismo repo a la vez, no para repartir especialidades.
 
 ### Asignación y tope
-- El campo "asignado" de la tarjeta lleva el nombre del workspace de Orca. El agente lo lee con `mi_turno` o `ver_tarea` antes de escribir. Si llega una segunda sesión a la misma tarjeta, se detiene y avisa al orquestador. Una sesión retomada tras `/clear` sobre la misma tarjeta cuenta como el mismo agente.
+- **Enmienda (ADR 0007):** Relevo no tiene campo "asignado". La asignación es la última respuesta del arnés en la tarjeta del agente ("Asignada a `<worktree>` · rama · dispatch · lote"). El agente la lee con `ver_tarea` antes de escribir. Si llega una segunda sesión a la misma tarjeta, se detiene y avisa al orquestador. Una sesión retomada tras `/clear` sobre la misma tarjeta cuenta como el mismo agente.
 - Tope: 3 agentes escribiendo por repo y 2 frentes abiertos por orquestador de cliente. Pasado el tope, la tarjeta espera en cola. Una sesión viva con cambios sin commit cuenta como un frente.
+
+### Arnés: apertura por lote firmado (enmienda del 11 dic, pendiente de firma; ADR 0007)
+- El arnés es un script sin IA en `relevo/scripts/arnes/`, una sola copia para todos los repos. Lo corre el orquestador y el script verifica la firma por su cuenta.
+- **Lote:** una sola respuesta del orquestador en su propia tarjeta de decisión, con un bloque `arnes-lote v1` (tarjeta, repo, rama, modelo, esfuerzo y prompt literal por agente). Henry la marca "firmada" desde la web; como el texto no cambia, la firma cubre esos prompts exactos. Se usa una vez y caduca a las 24 h.
+- **Firmantes** por repo en la configuración del arnés. En `bzzz`, solo Henry durante el piloto.
+- **Lectura:** el script es un cliente OAuth propio del MCP (`via='mcp'`, con RLS, sin poder firmar). Nunca usa la service role.
+- **Topes:** 3 agentes por repo (2 en `bzzz` en el piloto). Cuenta el número mayor entre las tarjetas "En curso" y los worktrees vivos de Orca (`orca worktree ps`). Si el lote se pasa, no abre ninguno.
+- **Apertura:** `orca orchestration worker-start --worktree new-child`, con el worktree nombrado como la tarjeta y el PR enlazado (`orca reference add`). El arnés responde en la tarjeta del agente con la asignación y en la del lote con "lote ejecutado".
+- **Cierre:** el agente avisa con `worker_done` y la fusión sigue la receta de abajo. Después, `arnes cerrar <tarjeta>` corre `orca worktree rm --delete-branch`, nunca `--force`. Si Orca se niega, queda en la tarjeta para que decida una persona. Un agente trabado lo ve el orquestador con `orca orchestration worker-show`; nada se mata solo.
+- **Estado:** Relevo es la fuente de verdad. Los Runs, las tareas y el tablero de Orca son operativos y desechables.
+- **Bots de Orca**, como piezas del piloto después del 18 dic: primero los avisos al orquestador (`github.pr_merged`, `github.ci_failed`, `github.pr_conflicted`); después el APTO del bot Pull request review, que dice que lo dio el bot porque en GitHub aparece como Henry, y el VIGÍA diario de Unreviewed agent work. Antes, confirmar en qué repos está instalada la app de GitHub de Orca.
 
 ### ESTADO.md y CHANGELOG.md
 - En noviembre, 276 de 328 commits fusionados en `bzzz` (84 %) tocaron uno de estos dos archivos. Con candado, el trabajo en paralelo se vuelve una fila. Por eso:
@@ -92,7 +107,7 @@ Esta spec separa lo que se cumple solo (automático) de lo que depende de que el
 - Se registran los bugs post-fusión que el APTO debió atrapar. Si aparece uno en zonas cercanas a auth, RLS, permisos o secretos, el APTO pasa a darlo un segundo modelo.
 
 ### Modo urgente
-- Solo lo activa Henry, por tarjeta y con fecha de fin. Sube el tope a 5 agentes por repo y amplía el OK permanente. Caduca solo y queda en `ESTADO.md` con hora de inicio y fin. Las exclusiones nunca se relajan.
+- Solo lo activa Henry, por tarjeta y con fecha de fin. **Enmienda (ADR 0007):** se activa con un bloque `arnes-urgente` (repo, tope 5, fin) firmado por Henry; el arnés lo ignora pasada la hora de fin. Sube el tope a 5 agentes por repo y amplía el OK permanente. Caduca solo y queda en `ESTADO.md` con hora de inicio y fin. Las exclusiones nunca se relajan.
 
 ### Vida del orquestador
 - Una tarea por sesión. El orquestador cierra al terminarla o cuando avisa el VIGÍA. El relevo es una nota corta en su tarjeta, y la sesión siguiente lee esa nota y `ESTADO.md`.
@@ -141,6 +156,7 @@ Esta spec separa lo que se cumple solo (automático) de lo que depende de que el
 ## Out of Scope
 
 - La implementación concreta del guard, el mapa de carriles y los candados (paso 6, piloto en `bzzz`).
+- La construcción del arnés: el script, el cliente OAuth, la herramienta MCP que devuelve el lote estructurado y la migración que guarda en el evento `marca` qué respuesta se firmó (ADR 0007; va por `/to-spec` → `/to-tickets`). El arnés entra a `bzzz` después de la medida de BZZ-30 y de la decisión de BZZ-31.
 - El CI en Hetzner y su velocidad (paso 5).
 - El inventario de las sesiones del app y su migración a Orca (paso 3).
 - La copia a opsRUN, BOb-engine, Bob-New, relevo y momentum (paso 7).

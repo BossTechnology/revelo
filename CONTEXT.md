@@ -33,6 +33,9 @@ Términos de la forma de trabajar en todos los repos, no del producto Relevo. De
 | Fragmento de changelog | `changelog.d/<tarjeta>.md`: la línea de changelog de un agente, que el orquestador junta por lotes en `CHANGELOG.md`, no en cada fusión. |
 | APTO | Revisión que da un agente distinto del que escribió el código, sobre el head exacto del PR. |
 | Modo urgente | Excepción por tarjeta que activa solo Henry, con fecha de fin: sube el tope y amplía la fusión sin OK, sin tocar las exclusiones. |
+| Arnés | Script sin IA que abre los agentes de un lote firmado: comprueba la firma y los topes, abre los worktrees y escribe la asignación en cada tarjeta. No decide nada (ADR 0007). |
+| Lote | Respuesta del orquestador que propone qué agentes abrir, cada uno con su tarjeta, rama, modelo y prompt. Una persona la firma y el arnés la usa una sola vez. |
+| Asignación | Respuesta del arnés en la tarjeta de un agente que dice qué worktree la trabaja. El agente que no es el asignado se detiene. |
 
 ## Fuera de alcance
 Lo que este proyecto explícitamente NO hace.
@@ -45,3 +48,4 @@ Enlaces a ADRs en `docs/adr/`.
 - [0004 — Fuerza de Fuerza sale de Relevo borrando sus datos](docs/adr/0004-borrar-fuerza-de-fuerza.md)
 - [0005 — Producto en Boss, Implementación en la empresa cliente](docs/adr/0005-producto-e-implementacion.md)
 - [0006 — Zerrano se alinea a Producto e Implementación](docs/adr/0006-zerrano-producto-e-implementacion.md)
+- [0007 — El arnés abre los agentes por lote firmado](docs/adr/0007-arnes-abre-agentes-por-lote-firmado.md)
