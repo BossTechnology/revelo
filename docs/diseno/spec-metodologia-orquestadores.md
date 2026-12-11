@@ -60,7 +60,8 @@ Esta spec separa lo que se cumple solo (automático) de lo que depende de que el
 - En noviembre, 276 de 328 commits fusionados en `bzzz` (84 %) tocaron uno de estos dos archivos. Con candado, el trabajo en paralelo se vuelve una fila. Por eso:
   - Cada agente escribe su línea de changelog en un fragmento con el nombre de la tarjeta (`changelog.d/<tarjeta>.md`). Dos agentes nunca escriben el mismo archivo.
   - La nota de relevo del agente va en su tarjeta de Relevo, no en `ESTADO.md`.
-  - Solo el orquestador de producto escribe `ESTADO.md` y junta los fragmentos en `CHANGELOG.md` al fusionar.
+  - Solo el orquestador de producto escribe `ESTADO.md` y junta los fragmentos en `CHANGELOG.md`.
+  - Los fragmentos se juntan por lotes, no en cada fusión: en un PR del orquestador sin fragmento propio, antes de cortar versión y al cerrar la semana. Juntarlos en cada fusión haría que cada PR volviera a tocar `CHANGELOG.md` y devolvería los choques. En `bzzz` lo hace `scripts/juntar-changelog.sh` (decisión de Henry, 11 dic, BZZ-30).
 - El cambio al agent-kit que esto exige se hace **solo en `bzzz`** mientras dura el piloto. Se copia a otros repos únicamente si el piloto pasa.
 
 ### Carriles y zonas con candado
