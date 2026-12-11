@@ -220,12 +220,16 @@ Orden acordado con Henry (10 dic): 1 → 2a → 4 → 5 → 3 → 6 → 7. El re
   - `etapas.spec.ts` E1/E6 (línea 492) es una carrera de la prueba: el ciclo de fondo adelanta el cursor de `/api/tablero/cambios` entre dos lecturas.
   - E2 (línea 170): en el reintento, la aserción de la línea 179 va antes del guard `limpiada()`, así que si un intento ya hizo Clear alert el reintento no puede pasar. No se vio el error del primer intento: Playwright solo guarda trace en reintentos.
   - Sigue sin explicar el rojo de main en #135 (C1/C7 y F2/F3). Cada job parte de una base nueva, así que no es estado heredado de otra corrida.
-  - Para ver el primer fallo haría falta una corrida con `retries: 0` y `trace: 'retain-on-failure'`, en una rama aparte. No se hizo.
+  - Corrida con `retries: 0` y `trace: 'retain-on-failure'` (opsRUN#136, con OK de Henry; cerrado sin fusionar y rama borrada, 11 dic). Corrida 48821813658:
+    - Intento 1, rojo: falló solo un test de Vitest, no de Playwright. Es `src/lib/sesion/limite.test.ts:72` (prueba B2 de seguridad). Superó los 5 s por omisión (6,2 s con 4 workers). En local el archivo entero corre en 1,7 s. Ese fallo cortó el grupo a antes de Playwright.
+    - Intento 2, verde, 9 de 9: los grupos a, b, c y d pasaron sin reintentos. E2 (línea 170) y E1/E6 (línea 492) no fallaron en ninguno de los dos intentos.
+    - Lo que queda sin saber: el rojo de main en #135 (C1/C7 y F2/F3) sigue sin explicación, y dos corridas limpias no descartan que E2 y E1/E6 sean intermitentes.
+  - opsRUN#137 (fusionado por Henry el 11 dic, `a2bbe97`): timeout propio de 20 s solo para la prueba B2, sin tocar la aserción ni el `testTimeout` global. Su CI no corrió Playwright (filtros por ruta); sí corrió Vitest completo, en verde. Habrá que mirar las próximas corridas de `main` para ver si el rojo por timeout desaparece.
 - Servidor: la actualización diaria (`unattended-upgrade` con `needrestart`) paró los runners 2-1, 2-2 y 2-4 a las 06:27Z. Con OK de Henry se agregó `/etc/needrestart/conf.d/50-opsrun-runners.conf` en `agentes-dev` (excluye runners, Docker y containerd; revertir = borrarlo). **Sigue sin probar.** Revisión del 11 dic a las 15:42Z: la próxima actualización (`apt-daily-upgrade.timer`) es el 12 dic a las 06:50:15Z y todavía no ha corrido. Desde las 06:52Z del 11 dic, `journalctl` no muestra ningún «Stopping actions.runner» y los 4 runners están `active (running)`. La búsqueda necesita `sudo journalctl`: sin sudo, `dev` no ve el journal del sistema y no sale nada, ni siquiera el paro de las 06:27Z. Con sudo, ese paro sí aparece, así que la búsqueda funciona. Pendiente: repetir la búsqueda después de las 06:50Z del 12 dic (`sudo journalctl --since "2026-12-12 06:45 UTC" | grep "Stopping actions.runner"`).
 - Propuesta sin aplicar: pasar el job final «Playwright y pool contra Postgres» a `ubuntu-latest`. Es una compuerta de ~15 s, sin Postgres; con la cola vacía no cambia nada, pero con los 4 runners ocupados evita una espera de 7 a 30 min. Cuesta ~15 s de minutos de GitHub por corrida pesada. Va en otro PR, con OK de Henry.
 - La primera corrida pesada de `main` con el CI nuevo es la 48807081570 (push de la fusión): salió en verde, 9 de 9 jobs.
 - relevo#60 (este cierre en ESTADO) se fusionó el 11 dic.
-- Siguen sin el OK de Henry: pasar «Playwright y pool contra Postgres» a `ubuntu-latest` y la corrida con `retries: 0`.
+- Sigue sin el OK de Henry: pasar «Playwright y pool contra Postgres» a `ubuntu-latest`.
 
 **Paso 3, cierre (11 dic):**
 - El worker borró los workspaces de bzzz #605, #606 y #603, de Bob-New #90 y de la maqueta del modal (opsRUN#133), y borró también sus ramas. Descartó `cc732b8` (el relevo del Assign trabado quedó como respuesta en OPR-21) por orden de Henry.
