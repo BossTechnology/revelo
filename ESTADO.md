@@ -94,11 +94,15 @@ Orden acordado con Henry (10 dic): 1 → 2a → 4 → 5 → 3 → 6 → 7. El re
 
 **Juntar por lotes (11 dic):** Henry aprobó que los fragmentos se junten por lotes y no en cada fusión. En `bzzz` lo hace `scripts/juntar-changelog.sh`. Quedó en la spec y en `CONTEXT.md` (relevo#43, fusionado en `0549561`).
 
-**Pendiente:** bzzz#608 (pieza 2) está abierto y lo fusiona Henry, porque toca `actualizar.sh` y la lista de envío. Antes de fusionar faltan tres cosas: el APTO publicado con el commit que revisó (el head `f0a36fe` entró después del APTO), el caso del `.DS_Store` en rojo contra `32fb5fa` y la CI del head en verde. La sesión de `bzzz` tiene el pedido.
+**Semana de medida en curso (11 al 18 dic):** bzzz#608 (pieza 2) se fusionó el 11 dic a las 01:12 UTC (merge `41617b5`, head `f0a36fe`, CI en verde, APTO independiente sobre ese commit). La fecha y el método de medida están en BZZ-30. Mientras corre no entran carriles, guard, exclusiones de fusión (BZZ-32) ni cambios de la auditoría (BZZ-33).
+
+**Corrección de la pieza 2 (11 dic):** la pasada "antes" de BZZ-33 encontró que el `~/.claude/CLAUDE.md` global y el hook `vigia-sesion.py` seguían mandando a los agentes a actualizar `ESTADO.md` al cerrar. Eso ensuciaba la semana de medida. Henry autorizó agregar una excepción en los dos: si el `CLAUDE.md` del repo dice que `ESTADO.md` lo escribe solo el orquestador, el agente no lo toca ni corre `/handoff`, y deja el relevo como respuesta en su tarjeta. Se probó con transcripts falsos en los dos umbrales del hook. Respaldos: `~/.claude/CLAUDE.md.bak-20261210-2139-bzz30` y `~/.claude/hooks/vigia-sesion.py.bak-20261210-2139-bzz30`. Falta, en un PR chico de la sesión de `bzzz`: `CLAUDE.md:148` y `ESTADO.md:3`, que dicen lo mismo. Es una corrección de la pieza 2, no un cambio de la auditoría.
+
+**Fallo intermitente en main (BZZ-34):** después de la fusión, el job `mongodb-copia` falló una vez porque perdió la primera escritura después del corte. Al volver a correrlo pasó sin cambios de código. No se toca hasta que cierre la semana, salvo que vuelva a fallar o bloquee trabajo. Si vuelve a fallar, se anotan la corrida y el commit en BZZ-34.
 
 **Bloqueado:** nada.
 
-**Siguiente paso:** cuando #608 esté fusionado, la sesión de `bzzz` anota la fecha en BZZ-30 y empieza la semana de medida. Al cerrarla, se miden las dos tasas y se abre la decisión de BZZ-31. Esta sesión de relevo no tiene más trabajo del paso 6.
+**Siguiente paso:** el 18 dic se miden las dos tasas de BZZ-30 contra la línea base y se abre la decisión de BZZ-31. Mientras tanto se pueden adelantar, cada uno en su sesión, el paso 5 (CI en Hetzner), el paso 3 (inventario y migración a Orca) y el informe "antes" de BZZ-33.
 
 **Ajustes del 10 dic tras el post "Unhobbling agent harnesses" (Anthropic, 8 dic):**
 - Delegar no es obligatorio.
