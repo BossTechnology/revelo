@@ -229,7 +229,9 @@ Orden acordado con Henry (10 dic): 1 → 2a → 4 → 5 → 3 → 6 → 7. El re
 - Propuesta sin aplicar: pasar el job final «Playwright y pool contra Postgres» a `ubuntu-latest`. Es una compuerta de ~15 s, sin Postgres; con la cola vacía no cambia nada, pero con los 4 runners ocupados evita una espera de 7 a 30 min. Cuesta ~15 s de minutos de GitHub por corrida pesada. Va en otro PR, con OK de Henry.
 - La primera corrida pesada de `main` con el CI nuevo es la 48807081570 (push de la fusión): salió en verde, 9 de 9 jobs.
 - relevo#60 (este cierre en ESTADO) se fusionó el 11 dic.
-- Sigue sin el OK de Henry: pasar «Playwright y pool contra Postgres» a `ubuntu-latest`.
+- opsRUN#138 (fusionado por Henry el 11 dic, `be1c04f`, con su OK): la compuerta «Playwright y pool contra Postgres» (`e2e`) va en `ubuntu-latest` fijo; el nombre del check no cambia y el runbook de CI lo dice. Comprobado en la corrida 48844853418: corrió en un runner de GitHub en los dos intentos, con 2 s de cola y 7 s y 13 s de duración. No se probó con los 4 runners de agentes-dev ocupados, que era el caso que justificaba el cambio.
+  - Esa corrida salió roja en el intento 1 y verde en el intento 2 (9 de 9). Fallaron dos tests de Vitest del grupo a, no el cambio del workflow: `src/lib/analisis-ia/listas-de-codigo.test.ts` (G57) superó los 5 s por omisión (5,9 s) y `src/app/_ventana/campo-ia.test.tsx` (`AvisoVariosJobs`, OPR-36 §10.3) falló una aserción. Junto con B2, son tres tests de Vitest del grupo a que fallan bajo carga con `--maxWorkers=4`. Sin arreglo: si se repiten, conviene un PR de timeouts, con OK de Henry si toca un test de seguridad.
+- Sin OK pendientes del paso 5. Falta solo comprobar needrestart después de las 06:50Z del 12 dic.
 
 **Paso 3, cierre (11 dic):**
 - El worker borró los workspaces de bzzz #605, #606 y #603, de Bob-New #90 y de la maqueta del modal (opsRUN#133), y borró también sus ramas. Descartó `cc732b8` (el relevo del Assign trabado quedó como respuesta en OPR-21) por orden de Henry.
