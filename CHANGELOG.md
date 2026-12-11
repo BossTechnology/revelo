@@ -3,6 +3,7 @@
 Una línea por cambio entregado, en lenguaje de usuario.
 
 ## Sin publicar
+- Permisos de Claude Code: la regla `deny` `git add .*` bloqueaba cualquier ruta con punto (`.claude/`, `.github/`); ahora solo bloquea `git add .`, `./`, `--all` y `-u`.
 - Fuerza de Fuerza sale de Relevo: se borran su proyecto TBT, sus tareas e historial y la empresa (ADR 0004).
 - Aviso cuando el MCP o el webhook de GitHub devuelven más de 3 errores 5xx en 5 minutos (monitor de Vercel en `ops/vercel/`).
 - Miembros lectores: cada miembro de un proyecto es Editor o Lector. Un lector ve todo su proyecto (también por el MCP) y descarga adjuntos, pero no cambia nada ni puede tener el turno; el proyecto muestra "Solo lectura".
