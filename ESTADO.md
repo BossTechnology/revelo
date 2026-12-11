@@ -124,9 +124,19 @@ Orden acordado con Henry (10 dic): 1 → 2a → 4 → 5 → 3 → 6 → 7. El re
 - Paso 5, CI de opsRUN. Se eligió opsRUN porque gasta más por corrida (12,5 min de mediana en push a main) y no toca la medida de BZZ-30. El PR es opsRUN#134: CI en dos niveles, filtros por ruta, caché de Playwright y `scripts/runner/provisionar.sh`.
   - La máquina nueva de Hetzner (`agentes-dev`, `5.222.105.2`) tiene 2 runners (antes había 4), y la cola subió la mediana a 34,7 min en PR. `provisionar.sh --aplicar` ya corrió: el timer semanal de limpieza de Docker está activo.
   - Bloqueado: los runners `agentes-dev-2-3` y `-2-4` necesitan un token de registro de un administrador del repo; `hdgarzon` solo tiene push. Con el token: `ssh agentes-dev "sudo OPSRUN_RUNNERS=4 OPSRUN_RUNNER_PREFIJO=agentes-dev-2 OPSRUN_RUNNER_TOKEN=<token> /tmp/provisionar.sh --aplicar"`. Después se completa la tabla antes/después en #134.
-- Paso 3, rescate y migración a Orca. El inventario está hecho, con 38 tareas vivas en la ventana. Copias locales en `~/respaldo-rescate-3-11dic/`; lo comercial de bzzz se queda solo ahí, por decisión de Henry.
-  - Pendiente: PRs de Utilia (`docs/rut-responsabilidades`), turnOS (`docs/negocio/`), landing (`ESTADO.md`) y bzzz (2 inspecciones de `evidence/SEGURIDAD/`, con tarjeta y fragmento). Descartar `ecc446f` de `~/Projects/relevo`. Migrar a Orca bzzz #605, #606 y #603, Bob-New #90, OPR-21 y la maqueta del modal de opsRUN.
-  - Bloqueo visto: Claude Code niega `git add` fuera de la carpeta de la sesión. El worker de Orca falló por eso. Para relanzarlo: un worker por repo con `--worktree new-top-level --repo id:<repo>`, así git corre dentro de su propio workspace.
+- Paso 3, rescate y migración a Orca: el trabajo está hecho; solo faltan decisiones de Henry. Se hizo con workers de Orca, uno por repo.
+  - Rescate. Copias locales en `~/respaldo-rescate-3-11dic/`. Lo comercial de bzzz y los briefs de Utilia (traen datos personales y cifras) se quedan solo ahí.
+    - turnOS#221: `docs/negocio/`.
+    - bzzz#610: las 2 inspecciones de seguridad, con BZZ-36. Ya existía y no se sabe qué sesión lo abrió.
+    - landing#2: `ESTADO.md`. Apunta a `claude/determined-pascal-x6yjw8` y el archivo mismo dice que no se suba; se recomienda cerrarlo.
+    - Utilia: rama lista en `~/orca/workspaces/Utilia/rescate-paso3-utilia`, sin commit porque Claude Code niega `git add`. El comando para Henry está en el reporte del worker; el cuerpo del PR, en `PR-BODY-rescate.md`.
+  - Migración. Cada tarea viva tiene su workspace de Orca y su tarjeta:
+    - bzzz #605 (BZZ-27, con un check en FAILURE), #606 (ZBX-3) y #603 (ZBX-25);
+    - Bob-New #90 (BOB-23);
+    - opsRUN OPR-21 (el commit `cc732b8`, solo ESTADO.md, está sin push: Henry decide si va a PR);
+    - la maqueta del modal, opsRUN#133 (OPR-63, workspace `arnes-e2e-modal-y-launch`).
+  - Los worktrees viejos del app (`lucid-boyd`, `maven-por-digest`, `unruffled-blackburn`, `gallant-shaw`, `upbeat-elbakyan` y `modal-requests-maqueta`) ya no sostienen trabajo. No se borró ninguno.
+  - Bloqueo de permisos: Claude Code niega `git add` en Utilia y opsRUN incluso dentro del workspace del worker; en turnOS, landing y relevo sí deja. No es por la carpeta. Hay que revisar la regla de permisos en otra sesión.
 
 **Protección de ramas en `bzzz`:** opción (b), sin protección durante el piloto. Hay dos motivos: la organización está en el plan gratuito, donde un repo privado no admite protección de ramas ni rulesets, y el token de `gh` no tiene admin.
 
