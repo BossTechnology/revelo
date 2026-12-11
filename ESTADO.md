@@ -5,6 +5,11 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
+## MOTS pasa a Boss (11 dic, PR abierto, falta producción)
+
+- **Hecho:** migración `20261211120000_mover_mots_a_boss.sql`: pasa MOTS de Boss.Technology a Boss y borra Boss.Technology si queda vacía. Probada en local en 4 casos (caso real, sin MOTS, otra empresa, Boss.Technology con otro proyecto); `supabase test db` en verde.
+- **Siguiente paso (Henry):** fusionar el PR y aplicar la migración en producción. Verificar que `/p/MOTS` sale bajo Boss y que Boss.Technology ya no aparece.
+
 ## Fuerza de Fuerza salió de Relevo (10 dic, en producción)
 
 - **Hecho:** Henry aplicó en producción (`relevo-staging`, `gtyjlrdqafpbvnjnzjqp`) la migración `20261210120000_borrar_tbt_fuerza_de_fuerza.sql` (PR #46, `dda4f96`).
