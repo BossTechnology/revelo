@@ -2,7 +2,7 @@
 
 Estado: **firmada por Henry el 10 dic 2026.** La firma de Federico está pendiente y no bloquea el avance (decisión de Henry). Sale del `/grill-me` del paso 4 y de una revisión externa del mismo día. Casos de contraste: bzzz#607, opsRUN#132, bzzz#603, `gallant-shaw` y las ramas `respaldo/`. ADR: `docs/adr/0003-orquestadores-y-fusion-sin-ok.md`.
 
-**Enmienda del 11 dic, pendiente de firma:** el arnés pasa a abrir los agentes por lote firmado (ADR 0007). Lo marcado como enmienda no vale hasta que Henry la firme; el resto sigue firmado.
+**Enmienda del 11 dic, firmada por Henry el 11 dic 2026:** el arnés pasa a abrir los agentes por lote firmado (ADR 0007). Lo marcado como enmienda ya vale.
 
 ## Problem Statement
 
@@ -60,7 +60,7 @@ Esta spec separa lo que se cumple solo (automático) de lo que depende de que el
 - **Enmienda (ADR 0007):** Relevo no tiene campo "asignado". La asignación es la última respuesta del arnés en la tarjeta del agente ("Asignada a `<worktree>` · rama · dispatch · lote"). El agente la lee con `ver_tarea` antes de escribir. Si llega una segunda sesión a la misma tarjeta, se detiene y avisa al orquestador. Una sesión retomada tras `/clear` sobre la misma tarjeta cuenta como el mismo agente.
 - Tope: 3 agentes escribiendo por repo y 2 frentes abiertos por orquestador de cliente. Pasado el tope, la tarjeta espera en cola. Una sesión viva con cambios sin commit cuenta como un frente.
 
-### Arnés: apertura por lote firmado (enmienda del 11 dic, pendiente de firma; ADR 0007)
+### Arnés: apertura por lote firmado (enmienda del 11 dic, firmada; ADR 0007)
 - El arnés es un script sin IA en `relevo/scripts/arnes/`, una sola copia para todos los repos. Lo corre el orquestador y el script verifica la firma por su cuenta.
 - **Lote:** una sola respuesta del orquestador en su propia tarjeta de decisión, con un bloque `arnes-lote v1` (tarjeta, repo, rama, modelo, esfuerzo y prompt literal por agente). Henry la marca "firmada" desde la web; como el texto no cambia, la firma cubre esos prompts exactos. Se usa una vez y caduca a las 24 h.
 - **Firmantes** por repo en la configuración del arnés. En `bzzz`, solo Henry durante el piloto.

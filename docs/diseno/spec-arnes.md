@@ -1,7 +1,7 @@
 # Spec: construcción del arnés automático
 
 - **Fecha:** 2026-12-11
-- **Estado:** propuesta, sin firmar. Construye lo que decide la ADR 0007; no se construye hasta que Henry firme la enmienda de la spec de la metodología.
+- **Estado:** firmada por Henry el 11 dic 2026. Construye lo que decide la ADR 0007, cuya enmienda Henry firmó el mismo día.
 - **Fuente:** `docs/adr/0007-arnes-abre-agentes-por-lote-firmado.md` y la sección «Arnés: apertura por lote firmado» de `docs/diseno/spec-metodologia-orquestadores.md`. Lo que la ADR decide no se reabre aquí.
 
 ## Problem Statement
@@ -318,7 +318,7 @@ Ninguna sesión de construcción corre los pasos 3 y 4: los corre Henry.
 
 ## Further Notes
 
-- **Dependencia de firma:** la enmienda de la spec de la metodología (ADR 0007) está sin firmar. Esta spec la construye, pero los tickets no empiezan hasta que Henry la firme.
+- **Firma:** Henry firmó la enmienda de la ADR 0007 y esta spec el 11 dic 2026. Los tickets pueden empezar.
 - **Versión de Orca:** se revisó contra la CLI de Orca 1.4.304. `worktree ps --json` trae `repoId`, `isMainWorktree`, `isArchived` y `branch` por worktree. `worktree rm --delete-branch` solo borra ramas que Orca prueba fusionadas y lo informa en `branchDeleteOutcome`. Si Orca cambia esa salida, el adaptador falla en la primera corrida en seco.
 - **Vigilar el sello automático (ADR 0007):** si en el piloto los lotes se firman sin leer, el control desaparece. El orquestador debe mantener los lotes cortos (pocos agentes, prompts que se puedan leer) y el `ESTADO.md` del piloto anota cuántos lotes se firmaron y cuántos se rechazaron.
 - **Siguiente paso:** `/to-tickets` sobre esta spec, en una sesión nueva con Sonnet.

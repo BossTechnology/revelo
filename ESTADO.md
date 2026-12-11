@@ -151,12 +151,13 @@ Orden acordado con Henry (10 dic): 1 → 2a → 4 → 5 → 3 → 6 → 7. El re
   - Construcción, en otra sesión con `/to-spec` → `/to-tickets`: el script, el cliente OAuth, la herramienta MCP del lote estructurado y la migración que ata el evento `marca` a la respuesta.
 - **Siguiente paso:** firmar la enmienda y abrir la sesión de `/to-spec` del arnés. El arnés entra a `bzzz` después del 18 dic y de la decisión de BZZ-31.
 
-**Arnés automático (11 dic, sesión de spec): spec de construcción escrita, sin firmar.**
+**Arnés automático (11 dic, sesión de spec): spec de construcción firmada.**
 - **Hecho:**
   - PR #62 (ADR 0007) fusionado; la enmienda sigue sin firma.
   - Spec en `docs/diseno/spec-arnes.md`, rama `docs-spec-arnes`: migración (`task_events.reply_id`), bloques `arnes-lote v1` / `arnes-urgente v1` en YAML, herramienta `ver_lote`, cliente OAuth con tokens en el llavero de macOS, comandos `entrar`, `salir`, `abrir [--en-seco]` y `cerrar`.
   - Henry decidió: falla a mitad del lote deja los abiertos y anota «lote parcial»; el tope cuenta tarjetas con asignación viva del arnés (no todas las `en_proceso`); el agente enlaza su PR con `orca reference add`; herramienta nueva `ver_lote` (no JSON en `ver_tarea`); apertura en dos pasos (`worktree create --branch --parent-worktree` y luego `worker-start`), porque `worker-start` no fija la rama. Esto último precisa la ADR 0007.
-- **Pendiente:** firma de Henry de la enmienda y de la spec. Confirmar la app de GitHub de Orca (sigue de antes).
+- **Hecho (Henry, 11 dic):** firmó la enmienda de la ADR 0007 y la spec del arnés (PR #63 fusionado; firma registrada en los documentos).
+- **Pendiente:** confirmar la app de GitHub de Orca (sigue de antes).
 - **Siguiente paso:** `/to-tickets` sobre `docs/diseno/spec-arnes.md`, en una sesión nueva con Sonnet. Orden: migración → bloques y `ver_lote` → cliente OAuth → script. La prueba manual (en seco y un lote real en `relevo`) la corre Henry.
 
 **Siguiente paso:** el 18 dic se miden las dos tasas de BZZ-30 contra la línea base y se abre la decisión de BZZ-31. Mientras tanto se pueden adelantar, cada uno en su sesión, el paso 5 (CI en Hetzner), el paso 3 (inventario y migración a Orca) y el informe "antes" de BZZ-33.
