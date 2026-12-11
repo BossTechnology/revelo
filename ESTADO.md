@@ -131,6 +131,18 @@ Orden acordado con Henry (10 dic): 1 → 2a → 4 → 5 → 3 → 6 → 7. El re
 
 **Bloqueado:** nada.
 
+**Arnés automático (11 dic, sesión de diseño): ADR 0007 propuesta, enmienda a la spec pendiente de firma.**
+- **Hecho:**
+  - Se comprobó en la CLI de Orca, solo con la ayuda y sin abrir agentes, que `orca orchestration worker-start --worktree new-child` abre y supervisa un agente con su prompt.
+  - Se revisaron los bots: Pull request review y Unreviewed agent work leen los repos. La automatización diaria de Unreviewed agent work sigue apagada.
+  - Henry acordó: un script sin IA en `relevo/scripts/arnes/`; lote firmado en Relevo, de un solo uso y que caduca a las 24 h; lectura por MCP con OAuth propio; tope de 3 por repo (2 en `bzzz`) aplicado por el script; asignación como respuesta en la tarjeta (el campo "asignado" no existe); cierre sin `--force`; bots como piezas del piloto después del 18 dic.
+  - Quedó escrito en la ADR 0007, la enmienda a la spec, `CONTEXT.md` (Arnés, Lote, Asignación) y `CHANGELOG.md`, en la rama `docs-adr-arnes-automatico`.
+- **Pendiente:**
+  - Firma de Henry de la enmienda.
+  - Confirmar en qué repos está instalada la app de GitHub de Orca, con `orca bot connectors` en el chat de un bot.
+  - Construcción, en otra sesión con `/to-spec` → `/to-tickets`: el script, el cliente OAuth, la herramienta MCP del lote estructurado y la migración que ata el evento `marca` a la respuesta.
+- **Siguiente paso:** firmar la enmienda y abrir la sesión de `/to-spec` del arnés. El arnés entra a `bzzz` después del 18 dic y de la decisión de BZZ-31.
+
 **Siguiente paso:** el 18 dic se miden las dos tasas de BZZ-30 contra la línea base y se abre la decisión de BZZ-31. Mientras tanto se pueden adelantar, cada uno en su sesión, el paso 5 (CI en Hetzner), el paso 3 (inventario y migración a Orca) y el informe "antes" de BZZ-33.
 
 **Ajustes del 10 dic tras el post "Unhobbling agent harnesses" (Anthropic, 8 dic):**
