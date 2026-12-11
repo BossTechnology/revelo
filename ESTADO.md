@@ -5,32 +5,22 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
-## Fuerza de Fuerza sale de Relevo (10 dic, PR #46 abierto, CI verde)
+## Fuerza de Fuerza salió de Relevo (10 dic, en producción)
 
-**Hecho:**
-- Decisión de Henry: borrar de verdad TBT y la empresa Fuerza de Fuerza, porque es otra empresa y no hace parte de Boss (ADR 0004). Excepción a "los proyectos se archivan".
-- Migración `20261210120000_borrar_tbt_fuerza_de_fuerza.sql` en el PR #46:
-  - Borra tareas, git_events, proyecto y empresa.
-  - Frenos: se detiene si TBT no es de Fuerza o si la empresa tiene otros proyectos. No hace nada donde TBT no existe.
-  - Probada en local: los frenos se vieron fallar y solo se borró TBT.
-- Respaldo fuera del repo (datos del cliente):
-  - Punto de partida de las 4 tareas abiertas: `~/Documents/Relevo-respaldos/TBT-Fuerza-de-Fuerza-punto-de-partida-2026-12-10.md`.
-  - 37 adjuntos verificados por md5: `~/Documents/Relevo-respaldos/TBT-adjuntos/`, con su `MANIFIESTO.md`.
-
-**Pendiente (producción, lo ejecuta Henry, en este orden):**
-1. Guardar el id: `select id from projects where key = 'TBT';`.
-2. Fusionar el #46 y aplicar la migración. El NOTICE debe decir 8 tareas.
-3. Borrar `attachments/<id>/` en Storage (dashboard o API).
-4. Si ningún otro proyecto usa `hdgarzon/tbt.cafe`, desinstalar ahí la GitHub App.
-5. Quitar Fuerza de Fuerza (TBT) de la lista de clientes de este archivo.
-
-**Ojo:** el seed local mantiene Fuerza y TBT como datos de ejemplo, porque `tests/e2e/board.spec.ts` los usa.
+- **Hecho:** Henry aplicó en producción (`relevo-staging`, `gtyjlrdqafpbvnjnzjqp`) la migración `20261210120000_borrar_tbt_fuerza_de_fuerza.sql` (PR #46, `dda4f96`).
+  - Antes se corrió el backup (run 48707185580).
+  - Verificado: 0 proyectos TBT, 0 empresas Fuerza de Fuerza y 0 tareas `TBT-%`. El MCP ya no encuentra TBT.
+  - La carpeta `attachments/080e5198-5517-406c-8b72-ccc25c41112f/` de Storage ya se borró.
+- **Respaldo** fuera del repo:
+  - `~/Documents/Relevo-respaldos/TBT-Fuerza-de-Fuerza-punto-de-partida-2026-12-10.md`
+  - `~/Documents/Relevo-respaldos/TBT-adjuntos/`: 37 archivos verificados por md5, con su manifiesto.
+- **Pendiente (Henry):** quitar `tbt.cafe` de la GitHub App de Relevo, si ningún otro proyecto lo usa.
 
 ## Metodología de trabajo con orquestadores y ahorro de tokens (11 dic, pasos 1, 2a y 4 cerrados; paso 6 en curso en bzzz)
 
 **Hecho (solo análisis, sin cambios en código ni en Relevo):**
 - Mapa de Boss Technology. Producto base: BzzzBX (repo `bzzz`), una caja por cliente. Engines encima: BOB, Momentum, EyeSite activos; Metamap y Chass1s quietos; Flashboards, Sentient y Machina solo en la web. A medida: opsRUN y jobRUN (Pinch), Relevo (interno).
-- Clientes: Pinch (OPR, JR), Zerrano (ZBX, ZES), Fuerza de Fuerza (TBT) y Febor (sin empresa en Relevo; su trabajo va dentro de BZZ y BOB). ZBX se trabaja en el repo `bzzz`.
+- Clientes: Pinch (OPR, JR), Zerrano (ZBX, ZES) y Febor (sin empresa en Relevo; su trabajo va dentro de BZZ y BOB). Fuerza de Fuerza (TBT) salió de Relevo el 10 dic (ADR 0004). ZBX se trabaja en el repo `bzzz`.
 - Propuesta de metodología, sin firmar: orquestador de producto (único que manda agentes a su repo) y orquestador de cliente (cuida la entrega y pide por tarjeta de Relevo); arnés como reglas automáticas y no como otro agente (un worktree por tarea, carriles por carpeta con guard de CI, zonas compartidas con candado, cola de fusión, números reservados); agentes con una tarjeta, una rama y un PR.
 - Piezas de Orca que encajan: workers de orquestación, mensajes entre agentes, automatizaciones (hoy ninguna creada) y bots (Pull request review, Unreviewed agent work, CI failures, Workspace cleanup). GitHub aparece sin conectar en los bots de Orca.
 - Fugas de tokens vistas: plugins que no se usan cargados en cada sesión (ventas, legal, finanzas, marketing, Qt, Wix, SEO, Figma, Twilio con 188 herramientas), aviso largo del plugin de Vercel al iniciar, sesiones observadoras de claude-mem (sin medir), documentos enormes en Bzzz (`PROJECT_STATE.md` ~340 KB, `ESTADO.md` ~180 KB) y modelo caro en tareas de rutina.
