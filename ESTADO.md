@@ -138,6 +138,12 @@ Orden acordado con Henry (10 dic): 1 → 2a → 4 → 5 → 3 → 6 → 7. El re
   - Los worktrees viejos del app (`lucid-boyd`, `maven-por-digest`, `unruffled-blackburn`, `gallant-shaw`, `upbeat-elbakyan` y `modal-requests-maqueta`) ya no sostienen trabajo. No se borró ninguno.
   - Bloqueo de permisos: Claude Code niega `git add` en Utilia y opsRUN incluso dentro del workspace del worker; en turnOS, landing y relevo sí deja. No es por la carpeta. Hay que revisar la regla de permisos en otra sesión.
 
+**Cierre del 11 dic (madrugada):**
+- Paso 5: los runners `agentes-dev-2-3` y `-2-4` quedaron registrados con el token de administrador; `provisionar.sh` verifica sin nada pendiente. Falta medir el antes y el después en opsRUN#134 con 4 runners y decidir si cumple el "Hecho cuando".
+- Paso 3: se fusionaron turnOS#221, bzzz#610 (BZZ-36) y utilia#90. La vista previa de Vercel de utilia#90 falló porque pedía una invitación al equipo; hay que revisar si el despliegue de main de Utilia también quedó bloqueado. landing#2 se cerró. El relevo de `cc732b8` (Assign trabado) se copió como respuesta en OPR-21 y el commit queda sin push. bzzz#605 se fusionó (`5340e49`).
+- BZZ-34: segundo fallo intermitente de `mongodb-copia` (en #605); pasó al volver a correrlo. Está anotado en la tarjeta.
+- Pendiente: averiguar por qué Claude Code niega `git add` en los workspaces de Utilia y opsRUN, incluso con aprobación.
+
 **Protección de ramas en `bzzz`:** opción (b), sin protección durante el piloto. Hay dos motivos: la organización está en el plan gratuito, donde un repo privado no admite protección de ramas ni rulesets, y el token de `gh` no tiene admin.
 
 ## Entrega de opsRUN a Pinch: los 4 conectores de punta a punta en pinch-01 (9 dic, solo lectura)
