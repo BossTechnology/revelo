@@ -5,6 +5,13 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
+## Cliente MIMP: Producto e Implementación (11 dic, en producción)
+
+- **Hecho:** grill con Henry y ADR 0005 (PR #56). Un cliente que usa productos de Boss tiene un proyecto de **Implementación** por producto en su empresa; el **Producto** (BZZ, MMAP) sigue en Boss, dueño de su repo. El código que pide el cliente va en una tarjeta del Producto y la Implementación la cita por su clave. Prefijo cliente+producto. Términos nuevos en `CONTEXT.md`.
+- **Hecho (Henry, 11 dic):** empresa MIMP con "Bzzz MIMP" (`MIBZ`) y "MetaMAP MIMP" (`MIMM`), creadas desde la web. `MIBZ` nació con los campos cruzados (nombre "MIMP" en una empresa "Bzzz MIMP"); lo arregló la migración `20261211130000_mover_mibz_a_mimp.sql` (PR #57), aplicada por Henry. Verificado: MCP muestra `MIBZ` como "Bzzz MIMP" en MIMP y la empresa "Bzzz MIMP" ya no existe (0 filas).
+- **Pendiente (Henry, web):** sumar a Henry, Federico, Diana y Amadeus como editores en MIBZ y MIMM; Diana y Amadeus como lectores en BZZ y MMAP si no están.
+- **Siguiente (otra sesión):** (1) decidir si Zerrano (BzzzBX, eyeSITE), creada antes de la ADR 0005, se ajusta al patrón o queda como excepción anotada; (2) CI de Relevo: `db` y `e2e` chocan en el puerto 55322 si corren a la vez en el mismo runner (pasó en PR #56; se resolvió volviendo a correr `e2e`).
+
 ## MOTS pasa a Boss (11 dic, en producción)
 
 - **Hecho:** migración `20261211120000_mover_mots_a_boss.sql`: pasa MOTS de Boss.Technology a Boss y borra Boss.Technology si queda vacía. Probada en local en 4 casos (caso real, sin MOTS, otra empresa, Boss.Technology con otro proyecto); `supabase test db` en verde.
