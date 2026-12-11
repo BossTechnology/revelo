@@ -5,6 +5,27 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
+## Fuerza de Fuerza sale de Relevo (10 dic, PR #46 abierto, CI verde)
+
+**Hecho:**
+- Decisión de Henry: borrar de verdad TBT y la empresa Fuerza de Fuerza, porque es otra empresa y no hace parte de Boss (ADR 0004). Excepción a "los proyectos se archivan".
+- Migración `20261210120000_borrar_tbt_fuerza_de_fuerza.sql` en el PR #46:
+  - Borra tareas, git_events, proyecto y empresa.
+  - Frenos: se detiene si TBT no es de Fuerza o si la empresa tiene otros proyectos. No hace nada donde TBT no existe.
+  - Probada en local: los frenos se vieron fallar y solo se borró TBT.
+- Respaldo fuera del repo (datos del cliente):
+  - Punto de partida de las 4 tareas abiertas: `~/Documents/Relevo-respaldos/TBT-Fuerza-de-Fuerza-punto-de-partida-2026-12-10.md`.
+  - 37 adjuntos verificados por md5: `~/Documents/Relevo-respaldos/TBT-adjuntos/`, con su `MANIFIESTO.md`.
+
+**Pendiente (producción, lo ejecuta Henry, en este orden):**
+1. Guardar el id: `select id from projects where key = 'TBT';`.
+2. Fusionar el #46 y aplicar la migración. El NOTICE debe decir 8 tareas.
+3. Borrar `attachments/<id>/` en Storage (dashboard o API).
+4. Si ningún otro proyecto usa `hdgarzon/tbt.cafe`, desinstalar ahí la GitHub App.
+5. Quitar Fuerza de Fuerza (TBT) de la lista de clientes de este archivo.
+
+**Ojo:** el seed local mantiene Fuerza y TBT como datos de ejemplo, porque `tests/e2e/board.spec.ts` los usa.
+
 ## Metodología de trabajo con orquestadores y ahorro de tokens (11 dic, pasos 1, 2a y 4 cerrados; paso 6 en curso en bzzz)
 
 **Hecho (solo análisis, sin cambios en código ni en Relevo):**

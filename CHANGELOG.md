@@ -3,6 +3,7 @@
 Una línea por cambio entregado, en lenguaje de usuario.
 
 ## Sin publicar
+- Fuerza de Fuerza sale de Relevo: se borran su proyecto TBT, sus tareas e historial y la empresa (ADR 0004).
 - Aviso cuando el MCP o el webhook de GitHub devuelven más de 3 errores 5xx en 5 minutos (monitor de Vercel en `ops/vercel/`).
 - Miembros lectores: cada miembro de un proyecto es Editor o Lector. Un lector ve todo su proyecto (también por el MCP) y descarga adjuntos, pero no cambia nada ni puede tener el turno; el proyecto muestra "Solo lectura".
 - En los ajustes del proyecto se ve el acceso de cada miembro; un editor lo cambia, suma personas como Editor o Lector y quita miembros. Cualquiera puede salirse del proyecto.
