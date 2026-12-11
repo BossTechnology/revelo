@@ -1,7 +1,7 @@
 # 0007 — El arnés abre los agentes por lote firmado
 
 - **Fecha:** 2026-12-11
-- **Estado:** propuesta (enmienda a la spec firmada el 10 dic; falta la firma de Henry)
+- **Estado:** aceptada. Enmienda a la spec firmada el 10 dic; Henry la firmó el 11 dic 2026.
 
 ## Contexto
 La spec de la metodología (`docs/diseno/spec-metodologia-orquestadores.md`, ADR 0003) define el arnés como reglas automáticas y convenciones, no como algo que abre sesiones. En la práctica, el orquestador administra las tarjetas, pero Henry crea a mano cada worktree, cada sesión de agente y su prompt. Eso cuesta tiempo y deja las reglas de convención (tope, un agente por tarjeta) en manos de quien abre la sesión.
