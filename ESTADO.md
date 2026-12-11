@@ -120,6 +120,14 @@ Orden acordado con Henry (10 dic): 1 → 2a → 4 → 5 → 3 → 6 → 7. El re
 - El orquestador de cliente es opcional, y el piloto mide si hace falta.
 - Se hace una auditoría de `CLAUDE.md` antes y después del piloto.
 
+**Pasos 5 y 3 (11 dic):**
+- Paso 5, CI de opsRUN. Se eligió opsRUN porque gasta más por corrida (12,5 min de mediana en push a main) y no toca la medida de BZZ-30. El PR es opsRUN#134: CI en dos niveles, filtros por ruta, caché de Playwright y `scripts/runner/provisionar.sh`.
+  - La máquina nueva de Hetzner (`agentes-dev`, `5.222.105.2`) tiene 2 runners (antes había 4), y la cola subió la mediana a 34,7 min en PR. `provisionar.sh --aplicar` ya corrió: el timer semanal de limpieza de Docker está activo.
+  - Bloqueado: los runners `agentes-dev-2-3` y `-2-4` necesitan un token de registro de un administrador del repo; `hdgarzon` solo tiene push. Con el token: `ssh agentes-dev "sudo OPSRUN_RUNNERS=4 OPSRUN_RUNNER_PREFIJO=agentes-dev-2 OPSRUN_RUNNER_TOKEN=<token> /tmp/provisionar.sh --aplicar"`. Después se completa la tabla antes/después en #134.
+- Paso 3, rescate y migración a Orca. El inventario está hecho, con 38 tareas vivas en la ventana. Copias locales en `~/respaldo-rescate-3-11dic/`; lo comercial de bzzz se queda solo ahí, por decisión de Henry.
+  - Pendiente: PRs de Utilia (`docs/rut-responsabilidades`), turnOS (`docs/negocio/`), landing (`ESTADO.md`) y bzzz (2 inspecciones de `evidence/SEGURIDAD/`, con tarjeta y fragmento). Descartar `ecc446f` de `~/Projects/relevo`. Migrar a Orca bzzz #605, #606 y #603, Bob-New #90, OPR-21 y la maqueta del modal de opsRUN.
+  - Bloqueo visto: Claude Code niega `git add` fuera de la carpeta de la sesión. El worker de Orca falló por eso. Para relanzarlo: un worker por repo con `--worktree new-top-level --repo id:<repo>`, así git corre dentro de su propio workspace.
+
 **Protección de ramas en `bzzz`:** opción (b), sin protección durante el piloto. Hay dos motivos: la organización está en el plan gratuito, donde un repo privado no admite protección de ramas ni rulesets, y el token de `gh` no tiene admin.
 
 ## Entrega de opsRUN a Pinch: los 4 conectores de punta a punta en pinch-01 (9 dic, solo lectura)
