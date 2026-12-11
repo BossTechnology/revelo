@@ -3,6 +3,7 @@
 Una línea por cambio entregado, en lenguaje de usuario.
 
 ## Sin publicar
+- MIBZ pasa a la empresa MIMP con el nombre "Bzzz MIMP"; la empresa "Bzzz MIMP", creada por error al cruzar los campos, se borra al quedar vacía.
 - Clientes que usan productos de Boss: cada producto que implementa un cliente es un proyecto de Implementación en la empresa del cliente (p. ej. "Bzzz MIMP", `MIBZ`); el código sigue en el Producto (ADR 0005).
 - MOTS pasa a la empresa Boss; la empresa Boss.Technology, creada por error, se borra al quedar vacía.
 - Permisos de Claude Code: la regla `deny` `git add .*` bloqueaba cualquier ruta con punto (`.claude/`, `.github/`); ahora solo bloquea `git add .`, `./`, `--all` y `-u`.
