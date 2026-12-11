@@ -96,6 +96,8 @@ Orden acordado con Henry (10 dic): 1 → 2a → 4 → 5 → 3 → 6 → 7. El re
 
 **Semana de medida en curso (11 al 18 dic):** bzzz#608 (pieza 2) se fusionó el 11 dic a las 01:12 UTC (merge `41617b5`, head `f0a36fe`, CI en verde, APTO independiente sobre ese commit). La fecha y el método de medida están en BZZ-30. Mientras corre no entran carriles, guard, exclusiones de fusión (BZZ-32) ni cambios de la auditoría (BZZ-33).
 
+**Corrección de la pieza 2 (11 dic):** la pasada "antes" de BZZ-33 encontró que el `~/.claude/CLAUDE.md` global y el hook `vigia-sesion.py` seguían mandando a los agentes a actualizar `ESTADO.md` al cerrar. Eso ensuciaba la semana de medida. Henry autorizó agregar una excepción en los dos: si el `CLAUDE.md` del repo dice que `ESTADO.md` lo escribe solo el orquestador, el agente no lo toca ni corre `/handoff`, y deja el relevo como respuesta en su tarjeta. Se probó con transcripts falsos en los dos umbrales del hook. Respaldos: `~/.claude/CLAUDE.md.bak-20261210-2139-bzz30` y `~/.claude/hooks/vigia-sesion.py.bak-20261210-2139-bzz30`. Falta, en un PR chico de la sesión de `bzzz`: `CLAUDE.md:148` y `ESTADO.md:3`, que dicen lo mismo. Es una corrección de la pieza 2, no un cambio de la auditoría.
+
 **Fallo intermitente en main (BZZ-34):** después de la fusión, el job `mongodb-copia` falló una vez porque perdió la primera escritura después del corte. Al volver a correrlo pasó sin cambios de código. No se toca hasta que cierre la semana, salvo que vuelva a fallar o bloquee trabajo. Si vuelve a fallar, se anotan la corrida y el commit en BZZ-34.
 
 **Bloqueado:** nada.
