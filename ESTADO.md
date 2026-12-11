@@ -14,7 +14,7 @@
 - **Respaldo** fuera del repo:
   - `~/Documents/Relevo-respaldos/TBT-Fuerza-de-Fuerza-punto-de-partida-2026-12-10.md`
   - `~/Documents/Relevo-respaldos/TBT-adjuntos/`: 37 archivos verificados por md5, con su manifiesto.
-- **Pendiente (Henry):** quitar `tbt.cafe` de la GitHub App de Relevo, si ningún otro proyecto lo usa.
+- **Hecho (Henry, 10 dic):** `tbt.cafe` quitado de la GitHub App de Relevo. Ya no llegan eventos de Git de ese repo.
 
 ## Metodología de trabajo con orquestadores y ahorro de tokens (11 dic, pasos 1, 2a y 4 cerrados; paso 6 en curso en bzzz)
 
