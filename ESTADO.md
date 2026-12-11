@@ -5,6 +5,12 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
+## Tarjetas fijas de orquestador de OPR y BOB (11 dic, creadas)
+
+- **Hecho:** se crearon en Relevo `OPR-64` («Orquestador de producto de opsRUN», proyecto OPR, empresa Pinch) y `BOB-24` («Orquestador de producto de BOb», proyecto BOB, empresa Boss), con el formato de MIBZ-1 y MIMM-8. Ambas en turno de Henry, que respondió: él orquesta las dos; BOB tiene un solo orquestador para `BOb-engine` y `Bob-New`, con tope de 3 agentes por repo. Cada tarjeta lleva rol, prompt de arranque, reglas que no se activan todavía (carriles, guard, fragmentos de changelog, fusión sin OK, arnés), lo que falta para arrancar y modelo (Opus decide, Sonnet vigila). No se abrió ninguna sesión, worktree ni lote; no se tocó ningún repo; nada se marcó firmado ni se cerró.
+- **Pendiente (Henry):** quitar el registro duplicado `bob-web` en Orca; decidir si BOb-engine sigue en GitHub CI; cerrar opsRUN#134 y #138; las exclusiones de fusión de los `CLAUDE.md` de opsRUN, BOb-engine y Bob-New (propone el orquestador, firma el dueño); marcadores del agent-kit en opsRUN (paso 7). BOB-20 y BOB-23 siguen sin decidir.
+- **Siguiente paso:** ninguna sesión de orquestador de OPR ni BOB hasta que el piloto de bzzz pase los cinco criterios (después del 18 dic y de BZZ-31). Entonces, paso 7 por repo.
+
 ## Inventario de adopción de la metodología (11 dic, solo lectura)
 
 - **Hecho:** `docs/diseno/inventario-adopcion.md` (rama `docs-inventario-adopcion`): una tabla por proyecto (ZBX, ZES, BOB, OPR, JR, MOTS), siete choques con lo firmado y listas de decisiones de Henry y de Federico. Nada cambió en repos ajenos ni en Relevo.
