@@ -160,6 +160,16 @@ Orden acordado con Henry (10 dic): 1 → 2a → 4 → 5 → 3 → 6 → 7. El re
 - **Pendiente:** confirmar la app de GitHub de Orca (sigue de antes).
 - **Siguiente paso:** `/to-tickets` sobre `docs/diseno/spec-arnes.md`, en una sesión nueva con Sonnet. Orden: migración → bloques y `ver_lote` → cliente OAuth → script. La prueba manual (en seco y un lote real en `relevo`) la corre Henry.
 
+**Arnés automático (11 dic, sesión de tickets): spec partida en tickets.**
+- **Hecho:** seis tickets en `docs/tickets/arnes/` (rama `docs-tickets-arnes`), en el orden de la spec: 01 migración `reply_id` (pgTAP en rojo primero); 02 módulo de bloques `arnes-*` y `ver_lote` con e2e; 03 cliente OAuth (entrar/salir, llavero, refresco); 04 núcleo con puertos y dobles, `abrir [--en-seco]` y configuración por repo con `bzzz` deshabilitado; 05 `cerrar`; 06 adaptadores reales de Orca y Relevo y cableado de la CLI. Más `00-solo-henry.md`: H1 migración en producción, H2 prueba manual (en seco y un lote real en `relevo`), H3 PR que habilita `bzzz`.
+- **Decisión de la sesión:** el ticket 4 de la lista pedida se partió en 04, 05 y 06 para que cada uno quepa en una sesión de `/implement`. Si Henry prefiere uno solo, se fusionan sin cambiar el contenido. Dependencias: 01 → 02 → 04 → 05; 03 independiente; 06 espera 03, 04 y 05.
+- **Pendiente:**
+  - Henry revisa los tickets (granularidad y dependencias).
+  - 04 necesita el uuid de Henry en Relevo para la lista de firmantes; si no sale sin tocar datos reales, se lo pide a Henry.
+  - Fusionar 02 solo después de H1 (si no, `ver_lote` falla en producción al leer `reply_id`).
+  - Confirmar la app de GitHub de Orca (sigue de antes).
+- **Siguiente paso:** `/implement` del ticket 01 (`docs/tickets/arnes/01-migracion-reply-id.md`), en una sesión nueva con Sonnet.
+
 **Siguiente paso:** el 18 dic se miden las dos tasas de BZZ-30 contra la línea base y se abre la decisión de BZZ-31. Mientras tanto se pueden adelantar, cada uno en su sesión, el paso 5 (CI en Hetzner), el paso 3 (inventario y migración a Orca) y el informe "antes" de BZZ-33.
 
 **Ajustes del 10 dic tras el post "Unhobbling agent harnesses" (Anthropic, 8 dic):**
