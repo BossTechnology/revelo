@@ -5,7 +5,7 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
-## Ordenar tarjetas hechas sin cerrar, con ideas de Linear (15 dic, grill cerrado, spec escrito, sin código)
+## Ordenar tarjetas hechas sin cerrar, con ideas de Linear (16 dic, tickets escritos, ticket 01 en PR)
 
 - **Hecho:** validación y grill con Henry (P1 a P22) en la rama `hdgarzon/linear-ideas-stale-cards`. Spec en `docs/diseno/spec-ordenar-tarjetas.md`. Tres términos nuevos en `CONTEXT.md`: Palabra de cierre, Lo entrega y Por cerrar. No se movió ni se cerró ninguna tarjeta.
 - **Verificado:**
@@ -14,9 +14,10 @@
   - Conteo por MCP: 356 abiertas. 41 tienen algún PR fusionado, todas en OPR salvo 5 (2 de BZZ, 3 de BOB), y solo 22 de OPR lo tienen en su propia rama. 67 llevan más de 14 días sin actividad humana (53 en JR, casi todas esperando a Pinch). JR, MIMM y MIBZ tienen 0 PR vinculados por diseño (`bzzz` es de BZZ, ADR 0005).
   - El resync de las 09:00 vuelve a escribir `git_vinculado` en el historial para vínculos que ya existían.
 - **Decidido (Henry):** nada se mueve solo. Solo `Cierra CLAVE` en el título o el cuerpo del PR muestra el aviso, que remite al «Hecho cuando». Se agrega el vínculo `task_links` «Lo entrega» entre proyectos, con ADR 0009 que enmienda la 0005. Habrá una vista «Por cerrar» con cierre en lote solo para Handoffs, y un filtro de quietas sin acciones. Quedan fuera el cierre por inactividad, triage, duplicadas y el estado «Descartada» (siguiente candidata).
-- **Pendiente:** `/to-tickets` con los 6 tickets del spec §6; ADR 0009; revisión manual de Henry de las 22 tarjetas OPR con PR de su propia rama (OPR-74, 69, 68, 67, 66, 64, 41, 38, 33, 24, 3, 2, 50, 49, 47, 46, 40, 37, 36, 21, 18, 17).
+- **Hecho (16 dic):** tickets en `docs/tickets/ordenar-tarjetas/` (00 de Henry y 01 a 06, uno por punto de §6), commit `da26633` en la rama `hdgarzon/linear-ideas-stale-cards`. Ticket 01 en la rama `hdgarzon/ordenar-tarjetas-01-historial-resync`: migración `20261216120000_historial_sin_ruido_resync.sql` que reemplaza `log_git_link`. El test del resync repetido se vio en rojo (2 filas, se esperaba 1) y luego en verde. Un segundo test encontró que, si varios vínculos entran en la misma sentencia, se comparaba contra eventos posteriores; ahora solo se compara contra eventos anteriores (`g.id < e.id`). Lint, typecheck, Vitest (66) y pgTAP (152) en verde. No toca el historial viejo.
+- **Pendiente:** fusionar el PR de los tickets y el del ticket 01; aplicar la migración del 01 en `relevo-staging` y después en producción (Henry, ticket 00 H3); tickets 02 a 06; ADR 0009 (va en el 03); revisión manual de Henry de las 22 tarjetas OPR con PR de su propia rama (OPR-74, 69, 68, 67, 66, 64, 41, 38, 33, 24, 3, 2, 50, 49, 47, 46, 40, 37, 36, 21, 18, 17), ticket 00 H1.
 - **Bloqueado:** nada.
-- **Siguiente paso:** sesión nueva con `/to-tickets` (Sonnet) desde el spec. Después, `/implement` empezando por el ticket 1 (historial sin ruido del resync).
+- **Siguiente paso:** sesión nueva (Sonnet) con el ticket 02 (palabra de cierre y aviso nuevo). El 03 se puede hacer en paralelo, cuidando el candado de migraciones.
 
 ## Firmas más rápidas: pedir firma, enlace directo y bandeja (13 dic, grill cerrado, sin código)
 
