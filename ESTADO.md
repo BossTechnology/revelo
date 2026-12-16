@@ -5,6 +5,41 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
+## Auditoría de Relevo: qué puede cerrar Henry (16 dic, a medias)
+
+**Hecho**
+- Revisados los 10 tableros visibles: 375 tarjetas abiertas y 161 terminadas. Las abiertas las leyeron cuatro subagentes; unas 20 se releyeron en la sesión. Nada se cerró ni se escribió en Relevo.
+- Henry aprobó (16 dic, ~17:00) publicar las tres anotaciones de abajo, cerrar las 58 y después seguir con las firmas. Cerrar y firmar lo hace Henry en la web: las IAs no cierran ni firman.
+- Cruce de claves con PRs: `~/Documents/Relevo-respaldos/auditoria-2026-12-16-mapa-prs.txt` (M fusionado, O abierto, C cerrado sin fusionar, d borrador).
+
+**Las 58 que Henry puede cerrar**
+- MIMM (28): 2, 60 a 68, 70, 72 a 75, 79, 81, 82, 83, 85, 87, 88, 92, 93, 97, 98, 100, 102. MIMM-2 está en turno de Federico: avisarle antes.
+- BOB (18): 7, 21, 30 a 36, 38, 39, 42, 43, 45 a 49.
+- BZZ (10): 29, 36, 60, 77, 78, 79, 81; y 38, 39, 40, que pasaron a MIBZ-1, MIBZ-2 y MIMM-1.
+- OPR (2): 74, 75.
+
+**Anotaciones publicadas (16 dic):** en OPR-64, BOB-24 y MIMM-8 quedaron los pendientes que perdían tarjeta al cerrar OPR-75, BOB-45 y MIMM-83. Ya se pueden cerrar las tres.
+
+**Pendiente 2: firmas de Henry en la web, después de las 58**
+- OPR-3 (Federico confirmó los límites el 16 dic), OPR-44, OPR-62, MIMM-103, MIMM-104 y BZZ-25. Releídas en la sesión: OPR-3, OPR-44 y OPR-62. Las otras tres, comprobarlas antes de que firme.
+
+**Pendiente 3: les falta un paso corto** (según los subagentes; comprobar cada una)
+- Confirmar o decidir: JR-10, 11, 17, 87; BZZ-71, 73, 74; BOB-27, 37, 40, 41, 44; MIMM-3, 86, 95.
+- Aceptar en pantalla: OPR-50, OPR-73.
+- Hacer algo puntual: BZZ-80 (recargar la alerta 25 en SigNoz), BZZ-59, JR-9, JR-29, OPR-2, OPR-67, OPR-68, MIMM-76, 84, 96, ZBX-5.
+- Depende de otra persona: BOB-6 (Federico), MIMM-91 (Diana), ZES-10 (Amadeus), JR-14 (Pinch).
+
+**No cerrar**
+- ZBX-3 y ZBX-22: bzzz#606 está fusionado, pero el recorrido de Restaurant.pe sigue pendiente.
+- MIMM-71 y MIMM-80: Federico decidió el 16 dic (MIMM-77) que la salida del 22 exige las 20 fuentes en PASA. Henry reporta el estado de cada una el vie 18 en MIMM-77.
+- OPR-15, 23, 52 y 53 están en Terminado, pero OPR-64 anota que las dos primeras no cumplen su «Hecho cuando» y que las otras dos no tienen código. Henry decide si las reabre.
+
+**Hecho (16 dic, noche):** Henry corrió en producción el cierre en bloque (`~/Documents/Relevo-respaldos/cerrar-58-2026-12-16.sql`) a su nombre: 58 cerradas, comprobado con `cerradas_por_el_bloque = 58`. Por MCP, su turno bajó de 291 a 234 (MIMM-2 era de Federico) y BZZ-81 sale Terminado. Falta avisar a Federico de MIMM-2.
+
+**Bloqueado:** nada.
+
+**Siguiente paso:** las seis firmas del Pendiente 2, una a una.
+
 ## Cliente Zerrano: Producto e Implementación (11 dic, decidido)
 
 - **Hecho:** grill con Henry y ADR 0006. eyeSITE es Producto de Boss (`EYE`). ZBX pasa a "Bzzz Zerrano" y ZES a "eyeSITE Zerrano"; los prefijos se quedan como excepción. Las tarjetas de código de ZBX/ZES abren su gemela en BZZ/EYE cuando se empiezan, y la de Zerrano la cita. El repo de eyeSITE es `eyesite` (del Producto), no `eyesite-zerrano`.
