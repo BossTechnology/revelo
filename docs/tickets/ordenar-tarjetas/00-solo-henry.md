@@ -16,8 +16,8 @@ Ninguna sesión de construcción hace esto (CLAUDE.md: producción, migraciones 
 
 ## H3: Aplicar las migraciones en producción
 
-Una por ticket, después de fusionar y de probarla en `relevo-staging`:
-- **01** (historial sin ruido del resync): reemplaza la función `log_git_link`. Sin datos que migrar.
+Una por ticket, después de fusionar. Ojo: hoy `relevo-staging` (`gtyjlrdqafpbvnjnzjqp`) **es** producción (RUNBOOK.md, PLAN.md §6); no hay un staging aparte, así que "probar en staging" es aplicar en producción. Antes, backup con `backup.yml`.
+- **01** (historial sin ruido del resync): reemplaza la función `log_git_link`. Sin datos que migrar. **Hecho el 16 dic** (con OK de Henry): backup run 49725424240, `db push` desde `a1fd561`, función nueva verificada.
 - **02** (`cierra` en `task_git_links`): agrega la columna y la calcula para el pasado. Desplegar el código de 02 solo después de aplicarla (el board lee la columna).
 - **03** (`task_links`): tabla, RLS y funciones del MCP. Igual: migración antes que el código.
 - **06**, si llega a tener migración (índice para días sin actividad).
