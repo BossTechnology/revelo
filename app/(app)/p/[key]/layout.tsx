@@ -67,6 +67,7 @@ export default async function BoardLayout({
       mine: turn.kind === "persona" && turn.userId === me,
       due: t.dueDate && t.status !== "terminado" ? dueLabel(t.dueDate) : null,
       git: t.git,
+      closing: t.closing,
       replies: t.replies,
       attachments: t.attachments,
       age: relativeAge(t.createdAt),

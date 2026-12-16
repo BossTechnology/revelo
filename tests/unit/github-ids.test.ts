@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { extractIds, linksFor } from "@/lib/github/ids";
+import {
+  closingIds,
+  CLOSING_WORDS,
+  extractIds,
+  linksFor,
+} from "@/lib/github/ids";
 
 describe("parser de IDs (PLAN.md §10.3)", () => {
   it("encuentra BOB-14 en la rama, el commit y el título", () => {
@@ -48,5 +53,54 @@ describe("parser de IDs (PLAN.md §10.3)", () => {
       ["BOB-16", "pr_title"],
       ["BOB-17", "pr_body"],
     ]);
+  });
+});
+
+/** spec-ordenar-tarjetas §4.1: la lista sale de la spec, no del código. */
+const SPEC_WORDS = [
+  "cierra",
+  "cerrar",
+  "closes",
+  "close",
+  "fixes",
+  "fix",
+  "resolves",
+  "resolve",
+];
+
+describe("palabra de cierre", () => {
+  const closes = (text: string, source: "pr_title" | "pr_body" = "pr_body") => [
+    ...closingIds("BOB", [{ source, text }]),
+  ];
+
+  it("cada palabra de la spec cierra, sin distinguir mayúsculas y con o sin dos puntos", () => {
+    for (const word of SPEC_WORDS) {
+      expect(closes(`${word} BOB-14`)).toEqual(["BOB-14"]);
+      expect(closes(`${word.toUpperCase()}: bob-014`)).toEqual(["BOB-14"]);
+    }
+    expect([...CLOSING_WORDS].sort()).toEqual([...SPEC_WORDS].sort());
+  });
+
+  it("una mención no cierra, ni un prefijo ajeno, ni una palabra pegada a otra", () => {
+    expect(closes("Ref BOB-14, ver BOB-15")).toEqual([]);
+    expect(closes("Cierra MOM-3")).toEqual([]);
+    expect(closes("hotfix BOB-14 y encierra BOB-15")).toEqual([]);
+    expect(closes("Cierra BOB-14x")).toEqual([]);
+  });
+
+  it("solo cuenta en el título y el cuerpo, no en la rama ni en los commits", () => {
+    expect([
+      ...closingIds("BOB", [
+        { source: "branch", text: "fix bob-14" },
+        { source: "commit", text: "Cierra BOB-15" },
+      ]),
+    ]).toEqual([]);
+    expect(closes("Cierra BOB-16", "pr_title")).toEqual(["BOB-16"]);
+  });
+
+  it("una clave en minúsculas tras la palabra de cierre también enlaza", () => {
+    expect([
+      ...linksFor("BOB", [{ source: "pr_body", text: "closes bob-9" }]),
+    ]).toEqual([["BOB-9", "pr_body"]]);
   });
 });

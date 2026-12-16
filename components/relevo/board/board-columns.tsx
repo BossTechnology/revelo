@@ -53,6 +53,8 @@ export type CardView = {
     merged: boolean;
     ci: { ok: boolean; text: string } | null;
   } | null;
+  /** PR fusionado con palabra de cierre, y el «Hecho cuando» de la tarjeta. */
+  closing: { pr: number; doneWhen: string | null } | null;
   replies: number;
   attachments: number;
   age: string;
@@ -374,8 +376,12 @@ function DraggableCard({
           )}
         </div>
       )}
-      {canEdit && card.git?.merged && card.status !== "terminado" && (
-        <MergedPrompt card={card} projectKey={projectKey} />
+      {canEdit && card.closing && card.status !== "terminado" && (
+        <ClosingPrompt
+          card={card}
+          closing={card.closing}
+          projectKey={projectKey}
+        />
       )}
 
       <div className="flex items-center gap-3 text-xs text-muted-foreground">
@@ -399,18 +405,34 @@ function DraggableCard({
   );
 }
 
-/** PR mergeado: no se mueve solo (PLAN.md §6); una persona confirma con un clic. */
-function MergedPrompt({
+/** Un PR la cierra: no se mueve sola (PLAN.md §6); una persona confirma con un clic. */
+function ClosingPrompt({
   card,
+  closing,
   projectKey,
 }: {
   card: CardView;
+  closing: NonNullable<CardView["closing"]>;
   projectKey: string;
 }) {
   const [pending, start] = useTransition();
   return (
-    <div className="relative z-10 flex items-center gap-2 rounded-md border border-dashed px-2 py-1.5 text-xs">
-      <span className="flex-1">PR mergeado: ¿mover a Terminado?</span>
+    <div className="relative z-10 flex flex-col items-start gap-1.5 rounded-md border border-dashed px-2 py-1.5 text-xs">
+      {closing.doneWhen ? (
+        <>
+          <span>
+            PR #{closing.pr} cierra esta tarjeta. Revisa el «Hecho cuando»
+          </span>
+          <span className="line-clamp-4 whitespace-pre-line text-muted-foreground">
+            {closing.doneWhen}
+          </span>
+        </>
+      ) : (
+        <span>
+          PR #{closing.pr} cierra esta tarjeta. Esta tarjeta no tiene «Hecho
+          cuando»: ábrela antes de cerrar
+        </span>
+      )}
       <button
         type="button"
         aria-label={`Mover ${card.key} a Terminado`}
