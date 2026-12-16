@@ -17,6 +17,9 @@ Términos del proyecto y su significado exacto. Úsalos en código, commits, doc
 | Acceso | Lo que un miembro puede hacer en un proyecto: editor o lector. Es por proyecto, no por persona. | `project_members.acceso` |
 | Editor | Miembro que lee y escribe en el proyecto, gestiona miembros y puede tener el turno. | `acceso = 'editor'`, `puede_editar()` |
 | Lector | Miembro que solo ve el proyecto (tablero, hilos, historial, adjuntos); no escribe nada ni puede tener el turno. Acceso por defecto al sumar a alguien. | `acceso = 'lector'`, etiqueta "Solo lectura" |
+| Palabra de cierre | `Cierra CLAVE` (o `Closes`, `Fixes`, `Resolves`) en el título o el cuerpo de un PR. Al fusionarse, la tarjeta muestra el aviso de cierre; una mención sin palabra de cierre solo enlaza. Nada se mueve solo (spec-ordenar-tarjetas). | `task_git_links.cierra` |
+| Lo entrega | Vínculo de una tarjeta de Implementación con la tarjeta del Producto que hace su código (JR-31 → BZZ-50). Cuando terminan todas, la de origen avisa; no se cierra sola. | `task_links`, kind `entrega` |
+| Por cerrar | Vista de tarjetas abiertas con evidencia de que se hicieron (PR con palabra de cierre o todas las que la entregan terminadas). Una persona las cierra, de a varias si son Handoffs con «Hecho cuando». | vista del proyecto |
 
 ## Metodología de trabajo con agentes
 
