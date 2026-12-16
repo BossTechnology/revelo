@@ -5,6 +5,319 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
+## Auditoría de Relevo: qué puede cerrar Henry (16 dic, a medias)
+
+**Hecho**
+- Revisados los 10 tableros visibles: 375 tarjetas abiertas y 161 terminadas. Las abiertas las leyeron cuatro subagentes; unas 20 se releyeron en la sesión. Nada se cerró ni se escribió en Relevo.
+- Henry aprobó (16 dic, ~17:00) publicar las tres anotaciones de abajo, cerrar las 58 y después seguir con las firmas. Cerrar y firmar lo hace Henry en la web: las IAs no cierran ni firman.
+- Cruce de claves con PRs: `~/Documents/Relevo-respaldos/auditoria-2026-12-16-mapa-prs.txt` (M fusionado, O abierto, C cerrado sin fusionar, d borrador).
+
+**Las 58 que Henry puede cerrar**
+- MIMM (28): 2, 60 a 68, 70, 72 a 75, 79, 81, 82, 83, 85, 87, 88, 92, 93, 97, 98, 100, 102. MIMM-2 está en turno de Federico: avisarle antes.
+- BOB (18): 7, 21, 30 a 36, 38, 39, 42, 43, 45 a 49.
+- BZZ (10): 29, 36, 60, 77, 78, 79, 81; y 38, 39, 40, que pasaron a MIBZ-1, MIBZ-2 y MIMM-1.
+- OPR (2): 74, 75.
+
+**Anotaciones publicadas (16 dic):** en OPR-64, BOB-24 y MIMM-8 quedaron los pendientes que perdían tarjeta al cerrar OPR-75, BOB-45 y MIMM-83. Ya se pueden cerrar las tres.
+
+**Pendiente 2: firmas de Henry en la web, después de las 58**
+- OPR-3 (Federico confirmó los límites el 16 dic), OPR-44, OPR-62, MIMM-103, MIMM-104 y BZZ-25. Releídas en la sesión: OPR-3, OPR-44 y OPR-62. Las otras tres, comprobarlas antes de que firme.
+
+**Pendiente 3: les falta un paso corto** (según los subagentes; comprobar cada una)
+- Confirmar o decidir: JR-10, 11, 17, 87; BZZ-71, 73, 74; BOB-27, 37, 40, 41, 44; MIMM-3, 86, 95.
+- Aceptar en pantalla: OPR-50, OPR-73.
+- Hacer algo puntual: BZZ-80 (recargar la alerta 25 en SigNoz), BZZ-59, JR-9, JR-29, OPR-2, OPR-67, OPR-68, MIMM-76, 84, 96, ZBX-5.
+- Depende de otra persona: BOB-6 (Federico), MIMM-91 (Diana), ZES-10 (Amadeus), JR-14 (Pinch).
+
+**No cerrar**
+- ZBX-3 y ZBX-22: bzzz#606 está fusionado, pero el recorrido de Restaurant.pe sigue pendiente.
+- MIMM-71 y MIMM-80: Federico decidió el 16 dic (MIMM-77) que la salida del 22 exige las 20 fuentes en PASA. Henry reporta el estado de cada una el vie 18 en MIMM-77.
+- OPR-15, 23, 52 y 53 están en Terminado, pero OPR-64 anota que las dos primeras no cumplen su «Hecho cuando» y que las otras dos no tienen código. Henry decide si las reabre.
+
+**Hecho (16 dic, noche):** Henry corrió en producción el cierre en bloque (`~/Documents/Relevo-respaldos/cerrar-58-2026-12-16.sql`) a su nombre: 58 cerradas, comprobado con `cerradas_por_el_bloque = 58`. Por MCP, su turno bajó de 291 a 234 (MIMM-2 era de Federico) y BZZ-81 sale Terminado. Falta avisar a Federico de MIMM-2.
+
+**Bloqueado:** nada.
+
+**Siguiente paso:** las seis firmas del Pendiente 2, una a una.
+
+## Ordenar tarjetas hechas sin cerrar, con ideas de Linear (16 dic, tickets 01 a 06 en producción; falta lo manual)
+
+- **Hecho:** validación y grill con Henry (P1 a P22) en la rama `hdgarzon/linear-ideas-stale-cards`. Spec en `docs/diseno/spec-ordenar-tarjetas.md`. Tres términos nuevos en `CONTEXT.md`: Palabra de cierre, Lo entrega y Por cerrar. No se movió ni se cerró ninguna tarjeta.
+- **Verificado:**
+  - Linear (docs oficiales, 15 dic). Existen las palabras de cierre, el cierre por inactividad (con exclusiones; la documentación no da los plazos), las acciones en lote, padre e hijas con cierre automático opcional del padre, duplicada (pasa a *Canceled*) y triage. "Bloquea" y "relacionada" no aparecen en la documentación (404).
+  - Código: el aviso «PR mergeado» sale de cualquier mención (`lib/github/ids.ts`, `lib/relevo/queries.ts:282-286`, `board-columns.tsx:377`). Así OPR-36 hereda los PR #14, #19, #27, #28 y #29 de otras tarjetas.
+  - Conteo por MCP: 356 abiertas. 41 tienen algún PR fusionado, todas en OPR salvo 5 (2 de BZZ, 3 de BOB), y solo 22 de OPR lo tienen en su propia rama. 67 llevan más de 14 días sin actividad humana (53 en JR, casi todas esperando a Pinch). JR, MIMM y MIBZ tienen 0 PR vinculados por diseño (`bzzz` es de BZZ, ADR 0005).
+  - El resync de las 09:00 vuelve a escribir `git_vinculado` en el historial para vínculos que ya existían.
+- **Decidido (Henry):** nada se mueve solo. Solo `Cierra CLAVE` en el título o el cuerpo del PR muestra el aviso, que remite al «Hecho cuando». Se agrega el vínculo `task_links` «Lo entrega» entre proyectos, con ADR 0009 que enmienda la 0005. Habrá una vista «Por cerrar» con cierre en lote solo para Handoffs, y un filtro de quietas sin acciones. Quedan fuera el cierre por inactividad, triage, duplicadas y el estado «Descartada» (siguiente candidata).
+- **Hecho (16 dic):** tickets en `docs/tickets/ordenar-tarjetas/` (00 de Henry y 01 a 06, uno por punto de §6), commit `da26633` en la rama `hdgarzon/linear-ideas-stale-cards`. Ticket 01 en la rama `hdgarzon/ordenar-tarjetas-01-historial-resync`: migración `20261216120000_historial_sin_ruido_resync.sql` que reemplaza `log_git_link`. El test del resync repetido se vio en rojo (2 filas, se esperaba 1) y luego en verde. Un segundo test encontró que, si varios vínculos entran en la misma sentencia, se comparaba contra eventos posteriores; ahora solo se compara contra eventos anteriores (`g.id < e.id`). Lint, typecheck, Vitest (66) y pgTAP (152) en verde. No toca el historial viejo.
+- **Hecho (16 dic, con OK de Henry):** PR #75 fusionado (`a1fd561`). Backup previo con `backup.yml` (run 49725424240, artifact `relevo-backup`, 17 MB, vence el 16 mar 2027). `supabase db push` en `relevo-staging` (que es producción) aplicó la migración del 01 y, de paso, `20261211120000_mover_mots_a_boss.sql` y `20261211130000_mover_mibz_a_mimp.sql`, que ya estaban aplicadas pero no figuraban en el historial de Supabase. Son idempotentes y no cambiaron nada. Verificado: `log_git_link` es la versión nueva, MOTS sigue en Boss, MIBZ en MIMP («Bzzz MIMP»), 0 empresas viejas, historial de migraciones local = remoto.
+- **Hecho (16 dic, segunda tanda):** tickets 02 a 06 en PR apilados, cada uno sobre el anterior: #76 (palabra de cierre y aviso), #77 (`task_links`, MCP y ADR 0009), #78 (`pnpm entregas`), #79 («Por cerrar») y #80 (quietas). En local: lint, typecheck, unit 86, pgTAP 172 y e2e 42 en verde sobre la punta. Nada de esto está fusionado ni aplicado en producción.
+- **Hecho (16 dic, pedido por Henry):** backup con `backup.yml` (run 49811563577, artifact `relevo-backup`, 17 MB, vence el 16 mar 2027) y `supabase db push` de `20261216130000` y `20261216140000` en producción. Verificado: historial local = remoto, 4590 vínculos de Git (4 marcados `cierra`), `task_links` vacía con RLS y 3 políticas, `anon` sin acceso. La RLS del #77 aún no tiene segunda revisión.
+- **Hecho (16 dic, pedido por Henry):** PR #76 a #80 fusionados en `main` (`a9abe9d`), CI de `main` en verde y despliegue de Vercel terminado. No se probó la app en producción. Relleno de `cierra` repetido tras el despliegue: 0 vínculos nuevos (siguen 4 de 4590).
+- **Pendiente (Henry):** (1) hecho, ver #82 abajo; (2) probar en producción el aviso de cierre, «Lo entrega», «Por cerrar» y el filtro de quietas; (3) correr `pnpm entregas`, firmar la lista y cargarla (ticket 00 H2); (4) revisar a mano las 22 tarjetas de OPR (H1); (5) tarjetas de la convención `Cierra CLAVE` en los repos de producto (spec §4.8).
+- **Hecho (16 dic, pedido por Henry):** RLS y ADR 0009 revisadas en Opus, sin fugas graves. PR #82 fusionado (`4cac785`): un editor de cualquiera de los dos lados puede quitar el vínculo, y la suite detecta una política de lectura abierta. Antes, backup con `backup.yml` (run 49877679181) y `20261216150000` aplicada en producción. CI de `main` en verde y despliegue de Vercel terminado. «Quitar» no se probó en producción.
+- **Por decidir (Henry):** el spec §7 dice «el MCP no puede cerrar nada», pero `cambiar_estado` cierra Preguntas, Decisiones y Pendientes externos (solo bloquea Handoffs). No se cambió. Además, por la regla del spec, un título `fix: OPR-36 …` o la frase `no cierra OPR-36` cuentan como cierre.
+- **Bloqueado:** nada.
+- **Siguiente paso:** probar en producción y cargar los vínculos con `pnpm entregas`.
+
+## Firmas más rápidas: pedir firma, enlace directo y bandeja (13 dic, grill cerrado, sin código)
+
+- **Hecho:** grill con Henry en la rama `hdgarzon/mejora-el-sistema-de-firmas`. Sin cambios en código ni en la base.
+- **Problema:** firmar exige abrir Relevo, el proyecto, la tarjeta, buscar la respuesta y cambiar un desplegable. Relevo no sabe qué está esperando firma: Henry se entera por el chat del orquestador. Con el arnés (ADR 0007) eso se repite en cada lote.
+- **Decidido (Henry):**
+  - Marca nueva `por_firmar` ("Pide firma") en `reply_mark`. La pone cualquier editor, por web o por MCP al crear la respuesta con `responder`. Sin destinatario.
+  - Botón "Firmar" en el hilo, en `/firmar/<respuesta>` y en la bandeja. Vale para cualquier respuesta donde la persona es editora. Toda firma pasa por una sola acción de servidor.
+  - El desplegable queda con Normal, Respuesta oficial y Pide firma; "Decisión firmada" sale de ahí. "No firmar" (devuelve a `normal`, sin motivo obligatorio) y "Quitar firma" son botones aparte.
+  - Bandeja `/por-firmar` con contador en la barra lateral: todo lo pendiente en los proyectos donde la persona es editora. Se firma de una en una, sin "firmar todas".
+  - Firmar o no firmar no mueve el turno ni el estado.
+  - MCP: `responder` con `por_firmar` devuelve el enlace `/firmar/<respuesta>`; `resumen_proyecto` y `mi_turno` muestran "Pendientes de firma". No hay herramienta para cambiar marcas después.
+  - Trigger `stamp_reply`: sigue rechazando `firmada` por MCP y además rechaza quitar una firma por MCP (hoy no lo rechaza). Se prueba viéndolo fallar una vez.
+  - Migración y PR propios, independientes del ticket 01 del arnés (`reply_id`).
+  - ADR 0008 corta y tres términos en `CONTEXT.md`: "Pide firma", "Por firmar" y "Firma".
+- **Fuera de alcance:** avisos por correo o push. Touch ID (passkey) al firmar va en una segunda tanda con su propia ADR.
+- **Hueco anotado, sin cerrar:** el guard distingue web de MCP, no persona de IA. Una IA que maneje el navegador con la sesión de Henry pasa como web. No se probó; el 11 dic se subieron adjuntos así. Lo cierra Touch ID.
+- **Pendiente:** spec, ADR 0008, glosario, migración, pantallas y tests.
+- **Bloqueado:** nada.
+- **Siguiente paso:** sesión nueva con `/to-spec` (Opus) a partir de esta sección; después `/to-tickets` si no cabe en una sesión.
+
+## Cliente Zerrano: Producto e Implementación (11 dic, decidido)
+
+- **Hecho:** grill con Henry y ADR 0006. eyeSITE es Producto de Boss (`EYE`). ZBX pasa a "Bzzz Zerrano" y ZES a "eyeSITE Zerrano"; los prefijos se quedan como excepción. Las tarjetas de código de ZBX/ZES abren su gemela en BZZ/EYE cuando se empiezan, y la de Zerrano la cita. El repo de eyeSITE es `eyesite` (del Producto), no `eyesite-zerrano`.
+- **Pendiente (Henry, web):** crear el proyecto "eyeSITE" (`EYE`) en Boss; renombrar ZBX y ZES; sumar como lectores en BZZ y EYE a quien trabaje en Zerrano; cuando exista, crear el repo `eyesite` y conectarlo a EYE.
+- **Pendiente (Relevo):** nota en ZES-2 que diga que la ADR 0006 cambia el repo a `eyesite`.
+
+## MIMP: documentos del build MetaMAP Beta 1.1 adjuntos en Relevo (11 dic, hecho)
+
+- **Hecho:** se revisó el zip de documentos de MIMP (37 archivos) y se subieron 27 adjuntos a 12 tarjetas desde la web (sesión de Henry en el navegador de Orca), verificados por el contador de la página y por MCP. MIBZ-1: Matriz OSDN, Pedido de información, Calendario (versión de `MIMP-ProductionPlan`) y 5 informes por rol. MIBZ-2: especificación del entorno BzzzBX. MIBZ-6: fuentes VF y priorizadas. MIBZ-10/21/33/46: Entorno, Captura, Comprensión y Comando. MIMM-1: guía v1.0 del 11 dic, HTML v1 e Intro Guide. MIMM-2: build document, runbook, summary, plan de tarjetas y contrato. MIMM-3: MIMP Data Systems and Sources. MIMM-9: contrato. MIMM-14: guía Beta 1.1 y su HTML.
+- **Decidido (Henry):** no se suben las propuestas comerciales, la carta compromiso ni el Informe para la Dirección (confidencial); quedan en el Drive de origen. Tampoco las versiones viejas ni la carpeta `archives`.
+- **Aprendido:** `adjuntar` del MCP no sirve para archivos de cientos de KB (base64 dentro de la llamada); la vía es la web con `orca upload`. `orca upload --files` parte el nombre por comas: el contrato se subió como `… (Beta 1.1) draft.docx`, sin coma.
+- **Pendiente (Henry):** avisar a quien armó el zip que `Data Systems and Sources .xlsx` es de otro cliente (ClientTether, GoHighLevel, Zendesk), no de MIMP.
+- **Siguiente (otra sesión, repo `BossTechnology/MetaMAP`, Opus):** orquestador de producto (MIMM-8): MIMM-4 (3 commits sin push y dónde vive el fuente del engine), MIMM-9 (contrato v1.0) y MIMM-11 (supabase-js con RLS o API delgada). Ningún agente antes de cerrar MIMM-4 y MIMM-5.
+
+## Cliente MIMP: Producto e Implementación (11 dic, en producción)
+
+- **Hecho:** grill con Henry y ADR 0005 (PR #56). Un cliente que usa productos de Boss tiene un proyecto de **Implementación** por producto en su empresa; el **Producto** (BZZ, MMAP) sigue en Boss, dueño de su repo. El código que pide el cliente va en una tarjeta del Producto y la Implementación la cita por su clave. Prefijo cliente+producto. Términos nuevos en `CONTEXT.md`.
+- **Hecho (Henry, 11 dic):** empresa MIMP con "Bzzz MIMP" (`MIBZ`) y "MetaMAP MIMP" (`MIMM`), creadas desde la web. `MIBZ` nació con los campos cruzados (nombre "MIMP" en una empresa "Bzzz MIMP"); lo arregló la migración `20261211130000_mover_mibz_a_mimp.sql` (PR #57), aplicada por Henry. Verificado: MCP muestra `MIBZ` como "Bzzz MIMP" en MIMP y la empresa "Bzzz MIMP" ya no existe (0 filas).
+- **Pendiente (Henry, web):** sumar a Henry, Federico, Diana y Amadeus como editores en MIBZ y MIMM; Diana y Amadeus como lectores en BZZ y MMAP si no están.
+- **Siguiente (otra sesión):** (1) ~~Zerrano~~ decidido en la ADR 0006; (2) CI de Relevo: `db` y `e2e` chocan en el puerto 55322 si corren a la vez en el mismo runner (pasó en PR #56; se resolvió volviendo a correr `e2e`).
+
+## MOTS pasa a Boss (11 dic, en producción)
+
+- **Hecho:** migración `20261211120000_mover_mots_a_boss.sql`: pasa MOTS de Boss.Technology a Boss y borra Boss.Technology si queda vacía. Probada en local en 4 casos (caso real, sin MOTS, otra empresa, Boss.Technology con otro proyecto); `supabase test db` en verde.
+- **Hecho (Henry, 11 dic):** PR #54 fusionado y migración aplicada en producción con `db push`. Verificado: el MCP muestra MOTS bajo Boss con sus 16 tareas, y la empresa Boss.Technology ya no existe (0 filas).
+
+## Fuerza de Fuerza salió de Relevo (10 dic, en producción)
+
+- **Hecho:** Henry aplicó en producción (`relevo-staging`, `gtyjlrdqafpbvnjnzjqp`) la migración `20261210120000_borrar_tbt_fuerza_de_fuerza.sql` (PR #46, `dda4f96`).
+  - Antes se corrió el backup (run 48707185580).
+  - Verificado: 0 proyectos TBT, 0 empresas Fuerza de Fuerza y 0 tareas `TBT-%`. El MCP ya no encuentra TBT.
+  - La carpeta `attachments/080e5198-5517-406c-8b72-ccc25c41112f/` de Storage ya se borró.
+- **Respaldo** fuera del repo:
+  - `~/Documents/Relevo-respaldos/TBT-Fuerza-de-Fuerza-punto-de-partida-2026-12-10.md`
+  - `~/Documents/Relevo-respaldos/TBT-adjuntos/`: 37 archivos verificados por md5, con su manifiesto.
+- **Hecho (Henry, 10 dic):** `tbt.cafe` quitado de la GitHub App de Relevo. Ya no llegan eventos de Git de ese repo.
+
+## Metodología de trabajo con orquestadores y ahorro de tokens (11 dic, pasos 1, 2a y 4 cerrados; paso 6 en curso en bzzz)
+
+**Hecho (solo análisis, sin cambios en código ni en Relevo):**
+- Mapa de Boss Technology. Producto base: BzzzBX (repo `bzzz`), una caja por cliente. Engines encima: BOB, Momentum, EyeSite activos; Metamap y Chass1s quietos; Flashboards, Sentient y Machina solo en la web. A medida: opsRUN y jobRUN (Pinch), Relevo (interno).
+- Clientes: Pinch (OPR, JR), Zerrano (ZBX, ZES) y Febor (sin empresa en Relevo; su trabajo va dentro de BZZ y BOB). Fuerza de Fuerza (TBT) salió de Relevo el 10 dic (ADR 0004). ZBX se trabaja en el repo `bzzz`.
+- Propuesta de metodología, sin firmar: orquestador de producto (único que manda agentes a su repo) y orquestador de cliente (cuida la entrega y pide por tarjeta de Relevo); arnés como reglas automáticas y no como otro agente (un worktree por tarea, carriles por carpeta con guard de CI, zonas compartidas con candado, cola de fusión, números reservados); agentes con una tarjeta, una rama y un PR.
+- Piezas de Orca que encajan: workers de orquestación, mensajes entre agentes, automatizaciones (hoy ninguna creada) y bots (Pull request review, Unreviewed agent work, CI failures, Workspace cleanup). GitHub aparece sin conectar en los bots de Orca.
+- Fugas de tokens vistas: plugins que no se usan cargados en cada sesión (ventas, legal, finanzas, marketing, Qt, Wix, SEO, Figma, Twilio con 188 herramientas), aviso largo del plugin de Vercel al iniciar, sesiones observadoras de claude-mem (sin medir), documentos enormes en Bzzz (`PROJECT_STATE.md` ~340 KB, `ESTADO.md` ~180 KB) y modelo caro en tareas de rutina.
+- Sesiones del app de Claude en esta Mac, última semana: ~67 de relevo, ~30 de Bzzz, 12 de turnOS, 11 de Utilia y varias de opsRUN en worktrees sueltos.
+
+**Plan de acción (un paso = una sesión nueva; no se empieza el siguiente sin cumplir el "Hecho cuando"):**
+
+| Paso | Qué se hace | Dónde | Modelo | Hecho cuando |
+|---|---|---|---|---|
+| 1 | Reglas contra las fugas de tokens: plugins por proyecto, avisos de inicio solo donde aplican, tabla de modelo según la tarea, medir las sesiones observadoras de claude-mem | Configuración de Claude Code (global y por repo) | Sonnet | Una sesión nueva en `relevo` arranca sin plugins ajenos y Henry ve el antes y el después en tokens de arranque |
+| 2a | Rescate: en los worktrees del app de Claude, solo cambios sin commit, ramas sin push y PRs abiertos. Cada cosa queda en commit o PR, o se descarta si Henry lo dice. Sin clasificar todas las sesiones | Mac, worktrees del app | Sonnet | No queda trabajo sin commit ni sin push en los worktrees del app y Henry decidió cada caso |
+| 4 | `/grill-me` de la metodología (orquestador de producto y de cliente, arnés, carriles, zonas con candado, tope de frentes, qué fusiona el orquestador sin OK) y después `/to-spec`. Usa como ejemplos reales lo que salió del rescate 2a | Repo `relevo`, `docs/` | Opus | Hay una spec única firmada por Henry |
+| 5 | CI en Hetzner: dos niveles, filtros por ruta, cancelar corridas viejas, cachés en el runner, runners idénticos | El repo que más minutos gasta | Sonnet | El CI rápido baja de 3 minutos y el pesado solo corre en PR listo |
+| 3 | Inventario completo de las sesiones del app (últimas dos semanas) y migración: un workspace de Orca por tarea que sigue, con su rama, su tarjeta y una nota corta de relevo, ya con la estructura de la spec | Orca | Sonnet | Ninguna tarea viva depende de una sesión del app |
+| 6 | Piloto de la spec en `bzzz` con Zerrano: mapa de carriles, guard de CI, reglas en `CLAUDE.md`, bots Pull request review y Unreviewed agent work | Repo `bzzz` | Opus para el guard, Sonnet para el resto | El guard se vio fallar una vez y dos agentes trabajaron en paralelo sin pisarse |
+| 7 | Una semana de uso, ajustes a la spec y copia a opsRUN, BOb-engine, Bob-New, relevo y momentum (una sesión por repo) | Cada repo | Sonnet | Todos los repos activos tienen carriles, guard y reglas |
+
+Orden acordado con Henry (10 dic): 1 → 2a → 4 → 5 → 3 → 6 → 7. El rescate va primero porque protege el trabajo; el inventario completo y la migración (3) van después de la spec para ordenar una sola vez. El 5 no depende de nada y puede ir en paralelo. El 6 necesita el 4.
+
+**Lo que solo puede hacer Henry:** conectar GitHub en los bots de Orca; activar la cola de fusión y la protección de ramas en la organización; firmar la spec y los OK permanentes; contestar lo que está "sin confirmar"; decidir si BOb-engine sigue en GitHub CI.
+
+**Sin confirmar por Henry:** si JR va en el repo `jobRUN`; si `CHS` es Chass1s; qué es `CredSys`; si Sentient, Machina y Flashboards existen como producto; si TBT y Momentum tienen repo; si se crea Febor como empresa en Relevo; si se agregan Zerrano y la relación dueña/clientes al glosario de `CONTEXT.md`.
+
+**Bloqueado:** nada.
+
+**Paso 1 hecho (10 dic, configuración de la Mac, fuera del repo):**
+- Arranque de una sesión nueva en `relevo` (medido con `claude -p`, Sonnet): **77.567 → 44.839 tokens (−42 %)**.
+- Plugins apagados en global (`~/.claude/settings.json`): los dos de Vercel, Figma, superpowers, Supabase, frontend-design, context7 y los 19 sincronizados de la cuenta (`<nombre>@synced`). Quedan encendidos claude-mem, mattpocock-skills, powerline y warp. Utilia y turnOS pueden encender los sincronizados con `"<nombre>@synced": true` en su `.claude/settings.json`.
+- Conectores de claude.ai apagados en Claude Code (`disableClaudeAiConnectors: true`). Relevo quedó como MCP propio en global (`https://relevo-bosstechnology.vercel.app/api/mcp`). Proyectos personales: `"disableClaudeAiConnectors": false` en su `.claude/settings.local.json`.
+- Twilio salió de global y quedó solo en `~/Projects/opsRUN` (local, las llaves no van al repo).
+- Chrome ya no arranca por defecto (`claude --chrome` cuando haga falta).
+- claude-mem: contexto de inicio recortado a 20 observaciones y 5 sesiones. Sus sesiones observadoras (Haiku) gastaron ~4,3 M de entrada y ~2 M de salida en 7 días, menos del 0,1 % de lo normal: no son una fuga. La fuga real son las sesiones largas: 16.500 M tokens de caché leídos en la misma semana.
+- Tabla de modelo según la tarea y regla de "nada nuevo en global sin preguntar" en `~/.claude/CLAUDE.md`.
+- Respaldos: `~/.claude/settings.json.bak-20261210-paso1`, `~/.claude.json.bak-20261210-paso1` y `-paso1b`, `~/.claude-mem/settings.json.bak-20261210-paso1`.
+
+**Paso 1 cerrado:** Henry autorizó el MCP de Relevo (10 dic).
+
+**Paso 2a hecho (10 dic, rescate de los worktrees del app de Claude, últimas dos semanas):**
+- Alcance: 23 worktrees del registro del app (`~/Library/Application Support/Claude/git-worktrees.json`), los `agent-*` y otros que el registro no lista, y el checkout principal de Relevo. Los PRs se consultaron en vivo con `gh`.
+- **A commit y PR (Henry decidió):** Relevo, commit `1eae27f` en `docs-estado-limpieza-3-dic` (HANDOFF, guía y paquete de ejemplos para Carlos, ESTADO); bzzz#605 (acta de entrega Febor v1.0, BZZ-27), bzzz#606 (análisis ZBX-3 y ZBX-22), bzzz#607 (banco del alta de opsrun en el CI y guía de staging, OPR-6); opsRUN#132 (arreglo de L8 en `alertas.spec.ts`, sin verificar con el e2e) y opsRUN#133 (arnés del e2e del modal y `launch.json`).
+- **A rama de respaldo en bzzz:** `respaldo/pinch-b1-red-kafka-connect`, `respaldo/pinch-b2-lector-desplegable`, `respaldo/pinch-b3-llenador-mapeo-pinch`, `respaldo/pinch-b4-catalogo-nombres-intermedio` (trabajo único del 1 dic que main no tiene; la sesión de Pinch decide qué sirve) y `respaldo/estado-ycloud-pruebas-ciegas` (commit `3f1eefb`, ya superado por el ESTADO de main; la rama local se borró).
+- **Descartado, con copia en `~/respaldo-rescate-2a-10dic/`:** los cambios de `alta-gmail-pin47` (ya estaban en main), `q.json` y `tmp-base.mjs` / `tmp-q.mjs`.
+- **Quedó fuera a propósito:** bzzz#603 (Kardex `init: true`, con conflicto con main) lo lleva otra sesión; `gallant-shaw` (Bob-New) tiene una sesión viva con 1 archivo sin commit.
+- **Worktrees viejos de oct y nov (fuera del rango, rescatados también el 10 dic):** a rama de respaldo, `respaldo/e-irene-negocio-nice-gagarin` y `respaldo/e-irene-negocio-ecstatic-torvalds` (E-Irene), `respaldo/tbt-informes-admiring-tereshkova` (tbt.cafe), `respaldo/jr-6-borradores`, `respaldo/pin14-borrador`, `respaldo/pin49-paso-ci` (bzzz; el paso de CI de PIN-49 no está en main y queda para decidir si va en PR) y `respaldo/febor-main-tmp-ycloud` (merge `88d79a7` del 9 oct; rama local borrada). A copia local en `~/respaldo-rescate-2a-10dic/viejos/` y descartados: el borrador de tarjetas BOB-13 y BOB-6, `launch.json` de turnOS, la nota de T-183 (ya en main), los dos `config.toml` de BOb-engine y el `AGENTS.md` de bob-web.
+- **PRs abiertos que siguen sin worktree en el app:** bzzz#602 (limpio, espera el OK de Henry) y #566 (viejo, ver si sigue vigente), opsRUN#130 (SMS, CI no verde), relevo#39, y los de E-Irene, utilia y dependabot.
+- Fallo propio, sin daño: un archivo temporal quedó un momento en el worktree de esta sesión y se movió antes de cualquier cambio.
+
+**Paso 2a cerrado:** en las dos últimas semanas no queda trabajo sin commit ni sin push en los worktrees del app, salvo bzzz#603 y `gallant-shaw`, que son de sesiones vivas.
+
+**Paso 4 hecho (10 dic): spec escrita, falta firmarla.**
+- Archivo: `docs/diseno/spec-metodologia-orquestadores.md` (commits `d0d5da2` y `8b2bfa9`). Salió de un `/grill-me` de 4 rondas y una revisión externa.
+- Lo acordado:
+  - Orquestador de producto y orquestador de cliente.
+  - Una tarjeta, una rama y un PR por agente.
+  - Tope de 3 agentes por repo y 2 frentes por cliente.
+  - Fusión sin OK con la receta del `ok_permanente_bob`.
+  - Exclusiones de fusión: producción, cajas, firmas, `release/*`, migraciones, auth, RLS, permisos, secretos, el guard y las listas de exclusión.
+  - Fragmentos de changelog `changelog.d/<tarjeta>.md`, con `ESTADO.md` escrito solo por el orquestador; esto solo en `bzzz` hasta que pase el piloto.
+  - Modo urgente que activa solo Henry y caduca solo.
+  - Tabla de reglas automáticas y de convención, con quién revisa cada una.
+- Piloto en `bzzz`, que pasa si cumple estos cinco criterios contra la línea base de noviembre:
+  - menos choques con main;
+  - el guard visto fallar una vez;
+  - dos agentes en paralelo sin pisarse;
+  - como mucho un falso positivo por semana;
+  - menos tokens por semana.
+- Datos de `bzzz` (main, nov, 328 commits): 84 % tocó `ESTADO.md` o `CHANGELOG.md`. Sin esos dos archivos y dejando pasar `docs/`, `evidence/` y `pruebas/`, el 27 % cruza dos o más carpetas, sobre todo de infraestructura (`.github`, `scripts`, `config`, `compose`).
+- Anexo: JR va en el repo de opsRUN. CHS es Chass1s (`BossTechnology/CHS`). CredSys es StartupBoss. TBT tiene `hdgarzon/tbt` y `hdgarzon/tbt.cafe`. Momentum tiene `BossTechnology/momentum`. Siguen abiertos: Sentient, Machina, Flashboards, Febor como empresa, y Zerrano en el glosario.
+
+**Paso 4 cerrado (10 dic):**
+- Henry firmó la spec. La firma de Federico está pendiente y, por decisión de Henry, no bloquea.
+- Se escribió la ADR 0003 (roles y fusión sin OK) y se agregaron los términos a `CONTEXT.md`. Todo va en relevo#40.
+- Forma del guard: carriles por carpeta, con un carril de infraestructura (`.github`, `scripts`, `config`, `compose`). Con ese carril, el cruce en noviembre baja a 18,6 % (61 de 328). No se creó tarjeta porque no hay proyecto de Relevo dentro de Relevo; las tarjetas de la metodología van al proyecto del repo afectado.
+
+**Paso 6, pieza 1 hecha (10 dic):** Henry aceptó las líneas base de noviembre en `bzzz` (BZZ-29), medidas como tasa: 7,2 % de choques por PR sin ESTADO.md ni CHANGELOG.md (23 de 318) y 19,6 M de tokens por PR fusionado. Con esos dos archivos, los choques suben a 153 de 318; 130 fueron solo en ellos. Henry cambió el orden: primero va sola la pieza de fragmentos y `ESTADO.md`, durante una semana. Al rebasar, cada agente anota en su tarjeta si hubo conflicto. Todo quedó en la spec.
+
+**Paso 6, tarjetas creadas (11 dic):** una por pieza en BZZ.
+- BZZ-30, pieza 2: fragmentos `changelog.d/<tarjeta>.md`, `ESTADO.md` escrito solo por el orquestador y nota de rebase en la tarjeta. Va sola, durante una semana. El método de medida está en la tarjeta.
+- BZZ-31, pieza 3: decisión de Henry sobre los carriles y el guard, con la medida de BZZ-30.
+- BZZ-32, pieza 4: exclusiones de fusión en el `CLAUDE.md` de `bzzz`. Necesitan el OK de Henry y no entran mientras corre la semana de BZZ-30.
+- BZZ-33, pieza 5: `harness-audit` / `prompt-audit`. La pasada "antes" es solo un informe y se puede hacer ya. Los cambios esperan a que termine la semana de BZZ-30.
+
+**Juntar por lotes (11 dic):** Henry aprobó que los fragmentos se junten por lotes y no en cada fusión. En `bzzz` lo hace `scripts/juntar-changelog.sh`. Quedó en la spec y en `CONTEXT.md` (relevo#43, fusionado en `0549561`).
+
+**Semana de medida en curso (11 al 18 dic):** bzzz#608 (pieza 2) se fusionó el 11 dic a las 01:12 UTC (merge `41617b5`, head `f0a36fe`, CI en verde, APTO independiente sobre ese commit). La fecha y el método de medida están en BZZ-30. Mientras corre no entran carriles, guard, exclusiones de fusión (BZZ-32) ni cambios de la auditoría (BZZ-33).
+
+**Corrección de la pieza 2 (11 dic):** la pasada "antes" de BZZ-33 encontró que el `~/.claude/CLAUDE.md` global y el hook `vigia-sesion.py` seguían mandando a los agentes a actualizar `ESTADO.md` al cerrar. Eso ensuciaba la semana de medida. Henry autorizó agregar una excepción en los dos: si el `CLAUDE.md` del repo dice que `ESTADO.md` lo escribe solo el orquestador, el agente no lo toca ni corre `/handoff`, y deja el relevo como respuesta en su tarjeta. Se probó con transcripts falsos en los dos umbrales del hook. Respaldos: `~/.claude/CLAUDE.md.bak-20261210-2139-bzz30` y `~/.claude/hooks/vigia-sesion.py.bak-20261210-2139-bzz30`. Falta, en un PR chico de la sesión de `bzzz`: `CLAUDE.md:148` y `ESTADO.md:3`, que dicen lo mismo. Es una corrección de la pieza 2, no un cambio de la auditoría.
+
+**Fallo intermitente en main (BZZ-34):** después de la fusión, el job `mongodb-copia` falló una vez porque perdió la primera escritura después del corte. Al volver a correrlo pasó sin cambios de código. No se toca hasta que cierre la semana, salvo que vuelva a fallar o bloquee trabajo. Si vuelve a fallar, se anotan la corrida y el commit en BZZ-34.
+
+**Bloqueado:** nada.
+
+**Arnés automático (11 dic, sesión de diseño): ADR 0007 propuesta, enmienda a la spec pendiente de firma.**
+- **Hecho:**
+  - Se comprobó en la CLI de Orca, solo con la ayuda y sin abrir agentes, que `orca orchestration worker-start --worktree new-child` abre y supervisa un agente con su prompt.
+  - Se revisaron los bots: Pull request review y Unreviewed agent work leen los repos. La automatización diaria de Unreviewed agent work sigue apagada.
+  - Henry acordó: un script sin IA en `relevo/scripts/arnes/`; lote firmado en Relevo, de un solo uso y que caduca a las 24 h; lectura por MCP con OAuth propio; tope de 3 por repo (2 en `bzzz`) aplicado por el script; asignación como respuesta en la tarjeta (el campo "asignado" no existe); cierre sin `--force`; bots como piezas del piloto después del 18 dic.
+  - Quedó escrito en la ADR 0007, la enmienda a la spec, `CONTEXT.md` (Arnés, Lote, Asignación) y `CHANGELOG.md`, en la rama `docs-adr-arnes-automatico`.
+- **Pendiente:**
+  - Firma de Henry de la enmienda.
+  - Confirmar en qué repos está instalada la app de GitHub de Orca, con `orca bot connectors` en el chat de un bot.
+  - Construcción, en otra sesión con `/to-spec` → `/to-tickets`: el script, el cliente OAuth, la herramienta MCP del lote estructurado y la migración que ata el evento `marca` a la respuesta.
+- **Siguiente paso:** firmar la enmienda y abrir la sesión de `/to-spec` del arnés. El arnés entra a `bzzz` después del 18 dic y de la decisión de BZZ-31.
+
+**Arnés automático (11 dic, sesión de spec): spec de construcción firmada.**
+- **Hecho:**
+  - PR #62 (ADR 0007) fusionado; la enmienda sigue sin firma.
+  - Spec en `docs/diseno/spec-arnes.md`, rama `docs-spec-arnes`: migración (`task_events.reply_id`), bloques `arnes-lote v1` / `arnes-urgente v1` en YAML, herramienta `ver_lote`, cliente OAuth con tokens en el llavero de macOS, comandos `entrar`, `salir`, `abrir [--en-seco]` y `cerrar`.
+  - Henry decidió: falla a mitad del lote deja los abiertos y anota «lote parcial»; el tope cuenta tarjetas con asignación viva del arnés (no todas las `en_proceso`); el agente enlaza su PR con `orca reference add`; herramienta nueva `ver_lote` (no JSON en `ver_tarea`); apertura en dos pasos (`worktree create --branch --parent-worktree` y luego `worker-start`), porque `worker-start` no fija la rama. Esto último precisa la ADR 0007.
+- **Hecho (Henry, 11 dic):** firmó la enmienda de la ADR 0007 y la spec del arnés (PR #63 fusionado; firma registrada en los documentos).
+- **Pendiente:** confirmar la app de GitHub de Orca (sigue de antes).
+- **Siguiente paso:** `/to-tickets` sobre `docs/diseno/spec-arnes.md`, en una sesión nueva con Sonnet. Orden: migración → bloques y `ver_lote` → cliente OAuth → script. La prueba manual (en seco y un lote real en `relevo`) la corre Henry.
+
+**Arnés automático (11 dic, sesión de tickets): spec partida en tickets.**
+- **Hecho:** seis tickets en `docs/tickets/arnes/` (rama `docs-tickets-arnes`), en el orden de la spec: 01 migración `reply_id` (pgTAP en rojo primero); 02 módulo de bloques `arnes-*` y `ver_lote` con e2e; 03 cliente OAuth (entrar/salir, llavero, refresco); 04 núcleo con puertos y dobles, `abrir [--en-seco]` y configuración por repo con `bzzz` deshabilitado; 05 `cerrar`; 06 adaptadores reales de Orca y Relevo y cableado de la CLI. Más `00-solo-henry.md`: H1 migración en producción, H2 prueba manual (en seco y un lote real en `relevo`), H3 PR que habilita `bzzz`.
+- **Decisión de la sesión:** el ticket 4 de la lista pedida se partió en 04, 05 y 06 para que cada uno quepa en una sesión de `/implement`. Si Henry prefiere uno solo, se fusionan sin cambiar el contenido. Dependencias: 01 → 02 → 04 → 05; 03 independiente; 06 espera 03, 04 y 05.
+- **Pendiente:**
+  - Henry revisa los tickets (granularidad y dependencias).
+  - 04 necesita el uuid de Henry en Relevo para la lista de firmantes; si no sale sin tocar datos reales, se lo pide a Henry.
+  - Fusionar 02 solo después de H1 (si no, `ver_lote` falla en producción al leer `reply_id`).
+  - Confirmar la app de GitHub de Orca (sigue de antes).
+- **Siguiente paso:** `/implement` del ticket 01 (`docs/tickets/arnes/01-migracion-reply-id.md`), en una sesión nueva con Sonnet.
+
+**Siguiente paso:** el 18 dic se miden las dos tasas de BZZ-30 contra la línea base y se abre la decisión de BZZ-31. Mientras tanto se pueden adelantar, cada uno en su sesión, el paso 5 (CI en Hetzner), el paso 3 (inventario y migración a Orca) y el informe "antes" de BZZ-33.
+
+**Ajustes del 10 dic tras el post "Unhobbling agent harnesses" (Anthropic, 8 dic):**
+- Delegar no es obligatorio.
+- El orquestador de cliente es opcional, y el piloto mide si hace falta.
+- Se hace una auditoría de `CLAUDE.md` antes y después del piloto.
+
+**Pasos 5 y 3 (11 dic):**
+- Paso 5, CI de opsRUN. Se eligió opsRUN porque gasta más por corrida (12,5 min de mediana en push a main) y no toca la medida de BZZ-30. El PR es opsRUN#134: CI en dos niveles, filtros por ruta, caché de Playwright y `scripts/runner/provisionar.sh`.
+  - La máquina nueva de Hetzner (`agentes-dev`, `5.222.105.2`) tiene 2 runners (antes había 4), y la cola subió la mediana a 34,7 min en PR. `provisionar.sh --aplicar` ya corrió: el timer semanal de limpieza de Docker está activo.
+  - Bloqueado: los runners `agentes-dev-2-3` y `-2-4` necesitan un token de registro de un administrador del repo; `hdgarzon` solo tiene push. Con el token: `ssh agentes-dev "sudo OPSRUN_RUNNERS=4 OPSRUN_RUNNER_PREFIJO=agentes-dev-2 OPSRUN_RUNNER_TOKEN=<token> /tmp/provisionar.sh --aplicar"`. Después se completa la tabla antes/después en #134.
+- Paso 3, rescate y migración a Orca: el trabajo está hecho; solo faltan decisiones de Henry. Se hizo con workers de Orca, uno por repo.
+  - Rescate. Copias locales en `~/respaldo-rescate-3-11dic/`. Lo comercial de bzzz y los briefs de Utilia (traen datos personales y cifras) se quedan solo ahí.
+    - turnOS#221: `docs/negocio/`.
+    - bzzz#610: las 2 inspecciones de seguridad, con BZZ-36. Ya existía y no se sabe qué sesión lo abrió.
+    - landing#2: `ESTADO.md`. Apunta a `claude/determined-pascal-x6yjw8` y el archivo mismo dice que no se suba; se recomienda cerrarlo.
+    - Utilia: rama lista en `~/orca/workspaces/Utilia/rescate-paso3-utilia`, sin commit porque Claude Code niega `git add`. El comando para Henry está en el reporte del worker; el cuerpo del PR, en `PR-BODY-rescate.md`.
+  - Migración. Cada tarea viva tiene su workspace de Orca y su tarjeta:
+    - bzzz #605 (BZZ-27, con un check en FAILURE), #606 (ZBX-3) y #603 (ZBX-25);
+    - Bob-New #90 (BOB-23);
+    - opsRUN OPR-21 (el commit `cc732b8`, solo ESTADO.md, está sin push: Henry decide si va a PR);
+    - la maqueta del modal, opsRUN#133 (OPR-63, workspace `arnes-e2e-modal-y-launch`).
+  - Los worktrees viejos del app (`lucid-boyd`, `maven-por-digest`, `unruffled-blackburn`, `gallant-shaw`, `upbeat-elbakyan` y `modal-requests-maqueta`) ya no sostienen trabajo. No se borró ninguno.
+  - Bloqueo de permisos: Claude Code niega `git add` en Utilia y opsRUN incluso dentro del workspace del worker; en turnOS, landing y relevo sí deja. No es por la carpeta. Hay que revisar la regla de permisos en otra sesión. Causa encontrada el 11 dic: ver «Permisos de `git add`».
+
+**Cierre del 11 dic (madrugada):**
+- Paso 5: los runners `agentes-dev-2-3` y `-2-4` quedaron registrados con el token de administrador; `provisionar.sh` verifica sin nada pendiente. Falta medir el antes y el después en opsRUN#134 con 4 runners y decidir si cumple el "Hecho cuando".
+- Paso 3: se fusionaron turnOS#221, bzzz#610 (BZZ-36) y utilia#90. La vista previa de Vercel de utilia#90 falló porque pedía una invitación al equipo; hay que revisar si el despliegue de main de Utilia también quedó bloqueado. landing#2 se cerró. El relevo de `cc732b8` (Assign trabado) se copió como respuesta en OPR-21 y el commit queda sin push. bzzz#605 se fusionó (`5340e49`).
+- BZZ-34: segundo fallo intermitente de `mongodb-copia` (en #605); pasó al volver a correrlo. Está anotado en la tarjeta.
+- ~~Pendiente: averiguar por qué Claude Code niega `git add` en los workspaces de Utilia y opsRUN, incluso con aprobación.~~ Resuelto abajo.
+
+**Permisos de `git add` (11 dic):**
+- Causa: la regla `deny` `Bash(git add .*)` no era del repo. Estaba en el global y en los `.claude/settings.json` de relevo, Utilia y turnOS. El `*` acepta texto pegado al punto, así que bloqueaba cualquier `git add` cuya primera ruta empezara con punto (`.claude/`, `.github/`, `.gitignore`). Como es `deny`, no pregunta, y ni la aprobación de Henry la destrababa. Si el `git commit` iba encadenado al `git add`, caía también. Utilia (`.claude/agents/contadora.md`) y opsRUN (`.github/workflows/ci.yml`) tocaban rutas con punto; turnOS y landing no. Las transcripciones de los workers lo confirman.
+- Arreglo: se cambió por `git add .`, `git add . *`, `git add ./`, `git add --all*` y `git add -u*` (`-A*` sigue igual).
+  - Global aplicado. Respaldo en el scratchpad de la sesión: `settings.global.bak.json`.
+  - PRs para que los fusione Henry (tocan permisos): relevo#52, utilia#91 y TurnOS#222. opsRUN y landing no tienen settings versionados: con el global les basta.
+  - Probado en relevo: `git add .claude/settings.json` pasa; `git add .` y `git add -A` siguen rechazados.
+- Siguiente: fusionar los tres PRs. Hasta entonces, en Utilia y turnOS la regla vieja sigue en main. Después se pueden reintentar los commits trabados (`.claude/launch.json` en relevo; `ci.yml` de opsRUN `paso-5-ci-dos-niveles` si sigue pendiente).
+- Aparte, sin tocar: el `autoMode` del global trae el entorno de tbt.cafe («el único repo de confianza es hdgarzon/tbt.cafe»). Conviene moverlo a ese repo en otra tarea.
+
+**Paso 5, cierre (11 dic):**
+- opsRUN#134 (CI en dos niveles) fusionado con squash en `main` (`362e818`, head `beb0c75`, con `--match-head-commit` y el OK de Henry).
+- Resultado contra el «Hecho cuando» («El CI rápido baja de 3 minutos y el pesado solo corre en PR listo»):
+  - Rápido: 87 s en 3 corridas limpias (antes, mediana 34,7 min en PR). Se cumple.
+  - Pesado solo en PR listo: en borrador sus jobs salen `skipped`. Se cumple.
+  - Pesado, con la cola vacía y sin otra sesión: 2 de 2 en verde (1541 s y 1372 s de pared; el grupo b es la ruta crítica, ~1260 s). Con carga encima, 3 de 3 en rojo (1451, 1296 y 1429 s).
+- Flakiness, sin defecto atribuible a #134 (detalle en el comentario del PR):
+  - `etapas.spec.ts` E1/E6 (línea 492) es una carrera de la prueba: el ciclo de fondo adelanta el cursor de `/api/tablero/cambios` entre dos lecturas.
+  - E2 (línea 170): en el reintento, la aserción de la línea 179 va antes del guard `limpiada()`, así que si un intento ya hizo Clear alert el reintento no puede pasar. No se vio el error del primer intento: Playwright solo guarda trace en reintentos.
+  - Sigue sin explicar el rojo de main en #135 (C1/C7 y F2/F3). Cada job parte de una base nueva, así que no es estado heredado de otra corrida.
+  - Corrida con `retries: 0` y `trace: 'retain-on-failure'` (opsRUN#136, con OK de Henry; cerrado sin fusionar y rama borrada, 11 dic). Corrida 48821813658:
+    - Intento 1, rojo: falló solo un test de Vitest, no de Playwright. Es `src/lib/sesion/limite.test.ts:72` (prueba B2 de seguridad). Superó los 5 s por omisión (6,2 s con 4 workers). En local el archivo entero corre en 1,7 s. Ese fallo cortó el grupo a antes de Playwright.
+    - Intento 2, verde, 9 de 9: los grupos a, b, c y d pasaron sin reintentos. E2 (línea 170) y E1/E6 (línea 492) no fallaron en ninguno de los dos intentos.
+    - Lo que queda sin saber: el rojo de main en #135 (C1/C7 y F2/F3) sigue sin explicación, y dos corridas limpias no descartan que E2 y E1/E6 sean intermitentes.
+  - opsRUN#137 (fusionado por Henry el 11 dic, `a2bbe97`): timeout propio de 20 s solo para la prueba B2, sin tocar la aserción ni el `testTimeout` global. Su CI no corrió Playwright (filtros por ruta); sí corrió Vitest completo, en verde. Habrá que mirar las próximas corridas de `main` para ver si el rojo por timeout desaparece.
+- Servidor: la actualización diaria (`unattended-upgrade` con `needrestart`) paró los runners 2-1, 2-2 y 2-4 a las 06:27Z. Con OK de Henry se agregó `/etc/needrestart/conf.d/50-opsrun-runners.conf` en `agentes-dev` (excluye runners, Docker y containerd; revertir = borrarlo). **Sigue sin probar.** Revisión del 11 dic a las 23:20Z (reloj del servidor): `apt-daily-upgrade.timer` todavía no ha corrido con el archivo puesto (LAST 11 dic 06:27:44Z, NEXT 12 dic 06:50:15Z). Que `journalctl` no muestre «Stopping actions.runner» desde las 06:45Z del 12 dic no es una prueba mientras el timer no haya corrido. Los 4 runners están `active (running)`. La búsqueda necesita `sudo journalctl`: sin sudo, `dev` no ve el journal del sistema y no sale nada, ni siquiera el paro de las 06:27Z. Con sudo, ese paro sí aparece, así que la búsqueda funciona. Pendiente: repetir la búsqueda después de las 06:50Z del 12 dic (`sudo journalctl --since "2026-12-12 06:45 UTC" | grep "Stopping actions.runner"`).
+- Propuesta sin aplicar: pasar el job final «Playwright y pool contra Postgres» a `ubuntu-latest`. Es una compuerta de ~15 s, sin Postgres; con la cola vacía no cambia nada, pero con los 4 runners ocupados evita una espera de 7 a 30 min. Cuesta ~15 s de minutos de GitHub por corrida pesada. Va en otro PR, con OK de Henry.
+- La primera corrida pesada de `main` con el CI nuevo es la 48807081570 (push de la fusión): salió en verde, 9 de 9 jobs.
+- relevo#60 (este cierre en ESTADO) se fusionó el 11 dic.
+- opsRUN#138 (fusionado por Henry el 11 dic, `be1c04f`, con su OK): la compuerta «Playwright y pool contra Postgres» (`e2e`) va en `ubuntu-latest` fijo; el nombre del check no cambia y el runbook de CI lo dice. Comprobado en la corrida 48844853418: corrió en un runner de GitHub en los dos intentos, con 2 s de cola y 7 s y 13 s de duración. No se probó con los 4 runners de agentes-dev ocupados, que era el caso que justificaba el cambio.
+  - Esa corrida salió roja en el intento 1 y verde en el intento 2 (9 de 9). Fallaron dos tests de Vitest del grupo a, no el cambio del workflow: `src/lib/analisis-ia/listas-de-codigo.test.ts` (G57) superó los 5 s por omisión (5,9 s) y `src/app/_ventana/campo-ia.test.tsx` (`AvisoVariosJobs`, OPR-36 §10.3) falló una aserción. Junto con B2, son tres tests de Vitest del grupo a que fallan bajo carga con `--maxWorkers=4`. Sin arreglo: si se repiten, conviene un PR de timeouts, con OK de Henry si toca un test de seguridad.
+- Sin OK pendientes del paso 5. Falta solo comprobar needrestart después de las 06:50Z del 12 dic.
+
+**Paso 3, cierre (11 dic):**
+- El worker borró los workspaces de bzzz #605, #606 y #603, de Bob-New #90 y de la maqueta del modal (opsRUN#133), y borró también sus ramas. Descartó `cc732b8` (el relevo del Assign trabado quedó como respuesta en OPR-21) por orden de Henry.
+- Despliegue de Utilia (repo `hdgarzon/utilia`), revisado el 11 dic, solo lectura: los despliegues a Producción de utilia#90 (`cb73bfd`, 04:33Z) y utilia#91 (`83eee89`, 04:58Z) fallaron con «Deployment was blocked: Git author hdgarzon must have access to the project on Vercel». El último despliegue bueno es del 9 dic (`0314633`) y Producción sigue en esa versión; a las 23:20Z no hay despliegues nuevos. Impacto nulo hoy: #90 y #91 solo tocan `.claude/`, `ESTADO.md` y `CHANGELOG.md`, pero el próximo cambio de código tampoco se desplegaría. Pendiente de Henry, en la web de Vercel: dar acceso a `hdgarzon` en el equipo del proyecto y hacer Redeploy de `main`.
+- Sin revisar: el estado de landing#2, turnOS#221 y bzzz#610 (según este archivo, cerrado y fusionados) y las ramas viejas de bzzz y Bob-New.
+- Los commits que trababa `git add` con punto (`.claude/launch.json` en relevo, `ci.yml` de opsRUN) se pueden reintentar: el arreglo de permisos está fusionado (relevo#52, utilia#91 y turnOS#222).
+
+**Bots de Orca (11 dic):** los dos, «Pull request review» y «Unreviewed agent work», tienen GitHub enlazado. Falta probar «Pull request review» con un PR real de bzzz y confirmar a qué repos tiene acceso.
+
+**Protección de ramas en `bzzz`:** opción (b), sin protección durante el piloto. Hay dos motivos: la organización está en el plan gratuito, donde un repo privado no admite protección de ramas ni rulesets, y el token de `gh` no tiene admin.
+
 ## Avance de BOb y opsRUN (10 dic, solo lectura)
 Fuentes: tablero BOB y OPR, los ESTADO de Relevo y Bzzz, y los PRs de BOb-engine, Bob-New, opsRUN y Bzzz. No se comprobó nada en pinch-01 ni en Febor. BOB-17 y BOB-11 ya están terminadas.
 
@@ -28,32 +341,6 @@ Fuentes: tablero BOB y OPR, los ESTADO de Relevo y Bzzz, y los PRs de BOb-engine
 - Bloqueos: el Assign trabado en modo puerta (falta un HAR con el clic); el 10DLC; la firma de D86 y la llave.
 - Próximos 3: el HAR del Assign, que sirve también para la carga de 41 s. Para la IA: D86, la llave, fusionar #604 y desplegar el perfil `ia`. Pedirle a Renzo `gmail.send` y el send-as y arrancar el 10DLC.
 
-## Decisiones de los módulos de IA de BOb, sección 6 de la guía de Carlos (7-9 dic)
-
-**Hecho**
-- Henry firmó todas las decisiones de la sección 6. D55 y BObee pasaron antes por el abogado del diablo.
-- Quedaron escritas en BOb-engine, PR #100 (rama `docs-decisiones-modulos-ia`):
-  - ADR 0002 a 0007;
-  - una entrada nueva en `contract-amendments.md`;
-  - una nota de estado en las specs de Slice 4 y 4b.
-- Una revisión independiente del PR encontró hallazgos (1 alto, 4 medios). Quedaron corregidos en `73bd6b7`.
-- Se reescribió la sección 6 de `BOb-guia-carlos-modulos-ia.md` en «Resuelto» y «Sigue abierto», sin fechas.
-- La sesión hija construyó el timer de `bob_evaluate` (ADR 0004) en el PR #101, con CI en verde sobre `9559d00`.
-
-**Pendiente**
-- En `main` de BOb-engine ya están el #100, el #102 y el #101 (`903743b`). Sin fusionar: el #104 (APTO a la resolución; espera CI), el #105 (espera CI y revisión), bzzz#600 (espera sus bancos de prueba) y el #103 (slice3-cierres espera la respuesta de Henry). Las pruebas de BOb corren solo en el CI de GitHub. El estado del #102, #103 y #104 está en la sesión «Avance de BOb».
-- La revisión independiente del #101 no había terminado cuando la sesión hija reportó.
-- La guía de Carlos (`BOb-guia-carlos-modulos-ia.md`) sigue sin commitear en relevo.
-
-**Bloqueado**
-- El riesgo legal (Ley 1581) antes de encender cualquier fuente. Dueño: Henry.
-- Los cambios de contrato de temas y de `coherence`. Los firma Federico.
-- La regla MECA.
-- La cuenta de Claude del cliente.
-
-**Siguiente paso**
-- Revisar la desviación que reportó la sesión del #101: le negaron permisos al hacer staging.
-- Fusionar el #100 y el #101.
 
 ## Entrega de opsRUN a Pinch: los 4 conectores de punta a punta en pinch-01 (9 dic, solo lectura)
 Base: opsRUN `origin/main` `5f97257` (ya incluye #129), Bzzz `origin/main` `ed8f2d8` (ya incluye #597), tablero OPR y JR leído el 9 dic. Lo que corre en pinch-01 sale del ESTADO de Bzzz (3, 4 y 7 dic): **sin comprobar hoy en la caja**. pinch-01 corre opsRUN `e17f489` (7 dic), 19 commits detrás de main.
@@ -109,6 +396,7 @@ Base: opsRUN `origin/main` `5f97257` (ya incluye #129), Bzzz `origin/main` `ed8f
 - **Siguiente paso:** Henry firma D86 (o la corrige) y decide si se fusiona #597. Cuando llegue la llave, C11 en la caja según `docs/OPERACION_ia_opsrun.md` §5.
 
 ## Revisión del aviso «PR mergeado: ¿mover a Terminado?» en OPR (8 dic, solo lectura)
+- **Nota (15 dic):** esta revisión es del 8 dic; en otras partes se la citó como del 11. El 15 dic se confirmó en el código que el vínculo se hace por mención (ver "Ordenar tarjetas hechas sin cerrar").
 - **Hecho:** leídas con `ver_tarea` las 24 tarjetas OPR abiertas con el aviso; comprobado en opsRUN `origin/main` (`7666093`, #128) y Bzzz `origin/main` (`0417f2b`). Conclusión: el aviso no sirve. El vínculo a Git se hace por mención, así que casi todas arrastran PRs de otras tarjetas (OPR-11 ← #35/#52/#59/#68/#80 de OPR-36/37; OPR-41 ← #87 «acciones no disponibles»; OPR-12 ← #63, spec de Rosie). Ningún «Hecho cuando» se cumple solo con un PR fusionado: casi todos piden una prueba en staging o una firma.
 - **Mover (hecho verificado):** ninguna.
 - **No mover:**

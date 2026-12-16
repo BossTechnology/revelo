@@ -16,7 +16,8 @@
     "invite": "node --env-file-if-exists=.env.local scripts/invite.mts",
     "env:local": "node scripts/supabase-env.mjs",
     "db:types": "supabase gen types typescript --local --schema public > lib/supabase/database.types.ts",
-    "import-doc": "node --env-file-if-exists=.env.local scripts/import-doc.mts"
+    "import-doc": "node --env-file-if-exists=.env.local scripts/import-doc.mts",
+    "entregas": "node --env-file-if-exists=.env.local scripts/entregas.mts"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

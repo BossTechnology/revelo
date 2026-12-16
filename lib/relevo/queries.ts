@@ -4,7 +4,9 @@ import { cache } from "react";
 
 import { createClient } from "@/lib/supabase/server";
 
-import { relativeAge, type TaskStatus } from "./domain";
+import { avisoEntrega } from "./entregas";
+import { extractDoneWhen } from "./markdown";
+import { quietDays, relativeAge, type TaskStatus } from "./domain";
 
 /**
  * Lecturas de la app. Todas usan el cliente con la sesión del usuario: RLS decide qué se ve,
@@ -255,13 +257,21 @@ export async function getBoard(projectKey: string) {
     .from("tasks")
     .select(
       `id, key, aliases, type, title, status, turn, turn_user_id, turn_third_party, due_date, created_at, updated_at,
-       category_id, replies(count), attachments(count),
-       task_git_links(git_events(kind, ref, pr_number, state, payload, occurred_at))`,
+       body, category_id, replies(count), attachments(count),
+       task_git_links(cierra, git_events(kind, ref, pr_number, state, payload, occurred_at)),
+       task_events(created_at)`,
     )
     .eq("project_id", project.id)
+    // Última actividad humana de cada tarjeta: se excluye por vía, no por tipo de evento.
+    .neq("task_events.via", "github")
+    .order("created_at", { referencedTable: "task_events", ascending: false })
+    .limit(1, { referencedTable: "task_events" })
     .order("number", { ascending: false });
 
   const activity = await lastActivity([project.id]);
+  const { data: links } = await supabase.rpc("task_entregas", {
+    task_ids: (tasks ?? []).map((t) => t.id),
+  });
 
   return {
     project: {
@@ -285,10 +295,19 @@ export async function getBoard(projectKey: string) {
         .sort((a, b) => (a.occurred_at < b.occurred_at ? 1 : -1));
       const pr = git.find((g) => g.kind === "pull_request");
       const check = git.find((g) => g.kind === "check");
+      // El aviso de cierre: un PR fusionado que dice "Cierra CLAVE", no "el más reciente".
+      const closingPr = Math.max(
+        0,
+        ...t.task_git_links
+          .filter((l) => l.cierra && l.git_events?.state === "merged")
+          .map((l) => l.git_events?.pr_number ?? 0),
+      );
       const checkPayload = (check?.payload ?? {}) as {
         passed?: number;
         total?: number;
       };
+      const delivered = avisoEntrega(t, links ?? []);
+      const doneWhen = closingPr || delivered ? extractDoneWhen(t.body) : null;
       return {
         id: t.id,
         key: t.key,
@@ -304,6 +323,10 @@ export async function getBoard(projectKey: string) {
         categoryId: t.category_id,
         replies: t.replies[0]?.count ?? 0,
         attachments: t.attachments[0]?.count ?? 0,
+        closing: closingPr ? { pr: closingPr, doneWhen } : null,
+        delivered,
+        doneWhen,
+        quietDays: quietDays(t.task_events[0]?.created_at ?? t.created_at),
         git: pr
           ? {
               branch: pr.ref,
@@ -364,6 +387,7 @@ export async function getTaskDetail(projectKey: string, taskKey: string) {
     { data: attachments },
     { data: events },
     { data: links },
+    { data: deliveries },
   ] = await Promise.all([
     supabase
       .from("replies")
@@ -389,10 +413,14 @@ export async function getTaskDetail(projectKey: string, taskKey: string) {
         "matched_in, git_events(id, kind, ref, sha, pr_number, title, state, url, occurred_at)",
       )
       .eq("task_id", task.id),
+    supabase.rpc("task_entregas", { task_ids: [task.id] }),
   ]);
 
   return {
     task,
+    deliveredBy: (deliveries ?? []).filter((l) => l.from_id === task.id),
+    delivers: (deliveries ?? []).filter((l) => l.to_id === task.id),
+    deliveryNotice: avisoEntrega(task, deliveries ?? []),
     categories: sortCategories(task.projects.categories),
     replies: replies ?? [],
     attachments: attachments ?? [],

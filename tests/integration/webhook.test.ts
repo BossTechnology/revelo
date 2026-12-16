@@ -32,7 +32,12 @@ class MemoryStore implements WebhookStore {
     { id: "t-mom3", key: "MOM-3", projectId: "p-mom" },
   ];
   events: (GitEventRow & { id: number })[] = [];
-  links: { task_id: string; git_event_id: number; matched_in: string }[] = [];
+  links: {
+    task_id: string;
+    git_event_id: number;
+    matched_in: string;
+    cierra: boolean;
+  }[] = [];
 
   async findRepo(owner: string, repo: string) {
     return this.repos.get(`${owner}/${repo}`) ?? null;
@@ -49,7 +54,12 @@ class MemoryStore implements WebhookStore {
     );
   }
   async insertLinks(
-    rows: { task_id: string; git_event_id: number; matched_in: string }[],
+    rows: {
+      task_id: string;
+      git_event_id: number;
+      matched_in: string;
+      cierra: boolean;
+    }[],
   ) {
     this.links.push(...rows);
   }
@@ -87,7 +97,17 @@ describe("webhook de GitHub", () => {
       ref: "bob-14-slice-1c",
     });
     expect(store.links).toEqual([
-      { task_id: "t-14", git_event_id: 1, matched_in: "branch" },
+      { task_id: "t-14", git_event_id: 1, matched_in: "branch", cierra: false },
+    ]);
+  });
+
+  it("un PR que dice Cierra CLAVE marca el vínculo; una mención no", async () => {
+    const payload = JSON.parse(fixture("pull_request.merged.json"));
+    payload.pull_request.body = "Cierra BOB-15.";
+    await send(JSON.stringify(payload), "pull_request", "d-cierra");
+    expect(store.links.map((l) => [l.task_id, l.cierra])).toEqual([
+      ["t-14", false],
+      ["t-15", true],
     ]);
   });
 
@@ -152,8 +172,8 @@ describe("webhook de GitHub", () => {
   it("push: vincula la rama y cada commit; check_suite: vincula por la rama", async () => {
     await send(fixture("push.json"), "push", "d-1");
     expect(store.links).toEqual([
-      { task_id: "t-14", git_event_id: 1, matched_in: "branch" },
-      { task_id: "t-15", git_event_id: 1, matched_in: "commit" },
+      { task_id: "t-14", git_event_id: 1, matched_in: "branch", cierra: false },
+      { task_id: "t-15", git_event_id: 1, matched_in: "commit", cierra: false },
     ]);
     await send(fixture("check_suite.completed.json"), "check_suite", "d-2");
     expect(store.events[1]).toMatchObject({
@@ -165,6 +185,7 @@ describe("webhook de GitHub", () => {
       task_id: "t-14",
       git_event_id: 2,
       matched_in: "branch",
+      cierra: false,
     });
   });
 
