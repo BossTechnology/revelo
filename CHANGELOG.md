@@ -3,6 +3,7 @@
 Una línea por cambio entregado, en lenguaje de usuario.
 
 ## Sin publicar
+- Vista «Por cerrar» por proyecto: tarjetas con evidencia de haberse hecho, con cierre en lote para Handoffs con «Hecho cuando» (ticket 05).
 - Script `pnpm entregas`: propone los vínculos «Lo entrega» que ya se citan en las tarjetas e inserta solo la lista firmada (ticket 04).
 - «Lo entrega»: una tarjeta de Implementación se vincula con las del Producto que hacen su código (web y MCP) y avisa cuando todas terminan; no se cierra sola (ADR 0009, ticket 03).
 - El aviso de cierre de una tarjeta sale solo si un PR fusionado dice `Cierra CLAVE` (o `Closes`, `Fixes`, `Resolves`) en el título o el cuerpo, y muestra su «Hecho cuando»; una mención solo enlaza (ticket 02 de ordenar tarjetas).

@@ -18,6 +18,7 @@ import {
   turnInfo,
   type TaskType,
 } from "@/lib/relevo/domain";
+import { esCandidata } from "@/lib/relevo/por-cerrar";
 import { getBoard, getViewer } from "@/lib/relevo/queries";
 
 const CLOSED_LABEL: Record<TaskType, string> = {
@@ -157,6 +158,12 @@ export default async function BoardLayout({
           </div>
         </div>
         <div className="flex items-center gap-2">
+          <Link
+            href={`/p/${project.key}/por-cerrar`}
+            className="rounded-md border px-3 py-1.5 text-sm hover:bg-secondary"
+          >
+            Por cerrar ({tasks.filter(esCandidata).length})
+          </Link>
           <Link
             href={`/ajustes/proyecto/${project.key}`}
             aria-label="Ajustes del proyecto"

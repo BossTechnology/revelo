@@ -301,6 +301,8 @@ export async function getBoard(projectKey: string) {
         passed?: number;
         total?: number;
       };
+      const delivered = avisoEntrega(t, links ?? []);
+      const doneWhen = closingPr || delivered ? extractDoneWhen(t.body) : null;
       return {
         id: t.id,
         key: t.key,
@@ -316,10 +318,9 @@ export async function getBoard(projectKey: string) {
         categoryId: t.category_id,
         replies: t.replies[0]?.count ?? 0,
         attachments: t.attachments[0]?.count ?? 0,
-        closing: closingPr
-          ? { pr: closingPr, doneWhen: extractDoneWhen(t.body) }
-          : null,
-        delivered: avisoEntrega(t, links ?? []),
+        closing: closingPr ? { pr: closingPr, doneWhen } : null,
+        delivered,
+        doneWhen,
         git: pr
           ? {
               branch: pr.ref,

@@ -9,6 +9,8 @@ import { parseRepoInput } from "@/lib/github/repo-input";
 import { createClient } from "@/lib/supabase/server";
 
 import type { Access, TaskStatus, TaskType } from "./domain";
+import { esCandidata, puedeCerrarEnLote } from "./por-cerrar";
+import { getBoard } from "./queries";
 
 /**
  * Escrituras del trabajo diario. Todas usan la sesión del usuario: RLS y los triggers
@@ -642,4 +644,36 @@ export async function removeDelivery(input: {
   if (!data.length) return readOnly(input.projectKey);
   refresh(input.projectKey);
   return { ok: true };
+}
+
+/**
+ * Cierre en lote desde «Por cerrar», solo por la web. Vuelve a comprobar en el servidor qué puede
+ * entrar: lo que venga en la petición no basta (spec-ordenar-tarjetas §4.5).
+ */
+export async function closeBatch(input: {
+  taskIds: string[];
+  projectKey: string;
+}): Promise<ActionResult<{ closed: number }>> {
+  const board = await getBoard(input.projectKey);
+  if (!board) return { ok: false, error: "No tienes acceso a este proyecto." };
+  const eligible = new Set(
+    board.tasks
+      .filter((t) => esCandidata(t) && puedeCerrarEnLote(t))
+      .map((t) => t.id),
+  );
+  if (!input.taskIds.length || input.taskIds.some((id) => !eligible.has(id)))
+    return {
+      ok: false,
+      error:
+        "En lote solo se cierran Handoffs con «Hecho cuando» que estén en esta lista.",
+    };
+  for (const taskId of input.taskIds) {
+    const r = await moveTask({
+      taskId,
+      projectKey: input.projectKey,
+      status: "terminado",
+    });
+    if (!r.ok) return r;
+  }
+  return { ok: true, data: { closed: input.taskIds.length } };
 }
