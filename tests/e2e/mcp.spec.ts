@@ -87,6 +87,7 @@ test.describe("servidor MCP", () => {
         "crear_tarea",
         "descargar_adjunto",
         "mi_turno",
+        "vincular_entrega",
         "pasar_turno",
         "responder",
         "resumen_proyecto",

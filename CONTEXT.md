@@ -52,3 +52,4 @@ Enlaces a ADRs en `docs/adr/`.
 - [0005 — Producto en Boss, Implementación en la empresa cliente](docs/adr/0005-producto-e-implementacion.md)
 - [0006 — Zerrano se alinea a Producto e Implementación](docs/adr/0006-zerrano-producto-e-implementacion.md)
 - [0007 — El arnés abre los agentes por lote firmado](docs/adr/0007-arnes-abre-agentes-por-lote-firmado.md)
+- [0009 — Vínculo «Lo entrega» entre tareas de proyectos distintos](docs/adr/0009-vinculo-lo-entrega.md)

@@ -55,6 +55,8 @@ export type CardView = {
   } | null;
   /** PR fusionado con palabra de cierre, y el «Hecho cuando» de la tarjeta. */
   closing: { pr: number; doneWhen: string | null } | null;
+  /** «BZZ-50 terminó: …» si todas las que la entregan están terminadas. */
+  delivered: string | null;
   replies: number;
   attachments: number;
   age: string;
@@ -382,6 +384,12 @@ function DraggableCard({
           closing={card.closing}
           projectKey={projectKey}
         />
+      )}
+
+      {card.delivered && (
+        <p className="rounded-md border border-dashed px-2 py-1.5 text-xs">
+          {card.delivered}
+        </p>
       )}
 
       <div className="flex items-center gap-3 text-xs text-muted-foreground">

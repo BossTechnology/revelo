@@ -4,6 +4,7 @@ import { cache } from "react";
 
 import { createClient } from "@/lib/supabase/server";
 
+import { avisoEntrega } from "./entregas";
 import { extractDoneWhen } from "./markdown";
 import { relativeAge, type TaskStatus } from "./domain";
 
@@ -263,6 +264,9 @@ export async function getBoard(projectKey: string) {
     .order("number", { ascending: false });
 
   const activity = await lastActivity([project.id]);
+  const { data: links } = await supabase.rpc("task_entregas", {
+    task_ids: (tasks ?? []).map((t) => t.id),
+  });
 
   return {
     project: {
@@ -315,6 +319,7 @@ export async function getBoard(projectKey: string) {
         closing: closingPr
           ? { pr: closingPr, doneWhen: extractDoneWhen(t.body) }
           : null,
+        delivered: avisoEntrega(t, links ?? []),
         git: pr
           ? {
               branch: pr.ref,
@@ -375,6 +380,7 @@ export async function getTaskDetail(projectKey: string, taskKey: string) {
     { data: attachments },
     { data: events },
     { data: links },
+    { data: deliveries },
   ] = await Promise.all([
     supabase
       .from("replies")
@@ -400,10 +406,13 @@ export async function getTaskDetail(projectKey: string, taskKey: string) {
         "matched_in, git_events(id, kind, ref, sha, pr_number, title, state, url, occurred_at)",
       )
       .eq("task_id", task.id),
+    supabase.rpc("task_entregas", { task_ids: [task.id] }),
   ]);
 
   return {
     task,
+    deliveredBy: (deliveries ?? []).filter((l) => l.from_id === task.id),
+    deliveryNotice: avisoEntrega(task, deliveries ?? []),
     categories: sortCategories(task.projects.categories),
     replies: replies ?? [],
     attachments: attachments ?? [],

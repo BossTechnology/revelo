@@ -276,6 +276,37 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"task_links": {
+                  Row: {
+                    "created_at": string,"created_by": string,"created_via": string,"from_task_id": string,"kind": string,"to_task_id": string
+                  }
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string,"created_via"?: string,"from_task_id": string,"kind"?: string,"to_task_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string,"created_via"?: string,"from_task_id"?: string,"kind"?: string,"to_task_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "task_links_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "task_links_from_task_id_fkey"
+      columns: ["from_task_id"]
+isOneToOne: false
+      referencedRelation: "tasks"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "task_links_to_task_id_fkey"
+      columns: ["to_task_id"]
+isOneToOne: false
+      referencedRelation: "tasks"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"tasks": {
                   Row: {
                     "aliases": (string)[],"body": string,"category_id": string | null,"created_at": string,"created_by": string,"created_via": string,"due_date": string | null,"id": string,"key": string,"number": number,"project_id": string,"status": Database["public"]['Enums']["task_status"],"title": string,"turn": Database["public"]['Enums']["turn_kind"],"turn_third_party": string | null,"turn_user_id": string | null,"type": Database["public"]['Enums']["task_type"],"updated_at": string,"turn_label": string | null
@@ -365,6 +396,11 @@ isOneToOne: false
                            },
 "storage_project":
 { Args: { "object_name": string }; Returns: string
+                           },
+"task_entregas":
+{ Args: { "task_ids": (string)[] }; Returns: {
+              "from_id": string,"from_key": string,"from_status": Database["public"]['Enums']["task_status"],"from_title": string,"to_id": string,"to_key": string,"to_status": Database["public"]['Enums']["task_status"],"to_title": string
+            }[]
                            },
 "task_project":
 { Args: { "task": string }; Returns: string
