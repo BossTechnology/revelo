@@ -59,6 +59,7 @@ select is_empty(
        'public.task_project(uuid)',           -- políticas de respuestas, adjuntos e historial
        'public.is_company_member(uuid)',      -- lectura de empresas
        'public.mcp_hit(integer)',             -- contador del MCP por persona; el lector lo usa
+       'public.task_entregas(uuid[])',        -- vínculos «Lo entrega»: solo los de sus proyectos
        'public.create_project(text, text, text, text, uuid[], uuid[])',  -- exige ser editor
        'supabase_functions.http_request()'    -- de Supabase (webhooks de base de datos)
      ]) $$,

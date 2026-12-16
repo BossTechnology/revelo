@@ -585,3 +585,61 @@ export async function updateCategory(input: {
   refresh(input.projectKey);
   return { ok: true };
 }
+
+/** Busca tareas visibles por clave o título, para el botón «Lo entrega…». */
+export async function searchTasks(
+  text: string,
+  exceptId: string,
+): Promise<{ id: string; key: string; title: string }[]> {
+  const like = `%${text.trim().replace(/[%_,()]/g, " ")}%`;
+  if (text.trim().length < 2) return [];
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("tasks")
+    .select("id, key, title")
+    .or(`key.ilike.${like},title.ilike.${like}`)
+    .neq("id", exceptId)
+    .order("updated_at", { ascending: false })
+    .limit(8);
+  return data ?? [];
+}
+
+/** «Lo entrega»: la tarea `taskId` la entrega la tarea `toId`. No mueve estado ni turno. */
+export async function addDelivery(input: {
+  taskId: string;
+  toId: string;
+  projectKey: string;
+}): Promise<ActionResult> {
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("task_links")
+    .insert({ from_task_id: input.taskId, to_task_id: input.toId });
+  if (error)
+    return {
+      ok: false,
+      error:
+        error.code === "23505"
+          ? "Ese vínculo ya existe."
+          : friendly(error, input.projectKey),
+    };
+  refresh(input.projectKey);
+  return { ok: true };
+}
+
+export async function removeDelivery(input: {
+  taskId: string;
+  toId: string;
+  projectKey: string;
+}): Promise<ActionResult> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("task_links")
+    .delete()
+    .eq("from_task_id", input.taskId)
+    .eq("to_task_id", input.toId)
+    .select("to_task_id");
+  if (error) return { ok: false, error: friendly(error, input.projectKey) };
+  if (!data.length) return readOnly(input.projectKey);
+  refresh(input.projectKey);
+  return { ok: true };
+}

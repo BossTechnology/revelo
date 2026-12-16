@@ -8,6 +8,7 @@ import {
   sanitizeFilename,
 } from "@/lib/attachments/finalize";
 import { TASK_TYPES, type TaskType } from "@/lib/relevo/domain";
+import { avisoEntrega } from "@/lib/relevo/entregas";
 
 import {
   dbError,
@@ -109,6 +110,21 @@ function turnText(
       : (who.get(t.turn_user_id ?? "") ?? "?");
   if (t.turn === "tercero") return `tercero: ${t.turn_third_party}`;
   return "nadie";
+}
+
+/** Vínculos «Lo entrega» de unas tareas; RLS y la función acotan lo que se ve. */
+async function deliveries(db: Db, taskIds: string[]) {
+  const { data, error } = await db.rpc("task_entregas", { task_ids: taskIds });
+  if (error) throw dbError(error);
+  return data ?? [];
+}
+
+async function linkDeliveries(db: Db, fromId: string, toIds: string[]) {
+  const { error } = await db.from("task_links").upsert(
+    toIds.map((to) => ({ from_task_id: fromId, to_task_id: to })),
+    { onConflict: "from_task_id,to_task_id,kind", ignoreDuplicates: true },
+  );
+  if (error) throw dbError(error);
 }
 
 export function registerTools(server: McpServer) {
@@ -217,7 +233,7 @@ export function registerTools(server: McpServer) {
       const { data } = await db
         .from("tasks")
         .select(
-          "key, type, title, status, due_date, created_at, projects!inner(key)",
+          "id, key, type, title, status, due_date, created_at, projects!inner(key)",
         )
         .eq("turn", "persona")
         .eq("turn_user_id", me)
@@ -226,12 +242,16 @@ export function registerTools(server: McpServer) {
         .order("created_at", { ascending: true });
       const rows = data ?? [];
       if (rows.length === 0) return text(["Nada pendiente en tu turno."]);
+      const links = await deliveries(
+        db,
+        rows.map((t) => t.id),
+      );
       return text([
         `${rows.length} tareas en tu turno:`,
-        ...rows.map(
-          (t) =>
-            `- ${t.key} [${TASK_TYPES[t.type].label}, ${STATUS_LABEL[t.status]}${t.due_date ? `, vence ${t.due_date}` : ""}]`,
-        ),
+        ...rows.map((t) => {
+          const aviso = avisoEntrega(t, links);
+          return `- ${t.key} [${TASK_TYPES[t.type].label}, ${STATUS_LABEL[t.status]}${t.due_date ? `, vence ${t.due_date}` : ""}]${aviso ? ` · ${aviso}` : ""}`;
+        }),
         "",
         "Títulos con buscar o ver_tarea(<ID>).",
       ]);
@@ -356,6 +376,10 @@ export function registerTools(server: McpServer) {
           .eq("task_id", ref.id),
       ]);
       if (!t) throw new ToolError(`No encontré la tarea ${id}.`);
+      const entregas = (await deliveries(db, [ref.id])).filter(
+        (l) => l.from_id === ref.id,
+      );
+      const aviso = avisoEntrega({ id: ref.id, status: t.status }, entregas);
       return text([
         `# ${t.key}${t.aliases.length ? ` (alias ${t.aliases.join(", ")})` : ""} · ${TASK_TYPES[t.type].label} · ${STATUS_LABEL[t.status]}`,
         `Turno: ${turnText(t, who, me)}${t.due_date ? ` · vence ${t.due_date}` : ""}`,
@@ -380,6 +404,17 @@ export function registerTools(server: McpServer) {
             `- ${who.get(r.author_id) ?? "?"}${r.via === "mcp" ? " (vía IA)" : ""} · ${r.created_at.slice(0, 16).replace("T", " ")}${r.mark !== "normal" ? ` · ${r.mark === "firmada" ? "DECISIÓN FIRMADA" : "RESPUESTA OFICIAL"}` : ""}\n${userContent(r.body)}`,
         ),
         "",
+        ...(entregas.length
+          ? [
+              "## Lo entrega",
+              ...entregas.map(
+                (l) =>
+                  `- ${l.to_key} [${STATUS_LABEL[l.to_status]}]${l.to_title ? `\n${userContent(l.to_title)}` : ""}`,
+              ),
+              ...(aviso ? [aviso] : []),
+              "",
+            ]
+          : []),
         "## Actividad en Git",
         ...(links ?? [])
           .map((l) => l.git_events)
@@ -475,6 +510,12 @@ export function registerTools(server: McpServer) {
           .string()
           .regex(/^\d{4}-\d{2}-\d{2}$/)
           .optional(),
+        entrega: z
+          .array(z.string())
+          .optional()
+          .describe(
+            "Claves de las tareas que entregan esta (ej. BZZ-50), si el código se hace en otro proyecto",
+          ),
       }),
     },
     tool<{
@@ -485,6 +526,7 @@ export function registerTools(server: McpServer) {
       turno: string;
       fecha_limite?: string;
       categoria?: string;
+      entrega?: string[];
     }>(async (a, db, me) => {
       const project = await findProject(db, a.proyecto);
       await requireEditor(db, project);
@@ -492,6 +534,10 @@ export function registerTools(server: McpServer) {
       const category = a.categoria?.trim()
         ? await findCategory(db, project.id, a.categoria)
         : null;
+      // Antes de crear: una clave mala no debe dejar la tarea a medias.
+      const targets = await Promise.all(
+        (a.entrega ?? []).map((id) => findTask(db, id)),
+      );
       const { data, error } = await db
         .from("tasks")
         .insert({
@@ -508,13 +554,55 @@ export function registerTools(server: McpServer) {
           created_via: "mcp",
           ...turn,
         })
-        .select("key")
+        .select("id, key")
         .single();
       if (error) throw dbError(error);
+      if (targets.length)
+        await linkDeliveries(
+          db,
+          data.id,
+          targets.map((t) => t.id),
+        );
       return text([
+        targets.length > 0 &&
+          `Lo entrega: ${targets.map((t) => t.key).join(", ")}.`,
         `Creada ${data.key}. Turno: ${a.turno}.${category ? ` Categoría: ${category.name}.` : ""}`,
       ]);
     }),
+  );
+
+  server.registerTool(
+    "vincular_entrega",
+    {
+      title: "Vincular «Lo entrega»",
+      description:
+        "Registra que la tarea origen la entregan otras tareas (normalmente del Producto). Cuando todas terminan, la origen avisa; no se cierra sola. Requiere ser editor en el proyecto de origen.",
+      inputSchema: z.object({
+        origen: z.string().describe("Clave de la tarea que espera, ej. JR-31"),
+        destinos: z
+          .array(z.string())
+          .min(1)
+          .describe("Claves de las tareas que la entregan, ej. BZZ-50"),
+      }),
+    },
+    tool<{ origen: string; destinos: string[] }>(
+      async ({ origen, destinos }, db) => {
+        const from = await findTask(db, origen);
+        await requireEditor(db, {
+          id: from.project_id,
+          key: from.projects.key,
+        });
+        const targets = await Promise.all(destinos.map((d) => findTask(db, d)));
+        await linkDeliveries(
+          db,
+          from.id,
+          targets.map((t) => t.id),
+        );
+        return text([
+          `${from.key} lo entrega: ${targets.map((t) => t.key).join(", ")}.`,
+        ]);
+      },
+    ),
   );
 
   server.registerTool(

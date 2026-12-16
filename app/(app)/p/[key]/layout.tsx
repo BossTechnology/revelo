@@ -68,6 +68,7 @@ export default async function BoardLayout({
       due: t.dueDate && t.status !== "terminado" ? dueLabel(t.dueDate) : null,
       git: t.git,
       closing: t.closing,
+      delivered: t.delivered,
       replies: t.replies,
       attachments: t.attachments,
       age: relativeAge(t.createdAt),
