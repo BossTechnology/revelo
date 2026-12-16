@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { dueLabel, relativeAge, turnInfo } from "@/lib/relevo/domain";
+import {
+  dueLabel,
+  relativeAge,
+  turnInfo,
+  isQuiet,
+  quietDays,
+} from "@/lib/relevo/domain";
 
 const now = new Date("2026-10-05T12:00:00Z");
 
@@ -67,5 +73,20 @@ describe("turnInfo", () => {
         profiles,
       ).kind,
     ).toBe("nadie");
+  });
+});
+
+describe("tarjetas quietas (spec-ordenar-tarjetas §4.7)", () => {
+  const now = new Date("2026-12-16T12:00:00Z");
+
+  it("cuenta días enteros desde la última actividad humana", () => {
+    expect(quietDays("2026-12-16T01:00:00Z", now)).toBe(0);
+    expect(quietDays("2026-12-01T11:00:00Z", now)).toBe(15);
+  });
+
+  it("quieta es más de 14 días, y una terminada nunca", () => {
+    expect(isQuiet({ status: "en_proceso", quietDays: 14 })).toBe(false);
+    expect(isQuiet({ status: "por_hacer", quietDays: 15 })).toBe(true);
+    expect(isQuiet({ status: "terminado", quietDays: 90 })).toBe(false);
   });
 });

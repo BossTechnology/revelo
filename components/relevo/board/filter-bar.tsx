@@ -6,6 +6,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import {
   matchesCategory,
   matchesFilter,
+  matchesQuiet,
   type CardView,
 } from "@/components/relevo/board/board-columns";
 import { cn } from "@/lib/utils";
@@ -35,6 +36,7 @@ export function FilterBar({
   const active = params.get(param) ?? fallback;
   const turn = params.get("filtro") ?? "todo";
   const category = params.get("categoria") ?? "todas";
+  const quiet = params.get("quietas");
 
   function href(value: string) {
     const next = new URLSearchParams(params);
@@ -45,11 +47,13 @@ export function FilterBar({
   }
 
   function count(value: string) {
-    return cards.filter((c) =>
-      kind === "turno"
-        ? matchesFilter(c, value, me) && matchesCategory(c, category)
-        : matchesCategory(c, value) && matchesFilter(c, turn, me),
-    ).length;
+    return cards
+      .filter((c) => matchesQuiet(c, quiet))
+      .filter((c) =>
+        kind === "turno"
+          ? matchesFilter(c, value, me) && matchesCategory(c, category)
+          : matchesCategory(c, value) && matchesFilter(c, turn, me),
+      ).length;
   }
 
   return (
@@ -90,5 +94,41 @@ export function FilterBar({
         );
       })}
     </div>
+  );
+}
+
+/** Chip que se prende y se apaga; se combina con los filtros de turno y categoría. */
+export function QuietToggle({ cards, me }: { cards: CardView[]; me: string }) {
+  const pathname = usePathname();
+  const params = useSearchParams();
+  const active = params.get("quietas") === "1";
+  const turn = params.get("filtro") ?? "todo";
+  const category = params.get("categoria") ?? "todas";
+  const next = new URLSearchParams(params);
+  if (active) next.delete("quietas");
+  else next.set("quietas", "1");
+  const query = next.toString();
+  const count = cards.filter(
+    (c) =>
+      matchesQuiet(c, "1") &&
+      matchesFilter(c, turn, me) &&
+      matchesCategory(c, category),
+  ).length;
+
+  return (
+    <Link
+      href={query ? `${pathname}?${query}` : pathname}
+      scroll={false}
+      aria-current={active ? "true" : undefined}
+      className={cn(
+        "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm font-medium transition-colors",
+        active
+          ? "border-foreground bg-foreground text-background"
+          : "bg-card hover:border-foreground/40",
+      )}
+    >
+      Quietas &gt;14 días
+      <span className="font-mono text-xs opacity-70">{count}</span>
+    </Link>
   );
 }

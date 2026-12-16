@@ -5,7 +5,7 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
-## Ordenar tarjetas hechas sin cerrar, con ideas de Linear (16 dic, tickets escritos, ticket 01 en PR)
+## Ordenar tarjetas hechas sin cerrar, con ideas de Linear (16 dic, tickets 01 a 06 construidos; 02 a 06 sin fusionar)
 
 - **Hecho:** validación y grill con Henry (P1 a P22) en la rama `hdgarzon/linear-ideas-stale-cards`. Spec en `docs/diseno/spec-ordenar-tarjetas.md`. Tres términos nuevos en `CONTEXT.md`: Palabra de cierre, Lo entrega y Por cerrar. No se movió ni se cerró ninguna tarjeta.
 - **Verificado:**
@@ -16,9 +16,12 @@
 - **Decidido (Henry):** nada se mueve solo. Solo `Cierra CLAVE` en el título o el cuerpo del PR muestra el aviso, que remite al «Hecho cuando». Se agrega el vínculo `task_links` «Lo entrega» entre proyectos, con ADR 0009 que enmienda la 0005. Habrá una vista «Por cerrar» con cierre en lote solo para Handoffs, y un filtro de quietas sin acciones. Quedan fuera el cierre por inactividad, triage, duplicadas y el estado «Descartada» (siguiente candidata).
 - **Hecho (16 dic):** tickets en `docs/tickets/ordenar-tarjetas/` (00 de Henry y 01 a 06, uno por punto de §6), commit `da26633` en la rama `hdgarzon/linear-ideas-stale-cards`. Ticket 01 en la rama `hdgarzon/ordenar-tarjetas-01-historial-resync`: migración `20261216120000_historial_sin_ruido_resync.sql` que reemplaza `log_git_link`. El test del resync repetido se vio en rojo (2 filas, se esperaba 1) y luego en verde. Un segundo test encontró que, si varios vínculos entran en la misma sentencia, se comparaba contra eventos posteriores; ahora solo se compara contra eventos anteriores (`g.id < e.id`). Lint, typecheck, Vitest (66) y pgTAP (152) en verde. No toca el historial viejo.
 - **Hecho (16 dic, con OK de Henry):** PR #75 fusionado (`a1fd561`). Backup previo con `backup.yml` (run 49725424240, artifact `relevo-backup`, 17 MB, vence el 16 mar 2027). `supabase db push` en `relevo-staging` (que es producción) aplicó la migración del 01 y, de paso, `20261211120000_mover_mots_a_boss.sql` y `20261211130000_mover_mibz_a_mimp.sql`, que ya estaban aplicadas pero no figuraban en el historial de Supabase. Son idempotentes y no cambiaron nada. Verificado: `log_git_link` es la versión nueva, MOTS sigue en Boss, MIBZ en MIMP («Bzzz MIMP»), 0 empresas viejas, historial de migraciones local = remoto.
-- **Pendiente:** fusionar el PR de los tickets (#74); tickets 02 a 06; ADR 0009 (va en el 03); revisión manual de Henry de las 22 tarjetas OPR con PR de su propia rama (OPR-74, 69, 68, 67, 66, 64, 41, 38, 33, 24, 3, 2, 50, 49, 47, 46, 40, 37, 36, 21, 18, 17), ticket 00 H1.
+- **Hecho (16 dic, segunda tanda):** tickets 02 a 06 en PR apilados, cada uno sobre el anterior: #76 (palabra de cierre y aviso), #77 (`task_links`, MCP y ADR 0009), #78 (`pnpm entregas`), #79 («Por cerrar») y #80 (quietas). En local: lint, typecheck, unit 86, pgTAP 172 y e2e 42 en verde sobre la punta. Nada de esto está fusionado ni aplicado en producción.
+- **Hecho (16 dic, pedido por Henry):** backup con `backup.yml` (run 49811563577, artifact `relevo-backup`, 17 MB, vence el 16 mar 2027) y `supabase db push` de `20261216130000` y `20261216140000` en producción. Verificado: historial local = remoto, 4590 vínculos de Git (4 marcados `cierra`), `task_links` vacía con RLS y 3 políticas, `anon` sin acceso. La RLS del #77 aún no tiene segunda revisión.
+- **Pendiente (Henry):** (1) revisar la RLS y la ADR 0009 del #77, que se escribieron con Sonnet; (2) fusionar en orden #76 → #80, cambiando la base de cada uno a `main` antes de fusionarlo; (3) tras el despliegue, repetir el `update` de relleno de `cierra` de `20261216130000` (los vínculos creados antes del merge quedan en `false`); (4) correr `pnpm entregas`, firmar la lista y cargarla (ticket 00 H2); (5) revisar a mano las 22 tarjetas de OPR (H1); (6) tarjetas de la convención `Cierra CLAVE` en los repos de producto (spec §4.8).
+- **Por decidir (Henry):** el spec §7 dice «el MCP no puede cerrar nada», pero `cambiar_estado` cierra Preguntas, Decisiones y Pendientes externos (solo bloquea Handoffs). No se cambió. Además, por la regla del spec, un título `fix: OPR-36 …` o la frase `no cierra OPR-36` cuentan como cierre.
 - **Bloqueado:** nada.
-- **Siguiente paso:** sesión nueva (Sonnet) con el ticket 02 (palabra de cierre y aviso nuevo). El 03 se puede hacer en paralelo, cuidando el candado de migraciones.
+- **Siguiente paso:** revisión y fusión de los PR #76 a #80.
 
 ## Firmas más rápidas: pedir firma, enlace directo y bandeja (13 dic, grill cerrado, sin código)
 

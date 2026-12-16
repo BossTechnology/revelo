@@ -6,7 +6,7 @@ import {
   BoardColumns,
   type CardView,
 } from "@/components/relevo/board/board-columns";
-import { FilterBar } from "@/components/relevo/board/filter-bar";
+import { FilterBar, QuietToggle } from "@/components/relevo/board/filter-bar";
 import { NewTaskDialog } from "@/components/relevo/board/new-task-dialog";
 import { TypeChip } from "@/components/relevo/chips";
 import { RealtimeRefresh } from "@/components/relevo/realtime-refresh";
@@ -70,6 +70,7 @@ export default async function BoardLayout({
       git: t.git,
       closing: t.closing,
       delivered: t.delivered,
+      quietDays: t.quietDays,
       replies: t.replies,
       attachments: t.attachments,
       age: relativeAge(t.createdAt),
@@ -188,6 +189,7 @@ export default async function BoardLayout({
 
       <div className="flex flex-wrap items-center gap-2">
         <FilterBar kind="turno" filters={filters} cards={cards} me={me} />
+        <QuietToggle cards={cards} me={me} />
         <span
           className="ml-auto hidden flex-wrap gap-3 lg:flex"
           aria-label="Tipos de tarea"
