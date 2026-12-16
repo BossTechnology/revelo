@@ -1,0 +1,7 @@
+org_id,id,label,label_norm,state,origin
+00000000-0000-4000-8000-0000000d0001,00000000-0000-4000-8000-0000000070a1,Envíos demorados,envios demorados,registered,person
+00000000-0000-4000-8000-0000000d0001,00000000-0000-4000-8000-0000000070a2,Cobro duplicado,cobro duplicado,registered,person
+00000000-0000-4000-8000-0000000d0001,00000000-0000-4000-8000-0000000070a3,Acceso a la cuenta,acceso a la cuenta,registered,person
+00000000-0000-4000-8000-0000000d0001,00000000-0000-4000-8000-0000000070a4,Cambio de dirección,cambio de direccion,proposed,drone
+00000000-0000-4000-8000-0000000d0001,00000000-0000-4000-8000-0000000070a5,Factura con datos errados,factura con datos errados,proposed,drone
+00000000-0000-4000-8000-0000000d0001,00000000-0000-4000-8000-0000000070a6,Promoción de lanzamiento demo,promocion de lanzamiento demo,retired,person

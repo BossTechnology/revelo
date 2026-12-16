@@ -1,0 +1,65 @@
+{
+  "_nota": "Detecciones sin nombre que llegan de Flink (forma del fixture del motor). No te bloquean: entran cuando se emitan.",
+  "events": [
+    {
+      "event_time": "2000-01-01T10:04:30Z",
+      "bzzz.tenant": "tenant-demo",
+      "source_key": "demo.whatsapp",
+      "correlation_id": "c02",
+      "event_name": "detection",
+      "attributes": {
+        "detection_id": "det-demo-01",
+        "detection": "escalation_spike",
+        "confidence": 0.82
+      }
+    },
+    {
+      "event_time": "2000-01-01T10:06:00Z",
+      "bzzz.tenant": "tenant-demo",
+      "source_key": "demo.whatsapp",
+      "correlation_id": "c03",
+      "event_name": "detection",
+      "attributes": {
+        "detection_id": "det-demo-02",
+        "detection": "repeat_contact",
+        "confidence": 0.67
+      }
+    },
+    {
+      "event_time": "2000-01-01T10:07:15Z",
+      "bzzz.tenant": "tenant-demo",
+      "source_key": "demo.web",
+      "correlation_id": "c06",
+      "event_name": "detection",
+      "attributes": {
+        "detection_id": "det-demo-03",
+        "detection": "payment_error_burst",
+        "confidence": 0.91
+      }
+    },
+    {
+      "event_time": "2000-01-01T10:08:00Z",
+      "bzzz.tenant": "tenant-demo",
+      "source_key": "demo.voz",
+      "correlation_id": "c21",
+      "event_name": "detection",
+      "attributes": {
+        "detection_id": "det-demo-04",
+        "detection": "queue_overflow",
+        "confidence": 0.74
+      }
+    },
+    {
+      "event_time": "2000-01-01T10:09:45Z",
+      "bzzz.tenant": "tenant-demo",
+      "source_key": "demo.web",
+      "correlation_id": "c05",
+      "event_name": "detection",
+      "attributes": {
+        "detection_id": "det-demo-05",
+        "detection": "login_failure_burst",
+        "confidence": 0.58
+      }
+    }
+  ]
+}

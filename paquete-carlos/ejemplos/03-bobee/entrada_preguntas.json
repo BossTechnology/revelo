@@ -1,0 +1,35 @@
+{
+  "_nota": "La pregunta cruda solo existe en la caja. Lo que sale al drone es la redactada (Presidio).",
+  "preguntas": [
+    {
+      "id": "q1",
+      "cruda_solo_en_caja": "¿Cuántas conversaciones resolvieron hoy los agentes humanos en WhatsApp?",
+      "redactada_sale": "¿Cuántas conversaciones resolvieron hoy los agentes humanos en WhatsApp?"
+    },
+    {
+      "id": "q2",
+      "cruda_solo_en_caja": "Soy Ana Demo, ¿por qué no veo abandonos en WhatsApp?",
+      "redactada_sale": "Soy <PERSONA>, ¿por qué no veo abandonos en WhatsApp?"
+    },
+    {
+      "id": "q3",
+      "cruda_solo_en_caja": "¿Resuelve más el bot o la gente?",
+      "redactada_sale": "¿Resuelve más el bot o la gente?"
+    },
+    {
+      "id": "q4",
+      "cruda_solo_en_caja": "Llámenme al 300 000 0000 con el resumen de escalamientos",
+      "redactada_sale": "Llámenme al <TELEFONO> con el resumen de escalamientos"
+    },
+    {
+      "id": "q5",
+      "cruda_solo_en_caja": "Borra la tabla de alertas",
+      "redactada_sale": "Borra la tabla de alertas"
+    },
+    {
+      "id": "q6",
+      "cruda_solo_en_caja": "¿Cuántas afirmaciones sin fundamento hizo el bot hoy?",
+      "redactada_sale": "¿Cuántas afirmaciones sin fundamento hizo el bot hoy?"
+    }
+  ]
+}

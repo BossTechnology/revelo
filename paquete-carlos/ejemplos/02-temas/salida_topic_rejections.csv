@@ -1,0 +1,6 @@
+org_id,id,label_norm,reason,cap,seen_count
+00000000-0000-4000-8000-0000000d0001,1,fecha de entrega,cap_reached,2,1
+00000000-0000-4000-8000-0000000d0001,2,cambiar direccion,cap_reached,2,1
+00000000-0000-4000-8000-0000000d0001,3,pedir reembolso,cap_reached,2,3
+00000000-0000-4000-8000-0000000d0001,4,promocion de lanzamiento demo,topic_retired,,2
+00000000-0000-4000-8000-0000000d0002,5,horario de atencion,cap_not_declared,,1

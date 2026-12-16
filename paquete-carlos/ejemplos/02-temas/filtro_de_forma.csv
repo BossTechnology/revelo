@@ -1,0 +1,9 @@
+label,aceptada,por_que
+Envíos demorados,true,
+Cobro duplicado,true,
+Pedido 123456,true,seis dígitos seguidos: pasa
+Pedido 1234567,false,siete dígitos seguidos
+Escribir a demo@ejemplo.invalid,false,lleva @
+Llamar al 300 000 0000,true,los espacios cortan la secuencia: ninguna llega a siete
+Llamar al 3000000000,false,diez dígitos seguidos
+Cambio de dirección,true,

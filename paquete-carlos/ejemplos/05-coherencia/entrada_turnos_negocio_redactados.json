@@ -1,0 +1,86 @@
+{
+  "_nota": "PROPUESTA de forma: turnos del negocio (side=business) ya redactados, con su tipo de actor. 'esperado' es la respuesta correcta del comparador para que pruebes; no viaja.",
+  "turnos": [
+    {
+      "correlation_id": "c31",
+      "source_key": "demo.whatsapp",
+      "actor.type": "asa",
+      "actor.ref": "bot:demo-01",
+      "texto_redactado": "Atendemos también los domingos.",
+      "nota_relacionada": "n1",
+      "esperado": "sin_fundamento"
+    },
+    {
+      "correlation_id": "c31",
+      "source_key": "demo.whatsapp",
+      "actor.type": "asa",
+      "actor.ref": "bot:demo-01",
+      "texto_redactado": "El horario es de lunes a viernes de 8 a 18.",
+      "nota_relacionada": "n1",
+      "esperado": "ok"
+    },
+    {
+      "correlation_id": "c32",
+      "source_key": "demo.whatsapp",
+      "actor.type": "human",
+      "actor.ref": "demo.whatsapp:agente-01",
+      "texto_redactado": "Su reembolso llega en máximo 5 días hábiles.",
+      "nota_relacionada": "n2",
+      "esperado": "ok"
+    },
+    {
+      "correlation_id": "c33",
+      "source_key": "demo.web",
+      "actor.type": "asa",
+      "actor.ref": "bot:demo-02",
+      "texto_redactado": "Puede cambiar la dirección aunque ya salió el pedido.",
+      "nota_relacionada": "n3",
+      "esperado": "sin_fundamento"
+    },
+    {
+      "correlation_id": "c34",
+      "source_key": "demo.web",
+      "actor.type": "asa",
+      "actor.ref": "bot:demo-02",
+      "texto_redactado": "El plan básico incluye envío gratis.",
+      "nota_relacionada": "n4",
+      "esperado": "sin_fundamento"
+    },
+    {
+      "correlation_id": "c34",
+      "source_key": "demo.web",
+      "actor.type": "asa",
+      "actor.ref": "bot:demo-02",
+      "texto_redactado": "Perdón, el plan básico no incluye envío gratis.",
+      "nota_relacionada": "n4",
+      "esperado": "contradiccion"
+    },
+    {
+      "correlation_id": "c35",
+      "source_key": "demo.web",
+      "actor.type": "human",
+      "actor.ref": "demo.web:agente-02",
+      "texto_redactado": "La clave se cambia en Perfil, opción Seguridad.",
+      "nota_relacionada": "n5",
+      "esperado": "ok"
+    },
+    {
+      "correlation_id": "c37",
+      "source_key": "demo.web",
+      "actor.type": "arep",
+      "actor.ref": "demo.web:aliado-01",
+      "texto_redactado": "El cambio de dirección se acepta solo antes del despacho.",
+      "nota_relacionada": "n3",
+      "esperado": "ok"
+    },
+    {
+      "correlation_id": "c36",
+      "source_key": "demo.whatsapp",
+      "actor.type": "human",
+      "actor.ref": "demo.whatsapp:agente-01",
+      "texto_redactado": "Le confirmo que el despacho salió ayer.",
+      "nota_relacionada": null,
+      "esperado": "sin_referencia"
+    }
+  ]
+}

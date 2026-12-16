@@ -1,0 +1,95 @@
+{
+  "_nota": "PROPUESTA de forma: conversaciones cerradas, solo chat, ya redactadas, más la lista de temas registrados con su versión. Un tema de conversación cae en el bucket del cierre; uno de turno, en el bucket del turno.",
+  "lista_temas": {
+    "term_list_version": 3,
+    "registrados": [
+      "Envíos demorados",
+      "Cobro duplicado",
+      "Acceso a la cuenta"
+    ]
+  },
+  "conversaciones": [
+    {
+      "correlation_id": "c11",
+      "source_key": "demo.whatsapp",
+      "closed_at": "2000-01-01T10:01:00Z",
+      "turnos_cliente": [
+        {
+          "turn_id": "t21",
+          "texto_redactado": "El envío <ID> lleva una semana detenido."
+        },
+        {
+          "turn_id": "t22",
+          "texto_redactado": "¿Cuándo llega?"
+        }
+      ]
+    },
+    {
+      "correlation_id": "c12",
+      "source_key": "demo.whatsapp",
+      "closed_at": "2000-01-01T10:02:00Z",
+      "turnos_cliente": [
+        {
+          "turn_id": "t23",
+          "texto_redactado": "Quiero cambiar la dirección de entrega de prueba."
+        },
+        {
+          "turn_id": "t24",
+          "texto_redactado": "¿Se puede hacer hoy?"
+        }
+      ]
+    },
+    {
+      "correlation_id": "c13",
+      "source_key": "demo.whatsapp",
+      "closed_at": "2000-01-01T10:03:00Z",
+      "turnos_cliente": [
+        {
+          "turn_id": "t25",
+          "texto_redactado": "Me cobraron doble la mensualidad ficticia."
+        },
+        {
+          "turn_id": "t26",
+          "texto_redactado": "Necesito el reembolso."
+        }
+      ]
+    },
+    {
+      "correlation_id": "c14",
+      "source_key": "demo.web",
+      "closed_at": "2000-01-01T10:01:30Z",
+      "turnos_cliente": [
+        {
+          "turn_id": "t27",
+          "texto_redactado": "No puedo entrar con mi usuario de demostración."
+        }
+      ]
+    },
+    {
+      "correlation_id": "c15",
+      "source_key": "demo.web",
+      "closed_at": "2000-01-01T10:02:30Z",
+      "turnos_cliente": [
+        {
+          "turn_id": "t28",
+          "texto_redactado": "La factura de ejemplo salió con otro nombre."
+        },
+        {
+          "turn_id": "t29",
+          "texto_redactado": "¿Me la corrigen?"
+        }
+      ]
+    },
+    {
+      "correlation_id": "c16",
+      "source_key": "demo.web",
+      "closed_at": "2000-01-01T10:03:30Z",
+      "turnos_cliente": [
+        {
+          "turn_id": "t30",
+          "texto_redactado": "Mi pedido <ID> no llegó y además me cobraron doble."
+        }
+      ]
+    }
+  ]
+}

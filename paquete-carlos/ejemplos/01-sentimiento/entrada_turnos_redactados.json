@@ -1,0 +1,89 @@
+{
+  "_nota": "PROPUESTA de forma: lo que el relay de la caja empuja al drone. Solo turnos del cliente (side=customer), solo chat, ya redactados. El contrato todavía no fija este paquete; los nombres de campo salen del sobre de eventos.",
+  "turnos": [
+    {
+      "turn_id": "t01",
+      "correlation_id": "c01",
+      "source_key": "demo.whatsapp",
+      "event_time": "2000-01-01T10:00:05Z",
+      "texto_redactado": "Hola, el pedido <ID> sigue sin llegar y ya pregunté dos veces."
+    },
+    {
+      "turn_id": "t02",
+      "correlation_id": "c01",
+      "source_key": "demo.whatsapp",
+      "event_time": "2000-01-01T10:00:50Z",
+      "texto_redactado": "¿De verdad nadie me va a responder? Esto es una burla."
+    },
+    {
+      "turn_id": "t03",
+      "correlation_id": "c02",
+      "source_key": "demo.whatsapp",
+      "event_time": "2000-01-01T10:01:00Z",
+      "texto_redactado": "Buenas, quería saber el horario de la tienda de prueba."
+    },
+    {
+      "turn_id": "t04",
+      "correlation_id": "c02",
+      "source_key": "demo.whatsapp",
+      "event_time": "2000-01-01T10:01:30Z",
+      "texto_redactado": "ok"
+    },
+    {
+      "turn_id": "t05",
+      "correlation_id": "c03",
+      "source_key": "demo.whatsapp",
+      "event_time": "2000-01-01T10:02:10Z",
+      "texto_redactado": "Me cobraron dos veces la cuota de demostración."
+    },
+    {
+      "turn_id": "t06",
+      "correlation_id": "c03",
+      "source_key": "demo.whatsapp",
+      "event_time": "2000-01-01T10:02:40Z",
+      "texto_redactado": "Le escribo de nuevo, soy <PERSONA>, mi número es <TELEFONO>."
+    },
+    {
+      "turn_id": "t07",
+      "correlation_id": "c04",
+      "source_key": "demo.whatsapp",
+      "event_time": "2000-01-01T10:03:00Z",
+      "texto_redactado": "Muchas gracias, quedó perfecto el cambio de plan ficticio."
+    },
+    {
+      "turn_id": "t08",
+      "correlation_id": "c04",
+      "source_key": "demo.whatsapp",
+      "event_time": "2000-01-01T10:03:20Z",
+      "texto_redactado": "Les dejo cinco estrellas imaginarias."
+    },
+    {
+      "turn_id": "t09",
+      "correlation_id": "c05",
+      "source_key": "demo.web",
+      "event_time": "2000-01-01T10:00:30Z",
+      "texto_redactado": "No encuentro el botón para cambiar mi clave de prueba."
+    },
+    {
+      "turn_id": "t10",
+      "correlation_id": "c05",
+      "source_key": "demo.web",
+      "event_time": "2000-01-01T10:01:15Z",
+      "texto_redactado": "Sigo sin encontrarlo, ¿me ayudan?"
+    },
+    {
+      "turn_id": "t11",
+      "correlation_id": "c06",
+      "source_key": "demo.web",
+      "event_time": "2000-01-01T10:02:05Z",
+      "texto_redactado": "La página de ejemplo se cae cada vez que pago."
+    },
+    {
+      "turn_id": "t12",
+      "correlation_id": "c06",
+      "source_key": "demo.web",
+      "event_time": "2000-01-01T10:02:45Z",
+      "texto_redactado": "Ya funcionó, gracias."
+    }
+  ]
+}

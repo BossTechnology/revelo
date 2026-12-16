@@ -1,0 +1,28 @@
+{
+  "_nota": "PROPUESTA de forma: notas de conocimiento (D-29) firmadas por una persona del cliente, versionadas. Dónde viven y cómo se firman lo define la spec. La org 0002 no tiene notas: su métrica queda not_configured.",
+  "org_id": "00000000-0000-4000-8000-0000000d0001",
+  "version": 2,
+  "firmada_por": "rol:supervisor-demo",
+  "notas": [
+    {
+      "nota_id": "n1",
+      "texto": "La tienda de prueba atiende de lunes a viernes de 8 a 18."
+    },
+    {
+      "nota_id": "n2",
+      "texto": "El reembolso de un cobro duplicado tarda hasta 5 días hábiles."
+    },
+    {
+      "nota_id": "n3",
+      "texto": "El cambio de dirección solo se acepta antes del despacho."
+    },
+    {
+      "nota_id": "n4",
+      "texto": "No hay envío gratis en el plan ficticio básico."
+    },
+    {
+      "nota_id": "n5",
+      "texto": "La clave de demostración se cambia desde Perfil, opción Seguridad."
+    }
+  ]
+}

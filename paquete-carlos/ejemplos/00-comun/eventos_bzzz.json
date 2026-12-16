@@ -1,0 +1,122 @@
+{
+  "_nota": "Sobre de un evento de negocio tal como lo lee el feeder (fixture del motor: supabase/tests/fixtures/feeder_events.json). Sintético.",
+  "events": [
+    {
+      "event_time": "2000-01-01T10:00:05Z",
+      "bzzz.tenant": "tenant-demo",
+      "source_key": "demo.whatsapp",
+      "correlation_id": "c01",
+      "event_name": "turn",
+      "attributes": {
+        "side": "customer",
+        "turn_id": "t01",
+        "miembro.id": "m:demo-001"
+      }
+    },
+    {
+      "event_time": "2000-01-01T10:00:20Z",
+      "bzzz.tenant": "tenant-demo",
+      "source_key": "demo.whatsapp",
+      "correlation_id": "c01",
+      "event_name": "orga_label",
+      "attributes": {
+        "turn_id": "t01",
+        "orga.state": "s3"
+      }
+    },
+    {
+      "event_time": "2000-01-01T10:00:40Z",
+      "bzzz.tenant": "tenant-demo",
+      "source_key": "demo.whatsapp",
+      "correlation_id": "c01",
+      "event_name": "turn",
+      "attributes": {
+        "side": "business",
+        "actor.ref": "demo.whatsapp:agente-01",
+        "actor.type": "human"
+      }
+    },
+    {
+      "event_time": "2000-01-01T10:01:00Z",
+      "bzzz.tenant": "tenant-demo",
+      "source_key": "demo.whatsapp",
+      "correlation_id": "c02",
+      "event_name": "turn",
+      "attributes": {
+        "side": "customer",
+        "turn_id": "t03",
+        "miembro.id": "m:demo-002"
+      }
+    },
+    {
+      "event_time": "2000-01-01T10:01:10Z",
+      "bzzz.tenant": "tenant-demo",
+      "source_key": "demo.whatsapp",
+      "correlation_id": "c02",
+      "event_name": "orga_label",
+      "attributes": {
+        "turn_id": "t03",
+        "orga.state": "s1"
+      }
+    },
+    {
+      "event_time": "2000-01-01T10:01:30Z",
+      "bzzz.tenant": "tenant-demo",
+      "source_key": "demo.whatsapp",
+      "correlation_id": "c02",
+      "event_name": "turn",
+      "attributes": {
+        "side": "customer",
+        "turn_id": "t04",
+        "miembro.id": "m:demo-002"
+      }
+    },
+    {
+      "event_time": "2000-01-01T10:01:40Z",
+      "bzzz.tenant": "tenant-demo",
+      "source_key": "demo.whatsapp",
+      "correlation_id": "c02",
+      "event_name": "orga_label",
+      "attributes": {
+        "turn_id": "t04",
+        "orga.outcome": "abstained"
+      }
+    },
+    {
+      "event_time": "2000-01-01T10:02:00Z",
+      "bzzz.tenant": "tenant-demo",
+      "source_key": "demo.whatsapp",
+      "correlation_id": "c02",
+      "event_name": "conversation_close",
+      "attributes": {
+        "outcome": "escalated",
+        "actor.ref": "bot:demo-01",
+        "actor.type": "asa"
+      }
+    },
+    {
+      "event_time": "2000-01-01T10:04:00Z",
+      "bzzz.tenant": "tenant-demo",
+      "source_key": "demo.whatsapp",
+      "correlation_id": "c01",
+      "event_name": "conversation_close",
+      "attributes": {
+        "outcome": "resolved",
+        "actor.ref": "demo.whatsapp:agente-01",
+        "actor.type": "human"
+      }
+    },
+    {
+      "event_time": "2000-01-01T10:04:30Z",
+      "bzzz.tenant": "tenant-demo",
+      "source_key": "demo.whatsapp",
+      "correlation_id": "c02",
+      "event_name": "detection",
+      "attributes": {
+        "detection_id": "det-demo-01",
+        "detection": "escalation_spike",
+        "confidence": 0.82
+      }
+    }
+  ]
+}

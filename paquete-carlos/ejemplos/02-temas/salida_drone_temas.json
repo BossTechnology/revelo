@@ -1,0 +1,70 @@
+{
+  "_nota": "PROPUESTA de forma: lo que devuelve el drone. Etiquetas redactadas, nunca el texto del cliente. 'analizadas' es el 'analicé N' por canal y bucket que se guarda como topics_analyzed.",
+  "temas": [
+    {
+      "correlation_id": "c11",
+      "kind": "theme",
+      "label": "Envíos demorados"
+    },
+    {
+      "correlation_id": "c11",
+      "turn_id": "t22",
+      "kind": "question",
+      "label": "Fecha de entrega"
+    },
+    {
+      "correlation_id": "c12",
+      "kind": "theme",
+      "label": "Cambio de dirección"
+    },
+    {
+      "correlation_id": "c12",
+      "turn_id": "t23",
+      "kind": "action",
+      "label": "Cambiar dirección"
+    },
+    {
+      "correlation_id": "c13",
+      "kind": "theme",
+      "label": "Cobro duplicado"
+    },
+    {
+      "correlation_id": "c13",
+      "turn_id": "t26",
+      "kind": "action",
+      "label": "Pedir reembolso"
+    },
+    {
+      "correlation_id": "c14",
+      "kind": "theme",
+      "label": "Acceso a la cuenta"
+    },
+    {
+      "correlation_id": "c15",
+      "kind": "theme",
+      "label": "Factura con datos errados"
+    },
+    {
+      "correlation_id": "c16",
+      "kind": "theme",
+      "label": "Envíos demorados"
+    },
+    {
+      "correlation_id": "c16",
+      "kind": "theme",
+      "label": "Cobro duplicado"
+    }
+  ],
+  "analizadas": [
+    {
+      "source_key": "demo.whatsapp",
+      "bucket_start": "2000-01-01T10:00:00Z",
+      "conversaciones": 3
+    },
+    {
+      "source_key": "demo.web",
+      "bucket_start": "2000-01-01T10:00:00Z",
+      "conversaciones": 3
+    }
+  ]
+}

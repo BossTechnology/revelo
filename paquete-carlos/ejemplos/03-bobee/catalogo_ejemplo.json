@@ -1,0 +1,73 @@
+{
+  "_nota": "EJEMPLO para probar la forma. El catálogo real lo diseñas tú: consultas fijas sobre v_ai_*, parámetros solo de listas cerradas.",
+  "consultas": [
+    {
+      "id": "conteo_metrica_hoy",
+      "describe": "Valor de hoy de una métrica, por canal y tipo de actor",
+      "params": {
+        "metric": [
+          "resolved",
+          "escalations",
+          "abandoned",
+          "abandoned_in_queue",
+          "hallucinations"
+        ],
+        "canal": [
+          "todos",
+          "demo.whatsapp",
+          "demo.web",
+          "demo.voz"
+        ],
+        "actor_type": [
+          "todos",
+          "user",
+          "asa",
+          "human",
+          "arep"
+        ]
+      }
+    },
+    {
+      "id": "celdas_sin_dato_hoy",
+      "describe": "Celdas que hoy no son 'observed' y su motivo",
+      "params": {
+        "canal": [
+          "todos",
+          "demo.whatsapp",
+          "demo.web",
+          "demo.voz"
+        ]
+      }
+    },
+    {
+      "id": "metrica_por_bucket_hoy",
+      "describe": "Serie de hoy de una métrica en un canal, bucket a bucket",
+      "params": {
+        "metric": [
+          "resolved",
+          "escalations"
+        ],
+        "canal": [
+          "demo.whatsapp",
+          "demo.web",
+          "demo.voz"
+        ]
+      }
+    },
+    {
+      "id": "canales_con_trafico_hoy",
+      "describe": "Qué canales tuvieron tráfico hoy",
+      "params": {}
+    },
+    {
+      "id": "comparar_actores_hoy",
+      "describe": "Una métrica de hoy, humano contra ASA",
+      "params": {
+        "metric": [
+          "resolved",
+          "escalations"
+        ]
+      }
+    }
+  ]
+}
