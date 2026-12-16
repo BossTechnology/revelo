@@ -106,3 +106,51 @@ test("MCP: crear_tarea con entrega, vincular_entrega y el aviso en mi_turno y ve
   expect((await call("mi_turno")).text).toContain(notice);
   expect((await call("ver_tarea", { id: origin.key })).text).toContain(notice);
 });
+
+test("«Por cerrar»: aparece cuando la destino termina y una persona la cierra en lote; el MCP no", async ({
+  page,
+  baseURL,
+}) => {
+  const { impl, origin, target } = await twoProjects();
+  const admin = adminClient();
+  await admin
+    .from("tasks")
+    .update({ body: "## Hecho cuando\n\nFunciona." })
+    .eq("id", origin.id);
+  const question = await seedTask(impl, {
+    title: "Una pregunta",
+    turnUserId: impl.a.id,
+    type: "pregunta",
+  });
+  await admin.from("task_links").insert(
+    [origin, question].map((t) => ({
+      from_task_id: t.id,
+      to_task_id: target.id,
+      created_by: impl.a.id,
+    })),
+  );
+  await finish(target.id);
+
+  const { accessToken } = await mcpAccessToken(impl.a.email);
+  const mcp = await mcpClient(baseURL!, accessToken);
+  const attempt = await mcp.callTool({
+    name: "cambiar_estado",
+    arguments: { id: origin.key, estado: "terminado" },
+  });
+  expect(attempt.isError).toBe(true);
+  expect(toolText(attempt)).toContain("Solo una persona desde la web");
+
+  await signInFast(page, impl.a.email, `/p/${impl.key}`);
+  await page.getByRole("link", { name: "Por cerrar (2)" }).click();
+  const list = page.getByRole("complementary", { name: "Por cerrar" });
+  await expect(list.getByRole("listitem", { name: origin.key })).toContainText(
+    "Funciona.",
+  );
+  // La Pregunta se muestra, pero se cierra sola: no se puede marcar.
+  await expect(list.getByLabel(`Marcar ${question.key}`)).toHaveCount(0);
+  await list.getByLabel(`Marcar ${origin.key}`).check();
+  await list.getByRole("button", { name: "Cerrar marcadas (1)" }).click();
+  await expect(list.getByRole("listitem", { name: origin.key })).toHaveCount(0);
+  await list.getByRole("button", { name: `Cerrar ${question.key}` }).click();
+  await expect(list).toContainText("Nada con evidencia");
+});
