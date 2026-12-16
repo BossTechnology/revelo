@@ -5,6 +5,19 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
+## Ordenar tarjetas hechas sin cerrar, con ideas de Linear (15 dic, grill cerrado, spec escrito, sin código)
+
+- **Hecho:** validación y grill con Henry (P1 a P22) en la rama `hdgarzon/linear-ideas-stale-cards`. Spec en `docs/diseno/spec-ordenar-tarjetas.md`. Tres términos nuevos en `CONTEXT.md`: Palabra de cierre, Lo entrega y Por cerrar. No se movió ni se cerró ninguna tarjeta.
+- **Verificado:**
+  - Linear (docs oficiales, 15 dic). Existen las palabras de cierre, el cierre por inactividad (con exclusiones; la documentación no da los plazos), las acciones en lote, padre e hijas con cierre automático opcional del padre, duplicada (pasa a *Canceled*) y triage. "Bloquea" y "relacionada" no aparecen en la documentación (404).
+  - Código: el aviso «PR mergeado» sale de cualquier mención (`lib/github/ids.ts`, `lib/relevo/queries.ts:282-286`, `board-columns.tsx:377`). Así OPR-36 hereda los PR #14, #19, #27, #28 y #29 de otras tarjetas.
+  - Conteo por MCP: 356 abiertas. 41 tienen algún PR fusionado, todas en OPR salvo 5 (2 de BZZ, 3 de BOB), y solo 22 de OPR lo tienen en su propia rama. 67 llevan más de 14 días sin actividad humana (53 en JR, casi todas esperando a Pinch). JR, MIMM y MIBZ tienen 0 PR vinculados por diseño (`bzzz` es de BZZ, ADR 0005).
+  - El resync de las 09:00 vuelve a escribir `git_vinculado` en el historial para vínculos que ya existían.
+- **Decidido (Henry):** nada se mueve solo. Solo `Cierra CLAVE` en el título o el cuerpo del PR muestra el aviso, que remite al «Hecho cuando». Se agrega el vínculo `task_links` «Lo entrega» entre proyectos, con ADR 0009 que enmienda la 0005. Habrá una vista «Por cerrar» con cierre en lote solo para Handoffs, y un filtro de quietas sin acciones. Quedan fuera el cierre por inactividad, triage, duplicadas y el estado «Descartada» (siguiente candidata).
+- **Pendiente:** `/to-tickets` con los 6 tickets del spec §6; ADR 0009; revisión manual de Henry de las 22 tarjetas OPR con PR de su propia rama (OPR-74, 69, 68, 67, 66, 64, 41, 38, 33, 24, 3, 2, 50, 49, 47, 46, 40, 37, 36, 21, 18, 17).
+- **Bloqueado:** nada.
+- **Siguiente paso:** sesión nueva con `/to-tickets` (Sonnet) desde el spec. Después, `/implement` empezando por el ticket 1 (historial sin ruido del resync).
+
 ## Firmas más rápidas: pedir firma, enlace directo y bandeja (13 dic, grill cerrado, sin código)
 
 - **Hecho:** grill con Henry en la rama `hdgarzon/mejora-el-sistema-de-firmas`. Sin cambios en código ni en la base.
@@ -310,6 +323,7 @@ Base: opsRUN `origin/main` `5f97257` (ya incluye #129), Bzzz `origin/main` `ed8f
 - **Siguiente paso:** Henry firma D86 (o la corrige) y decide si se fusiona #597. Cuando llegue la llave, C11 en la caja según `docs/OPERACION_ia_opsrun.md` §5.
 
 ## Revisión del aviso «PR mergeado: ¿mover a Terminado?» en OPR (8 dic, solo lectura)
+- **Nota (15 dic):** esta revisión es del 8 dic; en otras partes se la citó como del 11. El 15 dic se confirmó en el código que el vínculo se hace por mención (ver "Ordenar tarjetas hechas sin cerrar").
 - **Hecho:** leídas con `ver_tarea` las 24 tarjetas OPR abiertas con el aviso; comprobado en opsRUN `origin/main` (`7666093`, #128) y Bzzz `origin/main` (`0417f2b`). Conclusión: el aviso no sirve. El vínculo a Git se hace por mención, así que casi todas arrastran PRs de otras tarjetas (OPR-11 ← #35/#52/#59/#68/#80 de OPR-36/37; OPR-41 ← #87 «acciones no disponibles»; OPR-12 ← #63, spec de Rosie). Ningún «Hecho cuando» se cumple solo con un PR fusionado: casi todos piden una prueba en staging o una firma.
 - **Mover (hecho verificado):** ninguna.
 - **No mover:**
