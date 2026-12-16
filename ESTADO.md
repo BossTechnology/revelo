@@ -5,6 +5,26 @@
 ## Tarea actual
 - Fase 8: miembros lectores. En producción (PR #15, migración aplicada). Falta solo invitar a una persona de afuera como lectora y comprobarlo.
 
+## Firmas más rápidas: pedir firma, enlace directo y bandeja (13 dic, grill cerrado, sin código)
+
+- **Hecho:** grill con Henry en la rama `hdgarzon/mejora-el-sistema-de-firmas`. Sin cambios en código ni en la base.
+- **Problema:** firmar exige abrir Relevo, el proyecto, la tarjeta, buscar la respuesta y cambiar un desplegable. Relevo no sabe qué está esperando firma: Henry se entera por el chat del orquestador. Con el arnés (ADR 0007) eso se repite en cada lote.
+- **Decidido (Henry):**
+  - Marca nueva `por_firmar` ("Pide firma") en `reply_mark`. La pone cualquier editor, por web o por MCP al crear la respuesta con `responder`. Sin destinatario.
+  - Botón "Firmar" en el hilo, en `/firmar/<respuesta>` y en la bandeja. Vale para cualquier respuesta donde la persona es editora. Toda firma pasa por una sola acción de servidor.
+  - El desplegable queda con Normal, Respuesta oficial y Pide firma; "Decisión firmada" sale de ahí. "No firmar" (devuelve a `normal`, sin motivo obligatorio) y "Quitar firma" son botones aparte.
+  - Bandeja `/por-firmar` con contador en la barra lateral: todo lo pendiente en los proyectos donde la persona es editora. Se firma de una en una, sin "firmar todas".
+  - Firmar o no firmar no mueve el turno ni el estado.
+  - MCP: `responder` con `por_firmar` devuelve el enlace `/firmar/<respuesta>`; `resumen_proyecto` y `mi_turno` muestran "Pendientes de firma". No hay herramienta para cambiar marcas después.
+  - Trigger `stamp_reply`: sigue rechazando `firmada` por MCP y además rechaza quitar una firma por MCP (hoy no lo rechaza). Se prueba viéndolo fallar una vez.
+  - Migración y PR propios, independientes del ticket 01 del arnés (`reply_id`).
+  - ADR 0008 corta y tres términos en `CONTEXT.md`: "Pide firma", "Por firmar" y "Firma".
+- **Fuera de alcance:** avisos por correo o push. Touch ID (passkey) al firmar va en una segunda tanda con su propia ADR.
+- **Hueco anotado, sin cerrar:** el guard distingue web de MCP, no persona de IA. Una IA que maneje el navegador con la sesión de Henry pasa como web. No se probó; el 11 dic se subieron adjuntos así. Lo cierra Touch ID.
+- **Pendiente:** spec, ADR 0008, glosario, migración, pantallas y tests.
+- **Bloqueado:** nada.
+- **Siguiente paso:** sesión nueva con `/to-spec` (Opus) a partir de esta sección; después `/to-tickets` si no cabe en una sesión.
+
 ## Cliente Zerrano: Producto e Implementación (11 dic, decidido)
 
 - **Hecho:** grill con Henry y ADR 0006. eyeSITE es Producto de Boss (`EYE`). ZBX pasa a "Bzzz Zerrano" y ZES a "eyeSITE Zerrano"; los prefijos se quedan como excepción. Las tarjetas de código de ZBX/ZES abren su gemela en BZZ/EYE cuando se empiezan, y la de Zerrano la cita. El repo de eyeSITE es `eyesite` (del Producto), no `eyesite-zerrano`.
