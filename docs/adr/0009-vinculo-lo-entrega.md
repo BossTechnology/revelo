@@ -17,14 +17,16 @@ La ADR 0005 pone el código en el Producto y el pedido en la Implementación, qu
 
 ## Decisión
 
-Vínculo entre **tarjetas** (no entre proyectos) en `task_links`, con un solo tipo, `entrega`: la tarjeta origen la entrega la destino. Es la opción 4 que la 0005 dejó para después, en forma de vínculo entre tarjetas.
+Vínculo entre **tarjetas** (no entre proyectos) en `task_links`, con un solo tipo, `entrega`: la tarjeta origen la entrega la destino. Retoma, a nivel de tarjetas, el vínculo que la 0005 dejó para después.
 
 - Vincula quien es editor en el proyecto de origen y al menos lector en el de destino, por web o por MCP. No es una firma y no mueve estado ni turno.
+- Desvincula quien es editor en cualquiera de los dos lados (16 dic, tras revisar la RLS). Así el vínculo no queda huérfano si quien lo creó pierde el acceso, y el destino puede retirar lo que se ve de él.
+- La fila (ids de las dos tarjetas, quién la creó y por dónde) la lee quien es miembro de cualquiera de los dos lados.
 - Quien solo ve un lado recibe la clave y el estado del otro (hace falta para el aviso), nunca su título.
 - Cuando terminan todas las destino, la origen avisa. Nunca se cierra sola.
 
 ## Consecuencias
 
 - Una función `security definer` más (`task_entregas`), acotada a los proyectos de quien llama.
-- La clave y el estado de una tarea quedan visibles para quien ve la otra punta del vínculo.
+- La clave y el estado de una tarea quedan visibles para quien ve la otra punta del vínculo. Lo decide quien lo crea (basta ser lector del destino); los editores del destino pueden deshacerlo.
 - Las citas que ya existen en los hilos se cargan con una lista que firma Henry (spec §4.4).

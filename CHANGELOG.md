@@ -3,6 +3,7 @@
 Una línea por cambio entregado, en lenguaje de usuario.
 
 ## Sin publicar
+- «Lo entrega»: un editor de cualquiera de los dos lados puede quitar el vínculo, también desde la tarjeta de destino.
 - Cada tarjeta muestra los días sin actividad humana y el tablero filtra las quietas de más de 14 días (ticket 06).
 - Vista «Por cerrar» por proyecto: tarjetas con evidencia de haberse hecho, con cierre en lote para Handoffs con «Hecho cuando» (ticket 05).
 - Script `pnpm entregas`: propone los vínculos «Lo entrega» que ya se citan en las tarjetas e inserta solo la lista firmada (ticket 04).

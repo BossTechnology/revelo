@@ -92,6 +92,7 @@ export default async function TaskPanel({
     events,
     git,
     deliveredBy,
+    delivers,
     deliveryNotice,
   } = detail;
   const ctx = { taskId: task.id, projectKey };
@@ -333,6 +334,39 @@ export default async function TaskPanel({
             ))}
           </ul>
           {canEdit && <DeliveryPicker ctx={ctx} />}
+          {delivers.length > 0 && (
+            <>
+              <p className="text-xs text-muted-foreground">Ella entrega:</p>
+              <ul
+                aria-label="Tareas que ella entrega"
+                className="flex flex-col gap-1"
+              >
+                {delivers.map((l) => (
+                  <li
+                    key={l.from_id}
+                    className="flex items-center gap-2 text-sm"
+                  >
+                    <span className="font-mono font-semibold">
+                      {l.from_key}
+                    </span>
+                    {l.from_title && (
+                      <span className="truncate">{l.from_title}</span>
+                    )}
+                    <span className="shrink-0 text-xs text-muted-foreground">
+                      {statusName(l.from_status)}
+                    </span>
+                    {canEdit && (
+                      <RemoveDelivery
+                        ctx={{ ...ctx, taskId: l.from_id }}
+                        toId={l.to_id}
+                        toKey={l.from_key}
+                      />
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </Section>
 
         <Section title="Actividad en Git">

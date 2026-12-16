@@ -419,6 +419,7 @@ export async function getTaskDetail(projectKey: string, taskKey: string) {
   return {
     task,
     deliveredBy: (deliveries ?? []).filter((l) => l.from_id === task.id),
+    delivers: (deliveries ?? []).filter((l) => l.to_id === task.id),
     deliveryNotice: avisoEntrega(task, deliveries ?? []),
     categories: sortCategories(task.projects.categories),
     replies: replies ?? [],

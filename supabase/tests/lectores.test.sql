@@ -31,7 +31,9 @@ select is_empty(
        and concat_ws(' ', qual, with_check) ~* '\mor\M'
        and (schemaname, tablename, policyname) not in (
          -- Un editor quita a otros o cada quien se sale: el OR es la regla.
-         ('public', 'project_members', 'project_members: editores quitan, cada quien se sale')
+         ('public', 'project_members', 'project_members: editores quitan, cada quien se sale'),
+         -- Editor del origen o del destino desvinculan (ADR 0009); el lector lo prueba entregas.test.
+         ('public', 'task_links', 'task_links: editores de un lado desvinculan')
        ) $$,
   'ninguna política de escritura abre otra vía con OR (salvo la lista revisada)'
 );
