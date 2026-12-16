@@ -3,6 +3,7 @@
 Una línea por cambio entregado, en lenguaje de usuario.
 
 ## Sin publicar
+- Cada tarjeta muestra los días sin actividad humana y el tablero filtra las quietas de más de 14 días (ticket 06).
 - Vista «Por cerrar» por proyecto: tarjetas con evidencia de haberse hecho, con cierre en lote para Handoffs con «Hecho cuando» (ticket 05).
 - Script `pnpm entregas`: propone los vínculos «Lo entrega» que ya se citan en las tarjetas e inserta solo la lista firmada (ticket 04).
 - «Lo entrega»: una tarjeta de Implementación se vincula con las del Producto que hacen su código (web y MCP) y avisa cuando todas terminan; no se cierra sola (ADR 0009, ticket 03).

@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 
 import { avisoEntrega } from "./entregas";
 import { extractDoneWhen } from "./markdown";
-import { relativeAge, type TaskStatus } from "./domain";
+import { quietDays, relativeAge, type TaskStatus } from "./domain";
 
 /**
  * Lecturas de la app. Todas usan el cliente con la sesión del usuario: RLS decide qué se ve,
@@ -258,9 +258,14 @@ export async function getBoard(projectKey: string) {
     .select(
       `id, key, aliases, type, title, status, turn, turn_user_id, turn_third_party, due_date, created_at, updated_at,
        body, category_id, replies(count), attachments(count),
-       task_git_links(cierra, git_events(kind, ref, pr_number, state, payload, occurred_at))`,
+       task_git_links(cierra, git_events(kind, ref, pr_number, state, payload, occurred_at)),
+       task_events(created_at)`,
     )
     .eq("project_id", project.id)
+    // Última actividad humana de cada tarjeta: se excluye por vía, no por tipo de evento.
+    .neq("task_events.via", "github")
+    .order("created_at", { referencedTable: "task_events", ascending: false })
+    .limit(1, { referencedTable: "task_events" })
     .order("number", { ascending: false });
 
   const activity = await lastActivity([project.id]);
@@ -321,6 +326,7 @@ export async function getBoard(projectKey: string) {
         closing: closingPr ? { pr: closingPr, doneWhen } : null,
         delivered,
         doneWhen,
+        quietDays: quietDays(t.task_events[0]?.created_at ?? t.created_at),
         git: pr
           ? {
               branch: pr.ref,

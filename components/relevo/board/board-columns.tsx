@@ -30,6 +30,7 @@ import { TurnChip, TypeChip } from "@/components/relevo/chips";
 import { moveTask } from "@/lib/relevo/actions";
 import {
   COLUMNS,
+  isQuiet,
   type TaskStatus,
   type TaskType,
   type TurnInfo,
@@ -57,6 +58,8 @@ export type CardView = {
   closing: { pr: number; doneWhen: string | null } | null;
   /** «BZZ-50 terminó: …» si todas las que la entregan están terminadas. */
   delivered: string | null;
+  /** Días sin actividad humana. */
+  quietDays: number;
   replies: number;
   attachments: number;
   age: string;
@@ -78,6 +81,11 @@ export function matchesCategory(card: CardView, category: string) {
   if (category === "todas") return true;
   if (category === "sin") return card.category === null;
   return card.category?.id === category;
+}
+
+/** Filtro «Quietas >14 días» (`?quietas=1`). */
+export function matchesQuiet(card: CardView, quiet: string | null) {
+  return quiet !== "1" || isQuiet(card);
 }
 
 /** Con teclado, ← y → saltan a la columna vecina (en vez de mover 25 px). */
@@ -115,6 +123,7 @@ export function BoardColumns({
 }) {
   const params = useSearchParams();
   const filter = params.get("filtro") ?? "todo";
+  const quiet = params.get("quietas");
   const category = params.get("categoria") ?? "todas";
   const selectedKey = useParams<{ taskKey?: string }>().taskKey;
   const [, startTransition] = useTransition();
@@ -163,6 +172,7 @@ export function BoardColumns({
             (c) =>
               c.status === col.status &&
               matchesFilter(c, filter, me) &&
+              matchesQuiet(c, quiet) &&
               matchesCategory(c, category),
           );
           return (
@@ -407,6 +417,12 @@ function DraggableCard({
           <MessageSquare className="size-3.5" aria-hidden />
           {card.replies}
         </span>
+        {card.status !== "terminado" && card.quietDays > 0 && (
+          <span>
+            {card.quietDays} {card.quietDays === 1 ? "día" : "días"} sin
+            actividad
+          </span>
+        )}
         <span className="ml-auto">{card.age}</span>
       </div>
     </article>
