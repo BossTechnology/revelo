@@ -6,7 +6,7 @@ import {
   BoardColumns,
   type CardView,
 } from "@/components/relevo/board/board-columns";
-import { FilterBar } from "@/components/relevo/board/filter-bar";
+import { FilterBar, QuietToggle } from "@/components/relevo/board/filter-bar";
 import { NewTaskDialog } from "@/components/relevo/board/new-task-dialog";
 import { TypeChip } from "@/components/relevo/chips";
 import { RealtimeRefresh } from "@/components/relevo/realtime-refresh";
@@ -18,6 +18,7 @@ import {
   turnInfo,
   type TaskType,
 } from "@/lib/relevo/domain";
+import { esCandidata } from "@/lib/relevo/por-cerrar";
 import { getBoard, getViewer } from "@/lib/relevo/queries";
 
 const CLOSED_LABEL: Record<TaskType, string> = {
@@ -67,6 +68,9 @@ export default async function BoardLayout({
       mine: turn.kind === "persona" && turn.userId === me,
       due: t.dueDate && t.status !== "terminado" ? dueLabel(t.dueDate) : null,
       git: t.git,
+      closing: t.closing,
+      delivered: t.delivered,
+      quietDays: t.quietDays,
       replies: t.replies,
       attachments: t.attachments,
       age: relativeAge(t.createdAt),
@@ -156,6 +160,12 @@ export default async function BoardLayout({
         </div>
         <div className="flex items-center gap-2">
           <Link
+            href={`/p/${project.key}/por-cerrar`}
+            className="rounded-md border px-3 py-1.5 text-sm hover:bg-secondary"
+          >
+            Por cerrar ({tasks.filter(esCandidata).length})
+          </Link>
+          <Link
             href={`/ajustes/proyecto/${project.key}`}
             aria-label="Ajustes del proyecto"
             title="Ajustes del proyecto"
@@ -179,6 +189,7 @@ export default async function BoardLayout({
 
       <div className="flex flex-wrap items-center gap-2">
         <FilterBar kind="turno" filters={filters} cards={cards} me={me} />
+        <QuietToggle cards={cards} me={me} />
         <span
           className="ml-auto hidden flex-wrap gap-3 lg:flex"
           aria-label="Tipos de tarea"

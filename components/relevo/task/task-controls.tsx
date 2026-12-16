@@ -12,12 +12,15 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import {
+  addDelivery,
   addReply,
   attachmentDownloadUrl,
   createUploadUrl,
   markReply,
   moveTask,
   passTurn,
+  removeDelivery,
+  searchTasks,
   updateTask,
 } from "@/lib/relevo/actions";
 import { COLUMNS, type TaskStatus } from "@/lib/relevo/domain";
@@ -567,5 +570,81 @@ export function AttachmentUpload({ ctx }: { ctx: Ctx }) {
         </label>
       </Button>
     </div>
+  );
+}
+
+/** Botón «Lo entrega…»: busca la tarea del Producto y la vincula (docs/adr/0009). */
+export function DeliveryPicker({ ctx }: { ctx: Ctx }) {
+  const [open, setOpen] = useState(false);
+  const [results, setResults] = useState<
+    { id: string; key: string; title: string }[]
+  >([]);
+  const [pending, run] = useAction();
+  if (!open)
+    return (
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
+        className="w-fit"
+        onClick={() => setOpen(true)}
+      >
+        Lo entrega…
+      </Button>
+    );
+  return (
+    <div className="flex flex-col gap-2">
+      <Input
+        aria-label="Buscar la tarea que la entrega"
+        placeholder="Clave o título, ej. BZZ-50"
+        autoFocus
+        onChange={async (e) =>
+          setResults(await searchTasks(e.target.value, ctx.taskId))
+        }
+      />
+      <ul className="flex flex-col gap-1">
+        {results.map((t) => (
+          <li key={t.id}>
+            <button
+              type="button"
+              disabled={pending}
+              className="w-full truncate rounded-md px-2 py-1 text-left text-sm hover:bg-secondary"
+              onClick={() =>
+                run(async () => {
+                  const r = await addDelivery({ ...ctx, toId: t.id });
+                  if (r.ok) setOpen(false);
+                  return r;
+                })
+              }
+            >
+              <span className="font-mono font-semibold">{t.key}</span> {t.title}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export function RemoveDelivery({
+  ctx,
+  toId,
+  toKey,
+}: {
+  ctx: Ctx;
+  toId: string;
+  toKey: string;
+}) {
+  const [pending, run] = useAction();
+  return (
+    <button
+      type="button"
+      aria-label={`Quitar ${toKey}`}
+      disabled={pending}
+      className="ml-auto text-xs text-muted-foreground hover:underline"
+      onClick={() => run(() => removeDelivery({ ...ctx, toId }))}
+    >
+      Quitar
+    </button>
   );
 }

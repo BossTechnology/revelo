@@ -105,3 +105,19 @@ export function dueLabel(
     overdue: false,
   };
 }
+
+/** Días enteros desde la última actividad humana (spec-ordenar-tarjetas §4.7). */
+export function quietDays(lastHumanAt: string, now: Date = new Date()): number {
+  return Math.floor(
+    (now.getTime() - new Date(lastHumanAt).getTime()) / 86_400_000,
+  );
+}
+
+export const QUIET_AFTER_DAYS = 14;
+
+export function isQuiet(task: {
+  status: TaskStatus;
+  quietDays: number;
+}): boolean {
+  return task.status !== "terminado" && task.quietDays > QUIET_AFTER_DAYS;
+}

@@ -3,6 +3,14 @@
 Una línea por cambio entregado, en lenguaje de usuario.
 
 ## Sin publicar
+- «Lo entrega»: un editor de cualquiera de los dos lados puede quitar el vínculo, también desde la tarjeta de destino.
+- Cada tarjeta muestra los días sin actividad humana y el tablero filtra las quietas de más de 14 días (ticket 06).
+- Vista «Por cerrar» por proyecto: tarjetas con evidencia de haberse hecho, con cierre en lote para Handoffs con «Hecho cuando» (ticket 05).
+- Script `pnpm entregas`: propone los vínculos «Lo entrega» que ya se citan en las tarjetas e inserta solo la lista firmada (ticket 04).
+- «Lo entrega»: una tarjeta de Implementación se vincula con las del Producto que hacen su código (web y MCP) y avisa cuando todas terminan; no se cierra sola (ADR 0009, ticket 03).
+- El aviso de cierre de una tarjeta sale solo si un PR fusionado dice `Cierra CLAVE` (o `Closes`, `Fixes`, `Resolves`) en el título o el cuerpo, y muestra su «Hecho cuando»; una mención solo enlaza (ticket 02 de ordenar tarjetas).
+- Tickets para ordenar tarjetas hechas sin cerrar (`docs/tickets/ordenar-tarjetas/`): historial sin ruido del resync, palabra de cierre, «Lo entrega», carga de vínculos, «Por cerrar» y quietas; más lo que solo hace Henry.
+- El resync diario de GitHub ya no repite `git_vinculado` en el historial: solo se registra un vínculo nuevo o un cambio de estado del PR o del CI (ticket 01 de ordenar tarjetas).
 - Tickets de construcción del arnés (`docs/tickets/arnes/`): migración, bloques y `ver_lote`, cliente OAuth, núcleo y `abrir`, `cerrar`, adaptadores; más lo que solo hace Henry.
 - Spec de construcción del arnés (migración, `ver_lote`, cliente OAuth y script `abrir`/`cerrar`), firmada por Henry el 11 dic.
 - El arnés abre los agentes por lote firmado en Relevo, con topes y asignación aplicados por un script sin IA (ADR 0007, enmienda a la spec firmada por Henry el 11 dic).

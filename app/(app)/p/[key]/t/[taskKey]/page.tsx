@@ -13,7 +13,9 @@ import {
   CopyButton,
   DownloadButton,
   CategorySelect,
+  DeliveryPicker,
   DueDateField,
+  RemoveDelivery,
   ReplyForm,
   ReplyMark,
   StatusSelect,
@@ -82,7 +84,17 @@ export default async function TaskPanel({
   ]);
   if (!viewer || !detail || !board) notFound();
 
-  const { task, categories, replies, attachments, events, git } = detail;
+  const {
+    task,
+    categories,
+    replies,
+    attachments,
+    events,
+    git,
+    deliveredBy,
+    delivers,
+    deliveryNotice,
+  } = detail;
   const ctx = { taskId: task.id, projectKey };
   const name = (id: string | null) =>
     id ? (viewer.profiles.get(id)?.display_name ?? "Alguien") : "Sistema";
@@ -296,6 +308,65 @@ export default async function TaskPanel({
             ))}
           </ol>
           {canEdit && <ReplyForm ctx={ctx} />}
+        </Section>
+
+        <Section title="Lo entrega">
+          {deliveryNotice && (
+            <p className="rounded-md border border-dashed px-3 py-2 text-sm">
+              {deliveryNotice}
+            </p>
+          )}
+          <ul
+            aria-label="Tareas que la entregan"
+            className="flex flex-col gap-1"
+          >
+            {deliveredBy.map((l) => (
+              <li key={l.to_id} className="flex items-center gap-2 text-sm">
+                <span className="font-mono font-semibold">{l.to_key}</span>
+                {l.to_title && <span className="truncate">{l.to_title}</span>}
+                <span className="shrink-0 text-xs text-muted-foreground">
+                  {statusName(l.to_status)}
+                </span>
+                {canEdit && (
+                  <RemoveDelivery ctx={ctx} toId={l.to_id} toKey={l.to_key} />
+                )}
+              </li>
+            ))}
+          </ul>
+          {canEdit && <DeliveryPicker ctx={ctx} />}
+          {delivers.length > 0 && (
+            <>
+              <p className="text-xs text-muted-foreground">Ella entrega:</p>
+              <ul
+                aria-label="Tareas que ella entrega"
+                className="flex flex-col gap-1"
+              >
+                {delivers.map((l) => (
+                  <li
+                    key={l.from_id}
+                    className="flex items-center gap-2 text-sm"
+                  >
+                    <span className="font-mono font-semibold">
+                      {l.from_key}
+                    </span>
+                    {l.from_title && (
+                      <span className="truncate">{l.from_title}</span>
+                    )}
+                    <span className="shrink-0 text-xs text-muted-foreground">
+                      {statusName(l.from_status)}
+                    </span>
+                    {canEdit && (
+                      <RemoveDelivery
+                        ctx={{ ...ctx, taskId: l.from_id }}
+                        toId={l.to_id}
+                        toKey={l.from_key}
+                      />
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </Section>
 
         <Section title="Actividad en Git">

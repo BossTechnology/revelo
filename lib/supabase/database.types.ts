@@ -253,13 +253,13 @@ isOneToOne: false
                   ]
                 },"task_git_links": {
                   Row: {
-                    "git_event_id": number,"matched_in": string,"task_id": string
+                    "cierra": boolean,"git_event_id": number,"matched_in": string,"task_id": string
                   }
                   Insert: {
-                    "git_event_id": number,"matched_in": string,"task_id": string
+                    "cierra"?: boolean,"git_event_id": number,"matched_in": string,"task_id": string
                   }
                   Update: {
-                    "git_event_id"?: number,"matched_in"?: string,"task_id"?: string
+                    "cierra"?: boolean,"git_event_id"?: number,"matched_in"?: string,"task_id"?: string
                   }
                   Relationships: [
                     {
@@ -271,6 +271,37 @@ isOneToOne: false
     },{
       foreignKeyName: "task_git_links_task_id_fkey"
       columns: ["task_id"]
+isOneToOne: false
+      referencedRelation: "tasks"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"task_links": {
+                  Row: {
+                    "created_at": string,"created_by": string,"created_via": string,"from_task_id": string,"kind": string,"to_task_id": string
+                  }
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string,"created_via"?: string,"from_task_id": string,"kind"?: string,"to_task_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string,"created_via"?: string,"from_task_id"?: string,"kind"?: string,"to_task_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "task_links_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "task_links_from_task_id_fkey"
+      columns: ["from_task_id"]
+isOneToOne: false
+      referencedRelation: "tasks"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "task_links_to_task_id_fkey"
+      columns: ["to_task_id"]
 isOneToOne: false
       referencedRelation: "tasks"
       referencedColumns: ["id"]
@@ -351,6 +382,9 @@ isOneToOne: false
 "mcp_hit":
 { Args: { "max_calls"?: number }; Returns: boolean
                            },
+"pr_cierra":
+{ Args: { "payload": Json,"task_key": string }; Returns: boolean
+                           },
 "puede_editar":
 { Args: { "project": string }; Returns: boolean
                            },
@@ -362,6 +396,11 @@ isOneToOne: false
                            },
 "storage_project":
 { Args: { "object_name": string }; Returns: string
+                           },
+"task_entregas":
+{ Args: { "task_ids": (string)[] }; Returns: {
+              "from_id": string,"from_key": string,"from_status": Database["public"]['Enums']["task_status"],"from_title": string,"to_id": string,"to_key": string,"to_status": Database["public"]['Enums']["task_status"],"to_title": string
+            }[]
                            },
 "task_project":
 { Args: { "task": string }; Returns: string

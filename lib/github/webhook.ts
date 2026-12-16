@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 
-import { linksFor, type Source } from "./ids";
+import { closingIds, linksFor, type Source } from "./ids";
 
 /**
  * Webhook de la GitHub App (PLAN.md §6). Separado del almacenamiento para probarlo con Vitest:
@@ -38,7 +38,12 @@ export interface WebhookStore {
     keys: string[],
   ): Promise<{ id: string; key: string }[]>;
   insertLinks(
-    rows: { task_id: string; git_event_id: number; matched_in: Source }[],
+    rows: {
+      task_id: string;
+      git_event_id: number;
+      matched_in: Source;
+      cierra: boolean;
+    }[],
   ): Promise<void>;
 }
 
@@ -216,12 +221,14 @@ export async function ingestEvent(
   const links = linksFor(repo.projectKey, normalized.texts);
   if (links.size === 0)
     return { status: 200, body: { stored: eventId, linked: [] } };
+  const closing = closingIds(repo.projectKey, normalized.texts);
   const tasks = await store.findTasks(repo.projectId, [...links.keys()]);
   await store.insertLinks(
     tasks.map((t) => ({
       task_id: t.id,
       git_event_id: eventId,
       matched_in: links.get(t.key)!,
+      cierra: closing.has(t.key),
     })),
   );
   return {

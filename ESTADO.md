@@ -40,6 +40,46 @@
 
 **Siguiente paso:** las seis firmas del Pendiente 2, una a una.
 
+## Ordenar tarjetas hechas sin cerrar, con ideas de Linear (16 dic, tickets 01 a 06 en producción; falta lo manual)
+
+- **Hecho:** validación y grill con Henry (P1 a P22) en la rama `hdgarzon/linear-ideas-stale-cards`. Spec en `docs/diseno/spec-ordenar-tarjetas.md`. Tres términos nuevos en `CONTEXT.md`: Palabra de cierre, Lo entrega y Por cerrar. No se movió ni se cerró ninguna tarjeta.
+- **Verificado:**
+  - Linear (docs oficiales, 15 dic). Existen las palabras de cierre, el cierre por inactividad (con exclusiones; la documentación no da los plazos), las acciones en lote, padre e hijas con cierre automático opcional del padre, duplicada (pasa a *Canceled*) y triage. "Bloquea" y "relacionada" no aparecen en la documentación (404).
+  - Código: el aviso «PR mergeado» sale de cualquier mención (`lib/github/ids.ts`, `lib/relevo/queries.ts:282-286`, `board-columns.tsx:377`). Así OPR-36 hereda los PR #14, #19, #27, #28 y #29 de otras tarjetas.
+  - Conteo por MCP: 356 abiertas. 41 tienen algún PR fusionado, todas en OPR salvo 5 (2 de BZZ, 3 de BOB), y solo 22 de OPR lo tienen en su propia rama. 67 llevan más de 14 días sin actividad humana (53 en JR, casi todas esperando a Pinch). JR, MIMM y MIBZ tienen 0 PR vinculados por diseño (`bzzz` es de BZZ, ADR 0005).
+  - El resync de las 09:00 vuelve a escribir `git_vinculado` en el historial para vínculos que ya existían.
+- **Decidido (Henry):** nada se mueve solo. Solo `Cierra CLAVE` en el título o el cuerpo del PR muestra el aviso, que remite al «Hecho cuando». Se agrega el vínculo `task_links` «Lo entrega» entre proyectos, con ADR 0009 que enmienda la 0005. Habrá una vista «Por cerrar» con cierre en lote solo para Handoffs, y un filtro de quietas sin acciones. Quedan fuera el cierre por inactividad, triage, duplicadas y el estado «Descartada» (siguiente candidata).
+- **Hecho (16 dic):** tickets en `docs/tickets/ordenar-tarjetas/` (00 de Henry y 01 a 06, uno por punto de §6), commit `da26633` en la rama `hdgarzon/linear-ideas-stale-cards`. Ticket 01 en la rama `hdgarzon/ordenar-tarjetas-01-historial-resync`: migración `20261216120000_historial_sin_ruido_resync.sql` que reemplaza `log_git_link`. El test del resync repetido se vio en rojo (2 filas, se esperaba 1) y luego en verde. Un segundo test encontró que, si varios vínculos entran en la misma sentencia, se comparaba contra eventos posteriores; ahora solo se compara contra eventos anteriores (`g.id < e.id`). Lint, typecheck, Vitest (66) y pgTAP (152) en verde. No toca el historial viejo.
+- **Hecho (16 dic, con OK de Henry):** PR #75 fusionado (`a1fd561`). Backup previo con `backup.yml` (run 49725424240, artifact `relevo-backup`, 17 MB, vence el 16 mar 2027). `supabase db push` en `relevo-staging` (que es producción) aplicó la migración del 01 y, de paso, `20261211120000_mover_mots_a_boss.sql` y `20261211130000_mover_mibz_a_mimp.sql`, que ya estaban aplicadas pero no figuraban en el historial de Supabase. Son idempotentes y no cambiaron nada. Verificado: `log_git_link` es la versión nueva, MOTS sigue en Boss, MIBZ en MIMP («Bzzz MIMP»), 0 empresas viejas, historial de migraciones local = remoto.
+- **Hecho (16 dic, segunda tanda):** tickets 02 a 06 en PR apilados, cada uno sobre el anterior: #76 (palabra de cierre y aviso), #77 (`task_links`, MCP y ADR 0009), #78 (`pnpm entregas`), #79 («Por cerrar») y #80 (quietas). En local: lint, typecheck, unit 86, pgTAP 172 y e2e 42 en verde sobre la punta. Nada de esto está fusionado ni aplicado en producción.
+- **Hecho (16 dic, pedido por Henry):** backup con `backup.yml` (run 49811563577, artifact `relevo-backup`, 17 MB, vence el 16 mar 2027) y `supabase db push` de `20261216130000` y `20261216140000` en producción. Verificado: historial local = remoto, 4590 vínculos de Git (4 marcados `cierra`), `task_links` vacía con RLS y 3 políticas, `anon` sin acceso. La RLS del #77 aún no tiene segunda revisión.
+- **Hecho (16 dic, pedido por Henry):** PR #76 a #80 fusionados en `main` (`a9abe9d`), CI de `main` en verde y despliegue de Vercel terminado. No se probó la app en producción. Relleno de `cierra` repetido tras el despliegue: 0 vínculos nuevos (siguen 4 de 4590).
+- **Pendiente (Henry):** (1) hecho, ver #82 abajo; (2) probar en producción el aviso de cierre, «Lo entrega», «Por cerrar» y el filtro de quietas; (3) correr `pnpm entregas`, firmar la lista y cargarla (ticket 00 H2); (4) revisar a mano las 22 tarjetas de OPR (H1); (5) tarjetas de la convención `Cierra CLAVE` en los repos de producto (spec §4.8).
+- **Hecho (16 dic, pedido por Henry):** RLS y ADR 0009 revisadas en Opus, sin fugas graves. PR #82 fusionado (`4cac785`): un editor de cualquiera de los dos lados puede quitar el vínculo, y la suite detecta una política de lectura abierta. Antes, backup con `backup.yml` (run 49877679181) y `20261216150000` aplicada en producción. CI de `main` en verde y despliegue de Vercel terminado. «Quitar» no se probó en producción.
+- **Por decidir (Henry):** el spec §7 dice «el MCP no puede cerrar nada», pero `cambiar_estado` cierra Preguntas, Decisiones y Pendientes externos (solo bloquea Handoffs). No se cambió. Además, por la regla del spec, un título `fix: OPR-36 …` o la frase `no cierra OPR-36` cuentan como cierre.
+- **Bloqueado:** nada.
+- **Siguiente paso:** probar en producción y cargar los vínculos con `pnpm entregas`.
+
+## Firmas más rápidas: pedir firma, enlace directo y bandeja (13 dic, grill cerrado, sin código)
+
+- **Hecho:** grill con Henry en la rama `hdgarzon/mejora-el-sistema-de-firmas`. Sin cambios en código ni en la base.
+- **Problema:** firmar exige abrir Relevo, el proyecto, la tarjeta, buscar la respuesta y cambiar un desplegable. Relevo no sabe qué está esperando firma: Henry se entera por el chat del orquestador. Con el arnés (ADR 0007) eso se repite en cada lote.
+- **Decidido (Henry):**
+  - Marca nueva `por_firmar` ("Pide firma") en `reply_mark`. La pone cualquier editor, por web o por MCP al crear la respuesta con `responder`. Sin destinatario.
+  - Botón "Firmar" en el hilo, en `/firmar/<respuesta>` y en la bandeja. Vale para cualquier respuesta donde la persona es editora. Toda firma pasa por una sola acción de servidor.
+  - El desplegable queda con Normal, Respuesta oficial y Pide firma; "Decisión firmada" sale de ahí. "No firmar" (devuelve a `normal`, sin motivo obligatorio) y "Quitar firma" son botones aparte.
+  - Bandeja `/por-firmar` con contador en la barra lateral: todo lo pendiente en los proyectos donde la persona es editora. Se firma de una en una, sin "firmar todas".
+  - Firmar o no firmar no mueve el turno ni el estado.
+  - MCP: `responder` con `por_firmar` devuelve el enlace `/firmar/<respuesta>`; `resumen_proyecto` y `mi_turno` muestran "Pendientes de firma". No hay herramienta para cambiar marcas después.
+  - Trigger `stamp_reply`: sigue rechazando `firmada` por MCP y además rechaza quitar una firma por MCP (hoy no lo rechaza). Se prueba viéndolo fallar una vez.
+  - Migración y PR propios, independientes del ticket 01 del arnés (`reply_id`).
+  - ADR 0008 corta y tres términos en `CONTEXT.md`: "Pide firma", "Por firmar" y "Firma".
+- **Fuera de alcance:** avisos por correo o push. Touch ID (passkey) al firmar va en una segunda tanda con su propia ADR.
+- **Hueco anotado, sin cerrar:** el guard distingue web de MCP, no persona de IA. Una IA que maneje el navegador con la sesión de Henry pasa como web. No se probó; el 11 dic se subieron adjuntos así. Lo cierra Touch ID.
+- **Pendiente:** spec, ADR 0008, glosario, migración, pantallas y tests.
+- **Bloqueado:** nada.
+- **Siguiente paso:** sesión nueva con `/to-spec` (Opus) a partir de esta sección; después `/to-tickets` si no cabe en una sesión.
+
 ## Cliente Zerrano: Producto e Implementación (11 dic, decidido)
 
 - **Hecho:** grill con Henry y ADR 0006. eyeSITE es Producto de Boss (`EYE`). ZBX pasa a "Bzzz Zerrano" y ZES a "eyeSITE Zerrano"; los prefijos se quedan como excepción. Las tarjetas de código de ZBX/ZES abren su gemela en BZZ/EYE cuando se empiezan, y la de Zerrano la cita. El repo de eyeSITE es `eyesite` (del Producto), no `eyesite-zerrano`.
@@ -326,6 +366,7 @@ Base: opsRUN `origin/main` `5f97257` (ya incluye #129), Bzzz `origin/main` `ed8f
 - **Siguiente paso:** Henry firma D86 (o la corrige) y decide si se fusiona #597. Cuando llegue la llave, C11 en la caja según `docs/OPERACION_ia_opsrun.md` §5.
 
 ## Revisión del aviso «PR mergeado: ¿mover a Terminado?» en OPR (8 dic, solo lectura)
+- **Nota (15 dic):** esta revisión es del 8 dic; en otras partes se la citó como del 11. El 15 dic se confirmó en el código que el vínculo se hace por mención (ver "Ordenar tarjetas hechas sin cerrar").
 - **Hecho:** leídas con `ver_tarea` las 24 tarjetas OPR abiertas con el aviso; comprobado en opsRUN `origin/main` (`7666093`, #128) y Bzzz `origin/main` (`0417f2b`). Conclusión: el aviso no sirve. El vínculo a Git se hace por mención, así que casi todas arrastran PRs de otras tarjetas (OPR-11 ← #35/#52/#59/#68/#80 de OPR-36/37; OPR-41 ← #87 «acciones no disponibles»; OPR-12 ← #63, spec de Rosie). Ningún «Hecho cuando» se cumple solo con un PR fusionado: casi todos piden una prueba en staging o una firma.
 - **Mover (hecho verificado):** ninguna.
 - **No mover:**
