@@ -3,6 +3,7 @@
 Una línea por cambio entregado, en lenguaje de usuario.
 
 ## Sin publicar
+- El aviso de cierre de una tarjeta sale solo si un PR fusionado dice `Cierra CLAVE` (o `Closes`, `Fixes`, `Resolves`) en el título o el cuerpo, y muestra su «Hecho cuando»; una mención solo enlaza (ticket 02 de ordenar tarjetas).
 - Tickets para ordenar tarjetas hechas sin cerrar (`docs/tickets/ordenar-tarjetas/`): historial sin ruido del resync, palabra de cierre, «Lo entrega», carga de vínculos, «Por cerrar» y quietas; más lo que solo hace Henry.
 - El resync diario de GitHub ya no repite `git_vinculado` en el historial: solo se registra un vínculo nuevo o un cambio de estado del PR o del CI (ticket 01 de ordenar tarjetas).
 - Tickets de construcción del arnés (`docs/tickets/arnes/`): migración, bloques y `ver_lote`, cliente OAuth, núcleo y `abrir`, `cerrar`, adaptadores; más lo que solo hace Henry.

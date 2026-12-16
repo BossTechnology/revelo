@@ -36,6 +36,14 @@ test("un PR mergeado aparece solo en la tarjeta; firma inválida 401; delivery r
 }) => {
   const team = await createTeam();
   const task = await seedTask(team, { title: "Con PR", turnUserId: team.a.id });
+  const mentioned = await seedTask(team, {
+    title: "Solo mencionada",
+    turnUserId: team.a.id,
+  });
+  await adminClient()
+    .from("tasks")
+    .update({ body: "## Hecho cuando\n\nSe ve en el board." })
+    .eq("id", task.id);
   const repo = `repo-${team.key.toLowerCase()}`;
   await adminClient().from("project_repos").insert({
     project_id: team.projectId,
@@ -48,7 +56,7 @@ test("un PR mergeado aparece solo en la tarjeta; firma inválida 401; delivery r
     "e2e-org",
     repo,
     `${task.key.toLowerCase()}-algo`,
-    `${task.key} listo`,
+    `Cierra ${task.key} (ver ${mentioned.key})`,
   );
   const delivery = `e2e-${Date.now()}`;
   const post = (signature: string, id = delivery) =>
@@ -67,7 +75,9 @@ test("un PR mergeado aparece solo en la tarjeta; firma inválida 401; delivery r
   );
   const ok = await post(sign(body));
   expect(ok.status()).toBe(200);
-  expect((await ok.json()).linked).toEqual([task.key]);
+  expect((await ok.json()).linked.sort()).toEqual(
+    [task.key, mentioned.key].sort(),
+  );
   expect(await (await post(sign(body))).json()).toEqual({ duplicate: true });
 
   const { count } = await adminClient()
@@ -80,6 +90,17 @@ test("un PR mergeado aparece solo en la tarjeta; firma inválida 401; delivery r
   const card = page.getByRole("article", { name: new RegExp(`${task.key}:`) });
   await expect(card).toContainText(`${task.key.toLowerCase()}-algo`);
   await expect(card).toContainText("PR #23 mergeado");
+  await expect(card).toContainText(
+    "PR #23 cierra esta tarjeta. Revisa el «Hecho cuando»",
+  );
+  await expect(card).toContainText("Se ve en el board.");
+  const other = page.getByRole("article", {
+    name: new RegExp(`${mentioned.key}:`),
+  });
+  await expect(other).toContainText("PR #23 mergeado");
+  await expect(
+    other.getByRole("button", { name: `Mover ${mentioned.key} a Terminado` }),
+  ).toHaveCount(0);
   await card
     .getByRole("button", { name: `Mover ${task.key} a Terminado` })
     .click();

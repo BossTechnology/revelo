@@ -4,6 +4,7 @@ import { cache } from "react";
 
 import { createClient } from "@/lib/supabase/server";
 
+import { extractDoneWhen } from "./markdown";
 import { relativeAge, type TaskStatus } from "./domain";
 
 /**
@@ -255,8 +256,8 @@ export async function getBoard(projectKey: string) {
     .from("tasks")
     .select(
       `id, key, aliases, type, title, status, turn, turn_user_id, turn_third_party, due_date, created_at, updated_at,
-       category_id, replies(count), attachments(count),
-       task_git_links(git_events(kind, ref, pr_number, state, payload, occurred_at))`,
+       body, category_id, replies(count), attachments(count),
+       task_git_links(cierra, git_events(kind, ref, pr_number, state, payload, occurred_at))`,
     )
     .eq("project_id", project.id)
     .order("number", { ascending: false });
@@ -285,6 +286,13 @@ export async function getBoard(projectKey: string) {
         .sort((a, b) => (a.occurred_at < b.occurred_at ? 1 : -1));
       const pr = git.find((g) => g.kind === "pull_request");
       const check = git.find((g) => g.kind === "check");
+      // El aviso de cierre: un PR fusionado que dice "Cierra CLAVE", no "el más reciente".
+      const closingPr = Math.max(
+        0,
+        ...t.task_git_links
+          .filter((l) => l.cierra && l.git_events?.state === "merged")
+          .map((l) => l.git_events?.pr_number ?? 0),
+      );
       const checkPayload = (check?.payload ?? {}) as {
         passed?: number;
         total?: number;
@@ -304,6 +312,9 @@ export async function getBoard(projectKey: string) {
         categoryId: t.category_id,
         replies: t.replies[0]?.count ?? 0,
         attachments: t.attachments[0]?.count ?? 0,
+        closing: closingPr
+          ? { pr: closingPr, doneWhen: extractDoneWhen(t.body) }
+          : null,
         git: pr
           ? {
               branch: pr.ref,

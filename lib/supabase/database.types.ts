@@ -253,13 +253,13 @@ isOneToOne: false
                   ]
                 },"task_git_links": {
                   Row: {
-                    "git_event_id": number,"matched_in": string,"task_id": string
+                    "cierra": boolean,"git_event_id": number,"matched_in": string,"task_id": string
                   }
                   Insert: {
-                    "git_event_id": number,"matched_in": string,"task_id": string
+                    "cierra"?: boolean,"git_event_id": number,"matched_in": string,"task_id": string
                   }
                   Update: {
-                    "git_event_id"?: number,"matched_in"?: string,"task_id"?: string
+                    "cierra"?: boolean,"git_event_id"?: number,"matched_in"?: string,"task_id"?: string
                   }
                   Relationships: [
                     {
@@ -350,6 +350,9 @@ isOneToOne: false
                            },
 "mcp_hit":
 { Args: { "max_calls"?: number }; Returns: boolean
+                           },
+"pr_cierra":
+{ Args: { "payload": Json,"task_key": string }; Returns: boolean
                            },
 "puede_editar":
 { Args: { "project": string }; Returns: boolean
