@@ -43,3 +43,5 @@ Una tarjeta de Implementación (origen, p. ej. JR-31) dice qué tarjetas del Pro
 
 - Cargar los vínculos que ya existen: 04.
 - Cierre automático del origen: nunca.
+
+> Cambio posterior (16 dic): desvincular exige ser editor de cualquiera de los dos lados (ADR 0009).

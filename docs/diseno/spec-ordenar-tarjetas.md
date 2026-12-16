@@ -53,7 +53,7 @@ Verificado contra linear.app/docs el 15 dic:
 ### 4.3 Vínculo «Lo entrega» (P5, P11, P12, P13)
 
 - Tabla `task_links (from_task_id, to_task_id, kind, created_by, created_via, created_at)`. Solo existe el tipo `entrega`: la tarjeta **origen** (Implementación, p. ej. JR-31) la entrega la tarjeta **destino** (Producto, p. ej. BZZ-50). Puede tener varias destino. El destino puede estar en otro proyecto.
-- Quién lo crea: web (botón "Lo entrega…" con buscador en la tarjeta de origen) y MCP (parámetro `entrega` en `crear_tarea` y una herramienta para vincular dos tarjetas que ya existen). Crear un vínculo no es firmar.
+- Quién lo crea: web (botón "Lo entrega…" con buscador en la tarjeta de origen) y MCP (parámetro `entrega` en `crear_tarea` y una herramienta para vincular dos tarjetas que ya existen). Crear un vínculo no es firmar. Lo quita un editor de cualquiera de los dos lados (cambio del 16 dic, ADR 0009).
 - RLS: hay que ser editor en el proyecto de origen y al menos lector en el de destino. Quien solo tiene acceso a uno de los dos ve la clave del otro, pero no su título.
 - Cuando **todas** las tarjetas destino están terminadas y la de origen no, la de origen muestra "BZZ-50 y BZZ-51 terminaron: revisa el «Hecho cuando»". El aviso también aparece en `mi_turno` y en `ver_tarea` del MCP. Nunca se cierra sola.
 - ADR 0009 (0008 está reservada para las firmas): enmienda ADR 0005 y adelanta su opción 4 en forma de vínculo entre tarjetas, no entre proyectos.

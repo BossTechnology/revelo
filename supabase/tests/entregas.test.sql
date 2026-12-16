@@ -2,12 +2,14 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(12);
+select plan(20);
 
 insert into auth.users (id, email, aud, role, raw_user_meta_data) values
   ('00000020-0000-4000-8000-000000000001', 'ambos@ent.local', 'authenticated', 'authenticated', '{"display_name": "Ambos"}'),
   ('00000020-0000-4000-8000-000000000002', 'origen@ent.local', 'authenticated', 'authenticated', '{"display_name": "Origen"}'),
-  ('00000020-0000-4000-8000-000000000003', 'lector@ent.local', 'authenticated', 'authenticated', '{"display_name": "Lector"}');
+  ('00000020-0000-4000-8000-000000000003', 'lector@ent.local', 'authenticated', 'authenticated', '{"display_name": "Lector"}'),
+  ('00000020-0000-4000-8000-000000000004', 'solodestino@ent.local', 'authenticated', 'authenticated', '{"display_name": "Solo destino"}'),
+  ('00000020-0000-4000-8000-000000000005', 'soloorigen@ent.local', 'authenticated', 'authenticated', '{"display_name": "Solo origen"}');
 insert into public.projects (id, name, key, color, company_id) values
   ('00000020-0000-4000-8000-0000000000a1', 'Impl', 'IMP', '#000000', (select id from public.companies where name = 'Boss')),
   ('00000020-0000-4000-8000-0000000000a2', 'Prod', 'PRD', '#000000', (select id from public.companies where name = 'Boss'));
@@ -19,7 +21,10 @@ insert into public.project_members values
   ('00000020-0000-4000-8000-0000000000a1', '00000020-0000-4000-8000-000000000002', 'editor'),
   -- Lector: lector del origen y editor del destino.
   ('00000020-0000-4000-8000-0000000000a1', '00000020-0000-4000-8000-000000000003', 'lector'),
-  ('00000020-0000-4000-8000-0000000000a2', '00000020-0000-4000-8000-000000000003', 'editor');
+  ('00000020-0000-4000-8000-0000000000a2', '00000020-0000-4000-8000-000000000003', 'editor'),
+  -- Lectores de un solo lado.
+  ('00000020-0000-4000-8000-0000000000a2', '00000020-0000-4000-8000-000000000004', 'lector'),
+  ('00000020-0000-4000-8000-0000000000a1', '00000020-0000-4000-8000-000000000005', 'lector');
 insert into public.tasks (id, project_id, number, key, type, title, turn, turn_third_party, created_by, created_via)
 select v.id::uuid, v.p::uuid, 0, '', 'handoff', v.t, 'tercero', 'x', '00000020-0000-4000-8000-000000000001', 'web'
 from (values
@@ -48,7 +53,8 @@ select lives_ok(pg_temp.vincular('b2'), 'editor en origen y lector en destino vi
 select pg_temp.como(1, 'cliente-mcp');
 select lives_ok(pg_temp.vincular('b3'), 'por MCP también vincula');
 select results_eq(
-  $$ select created_via from public.task_links order by to_task_id $$,
+  $$ select created_via from public.task_links
+     where from_task_id = '00000020-0000-4000-8000-0000000000b1' order by to_task_id $$,
   $$ values ('web'::text), ('mcp') $$,
   'created_via lo pone el servidor'
 );
@@ -70,21 +76,45 @@ select results_eq(
   $$ values ('Código secreto'::text), ('Más código') $$,
   'quien ve los dos lados recibe el título'
 );
+select pg_temp.como(4);
+select is((select count(*)::int from public.task_links), 2, 'un miembro solo del destino lee la fila');
+delete from public.task_links;
+select is((select count(*)::int from public.task_links), 2, 'un lector del destino no borra');
+select pg_temp.como(5);
+delete from public.task_links;
+select is((select count(*)::int from public.task_links), 2, 'un lector del origen no borra');
+
+-- Quien vinculó pierde el destino: otro editor del origen, sin acceso al destino, puede quitarlo.
+select pg_temp.como(2);
+delete from public.task_links where to_task_id = '00000020-0000-4000-8000-0000000000b3';
+select is((select count(*)::int from public.task_links), 1, 'el editor del origen sin acceso al destino borra');
+select pg_temp.como(3);
+delete from public.task_links where to_task_id = '00000020-0000-4000-8000-0000000000b2';
+select is((select count(*)::int from public.task_links), 0, 'el editor del destino borra aunque solo lea el origen');
+
+select pg_temp.como(1);
+select lives_ok(pg_temp.vincular('b2'), 'se puede volver a vincular');
 reset role;
 delete from public.project_members where user_id = '00000020-0000-4000-8000-000000000002';
 set local role authenticated;
 select pg_temp.como(2);
 select is_empty(
   $$ select * from public.task_entregas(array['00000020-0000-4000-8000-0000000000b1'::uuid]) $$,
-  'sin acceso a ningún lado no ve nada'
+  'sin acceso a ningún lado no ve nada por la función'
 );
-
-select pg_temp.como(3);
+select is_empty($$ select * from public.task_links $$, 'sin acceso a ningún lado no lee la tabla');
 delete from public.task_links;
-select pg_temp.como(1);
-select is((select count(*)::int from public.task_links), 2, 'un lector del origen no borra');
-delete from public.task_links where to_task_id = '00000020-0000-4000-8000-0000000000b3';
-select is((select count(*)::int from public.task_links), 1, 'el editor del origen borra');
+reset role;
+select is(
+  (select count(*)::int from public.task_links where from_task_id = '00000020-0000-4000-8000-0000000000b1'),
+  1, 'sin acceso a ningún lado no borra'
+);
+set local role anon;
+select throws_ok($$ select * from public.task_links $$, '42501', null, 'anon no lee la tabla');
+select throws_ok(
+  $$ select * from public.task_entregas(array['00000020-0000-4000-8000-0000000000b1'::uuid]) $$,
+  '42501', null, 'anon no ejecuta la función'
+);
 reset role;
 select results_eq(
   $$ select status::text, turn::text from public.tasks where id = '00000020-0000-4000-8000-0000000000b1' $$,

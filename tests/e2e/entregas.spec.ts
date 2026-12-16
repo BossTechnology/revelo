@@ -154,3 +154,27 @@ test("«Por cerrar»: aparece cuando la destino termina y una persona la cierra 
   await list.getByRole("button", { name: `Cerrar ${question.key}` }).click();
   await expect(list).toContainText("Nada con evidencia");
 });
+
+test("web: quien edita solo el destino quita el vínculo desde su tarjeta", async ({
+  page,
+}) => {
+  const { impl, prod, origin, target } = await twoProjects();
+  await adminClient().from("task_links").insert({
+    from_task_id: origin.id,
+    to_task_id: target.id,
+    created_by: impl.a.id,
+  });
+
+  await signInFast(page, prod.a.email, `/p/${prod.key}/t/${target.key}`);
+  const list = page.getByRole("list", { name: "Tareas que ella entrega" });
+  await expect(list).toContainText(origin.key);
+  await expect(list).not.toContainText("Pedido");
+  await page.getByRole("button", { name: `Quitar ${origin.key}` }).click();
+  // Sin vínculos, la lista desaparece.
+  await expect(list).toHaveCount(0);
+  const { count } = await adminClient()
+    .from("task_links")
+    .select("*", { count: "exact", head: true })
+    .eq("from_task_id", origin.id);
+  expect(count).toBe(0);
+});
