@@ -8,6 +8,13 @@
 
 La ADR 0005 pone el código en el Producto y el pedido en la Implementación, que lo cita por su clave. El webhook solo vincula claves del proyecto dueño del repo, así que las tarjetas de Implementación no se enteran cuando su código se entrega y se quedan abiertas.
 
+## Opciones consideradas
+
+1. Dejar solo la cita en el hilo (0005). La tarjeta de origen no se entera de la entrega.
+2. Que el webhook del repo vincule claves de otros proyectos. Mezcla la actividad de Git entre clientes.
+3. Vínculo entre proyectos. No dice qué tarjeta espera a cuál.
+4. Vínculo entre tarjetas.
+
 ## Decisión
 
 Vínculo entre **tarjetas** (no entre proyectos) en `task_links`, con un solo tipo, `entrega`: la tarjeta origen la entrega la destino. Es la opción 4 que la 0005 dejó para después, en forma de vínculo entre tarjetas.
