@@ -258,7 +258,7 @@ export async function getBoard(projectKey: string) {
     .select(
       `id, key, aliases, type, title, status, turn, turn_user_id, turn_third_party, due_date, created_at, updated_at,
        body, category_id, replies(count), attachments(count),
-       task_git_links(cierra, git_events(kind, ref, pr_number, state, payload, occurred_at)),
+       task_git_links(cierra, git_events(kind, ref, pr_number, state, passed:payload->>passed, total:payload->>total, occurred_at)),
        task_events(created_at)`,
     )
     .eq("project_id", project.id)
@@ -302,10 +302,6 @@ export async function getBoard(projectKey: string) {
           .filter((l) => l.cierra && l.git_events?.state === "merged")
           .map((l) => l.git_events?.pr_number ?? 0),
       );
-      const checkPayload = (check?.payload ?? {}) as {
-        passed?: number;
-        total?: number;
-      };
       const delivered = avisoEntrega(t, links ?? []);
       const doneWhen = closingPr || delivered ? extractDoneWhen(t.body) : null;
       return {
@@ -336,8 +332,8 @@ export async function getBoard(projectKey: string) {
                 ? {
                     ok: check.state === "success",
                     text:
-                      checkPayload.total != null
-                        ? `CI ${checkPayload.passed}/${checkPayload.total}`
+                      check.total != null
+                        ? `CI ${check.passed}/${check.total}`
                         : `CI ${check.state === "success" ? "verde" : "rojo"}`,
                   }
                 : null,
@@ -442,7 +438,7 @@ export async function getTurnList(userId: string) {
     .select(
       `id, key, type, title, status, due_date, created_at,
        projects!inner(key, name, color),
-       task_git_links(git_events(kind, pr_number, state, payload, occurred_at))`,
+       task_git_links(git_events(kind, pr_number, state, occurred_at))`,
     )
     .eq("turn", "persona")
     .eq("turn_user_id", userId)
